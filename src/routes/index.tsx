@@ -1,0 +1,642 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { interestSchema, roleOptions, toSignupRow } from "@/lib/interest";
+import { 
+  Download, 
+  Terminal, 
+  Copy, 
+  Check, 
+  Cpu, 
+  ShieldCheck, 
+  Radio, 
+  Brain,
+  Package,
+  Layers,
+  ExternalLink
+} from "lucide-react";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      { name: "description", content: "Long-horizon multi-agent control plane powered by Vidur (Execution), DataC (Acquisition & Hygiene) and DataS (Telemetry Streaming) — open-source, modular, self-hostable." },
+      { property: "og:title", content: "AI Middleware — Vidur, DataC & DataS" },
+      { property: "og:description", content: "Route models, execute 22-domain task pipelines, audit data streams and orchestrate stateful multi-week missions." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "AI Middleware",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Linux, macOS, Windows",
+          description:
+            "Modular open-source AI middleware framework consisting of Vidur execution gateway, DataC data hygiene, DataS streaming, and aimiddleware orchestrator.",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }),
+      },
+    ],
+  }),
+  component: Index,
+});
+
+const features = [
+  { tag: "01", title: "Vidur Execution Plane", body: "Model registry, VRAM guard, 22-domain custom Python task pipelines, and MCP server gateway on port 8000." },
+  { tag: "02", title: "DataC Acquisition & Hygiene", body: "Scrapes web, PDFs, and RSS feeds with heuristic malware analysis, quarantine sandbox, and RAG vector staging." },
+  { tag: "03", title: "DataS Real-Time Telemetry", body: "Dual-ingress HTTP/MQTT circular buffer, live SSE egress, and automated webhook event triggers on threat detection." },
+  { tag: "04", title: "aimiddleware Control Plane", body: "Stateful LangGraph DAG state machine with PostgreSQL checkpointing, yield & resume sleep cycles, and HITL approvals." },
+  { tag: "05", title: "Standalone Executables", body: "Run each product independently as a headless microservice daemon or launch the unified desktop studio cockpit." },
+  { tag: "06", title: "Multi-Modal Modalities", body: "Native routing for text, vision, STFT acoustic spectra, RF telemetry, and 3D CAD/CFD physics workflows." },
+];
+
+const hosting = [
+  {
+    group: "GPU clouds",
+    note: "rent by the hour",
+    items: ["Lambda Cloud", "RunPod", "CoreWeave", "Together AI", "Nebius", "Vast.ai", "Paperspace"],
+  },
+  {
+    group: "Hyperscalers",
+    note: "your existing account",
+    items: ["AWS", "Azure", "Google Cloud", "DigitalOcean", "Oracle Cloud", "Hetzner", "OVHcloud"],
+  },
+  {
+    group: "Serverless & containers",
+    note: "scale to zero when idle",
+    items: ["Google Cloud Run", "AWS Fargate", "Azure Container Apps", "Modal", "Fly.io", "Replicate"],
+  },
+];
+
+const products = [
+  {
+    id: "vidur",
+    name: "Vidur AI",
+    badge: "Execution Gateway",
+    port: "Port 8000",
+    icon: Cpu,
+    role: "The Muscle",
+    description: "Hosts model registry, routes tasks to local or cloud GPUs, executes Python task pipelines across 6 clusters, and proxies MCP tools.",
+    binary: "vidur-server.exe",
+    command: "pip install aimiddleware-vidur && vidur-server"
+  },
+  {
+    id: "datac",
+    name: "DataC",
+    badge: "Acquisition & Hygiene",
+    port: "Port 8002",
+    icon: ShieldCheck,
+    role: "The Ears & Memory",
+    description: "Continuous scraping of RSS, web, and PDFs with heuristic malware sandbox, quarantine isolation, and episodic vector store indexing.",
+    binary: "datac-engine.exe",
+    command: "pip install aimiddleware-datac && datac-engine"
+  },
+  {
+    id: "datas",
+    name: "DataS",
+    badge: "Streaming Telemetry",
+    port: "Port 8001",
+    icon: Radio,
+    role: "The Nervous System",
+    description: "High-speed circular ring buffer for IoT, acoustic, and RF telemetry. Live SSE stream dispatching and event webhooks.",
+    binary: "datas-stream.exe",
+    command: "pip install aimiddleware-datas && datas-stream"
+  },
+  {
+    id: "orchestrator",
+    name: "aimiddleware",
+    badge: "Control Plane",
+    port: "Port 8003",
+    icon: Brain,
+    role: "The Brain",
+    description: "Long-horizon multi-agent state machine. Maintains DAGs with state checkpointing, yield & resume sleep cycles, and HITL approvals.",
+    binary: "aimiddleware.exe",
+    command: "pip install aimiddleware-orchestrator && aimiddleware server"
+  }
+];
+
+function Index() {
+  return (
+    <div className="min-h-screen overflow-hidden">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <span className="font-display text-lg font-bold flex items-center gap-2">
+          <span className="text-primary">◆</span> AI Middleware
+        </span>
+        <div className="hidden gap-8 text-sm text-muted-foreground md:flex">
+          <a href="#products" className="hover:text-foreground">Architecture</a>
+          <a href="#features" className="hover:text-foreground">Features</a>
+          <a href="#download" className="hover:text-foreground">Download</a>
+          <a href="#deploy" className="hover:text-foreground">Deploy</a>
+          <Link to="/partner" className="text-primary hover:text-primary/80 font-medium">Partner Prospectus</Link>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link to="/partner" className="hidden sm:inline-flex rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary hover:bg-primary/20 items-center gap-1.5 transition-colors">
+            Partner Prospectus
+          </Link>
+          <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary hover:bg-primary/20 flex items-center gap-1.5 transition-colors">
+            <ExternalLink size={14} /> Open Studio Cockpit (:5173)
+          </a>
+          <a href="#download" className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold hover:bg-secondary">Downloads</a>
+          <a href="#interest" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get early access</a>
+        </div>
+      </nav>
+
+      <header className="relative">
+        <div className="hero-glow absolute inset-0" />
+        <div className="grid-bg absolute inset-0" />
+        <div className="relative mx-auto max-w-5xl px-6 pb-24 pt-20 text-center">
+          <p className="mx-auto mb-6 inline-block rounded-full border border-border bg-card px-4 py-1 font-mono text-xs text-primary">
+            vidur · datac · datas · aimiddleware orchestrator
+          </p>
+          <h1 className="text-6xl font-bold leading-[1.02] tracking-tight md:text-8xl">
+            AI middleware<span className="text-primary">.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            Long-horizon multi-agent orchestration strictly decoupled from multi-modal execution. 
+            Route models to 22 domain skills, stream live telemetry, sanitize incoming data, and drive stateful sleep-wake cycles.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="glow-shadow rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground flex items-center gap-2">
+              <ExternalLink size={18} /> Launch Desktop Studio Cockpit
+            </a>
+            <a href="#download" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold flex items-center gap-2">
+              <Download size={18} /> Download Releases
+            </a>
+            <a href="#products" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold">
+              Explore 4 Products
+            </a>
+          </div>
+
+          <div className="mx-auto mt-16 max-w-3xl rounded-xl border border-border bg-card p-6 text-left font-mono text-sm glow-shadow">
+            <div className="mb-4 flex gap-2">
+              <span className="h-3 w-3 rounded-full bg-destructive" />
+              <span className="h-3 w-3 rounded-full bg-accent" />
+              <span className="h-3 w-3 rounded-full bg-primary" />
+            </div>
+            <pre className="overflow-x-auto text-muted-foreground">{`# Multi-Day Long-Horizon Mission DAG
+mission "autonomous-sector-survey":
+  control_plane -> `}<span className="text-primary">aimiddleware@port:8003</span>{` [PostgreSQL Checkpointer]
+  step 01: plan         task: vidur://meta-planner -> generate JSON DAG
+  step 02: aerodynamics task: vidur://openfoam-cfd [OpenFOAM cluster]
+  step 03: telemetry    stream: datas://acoustic-stream [SSE Egress :8001]
+  step 04: sleep_wake   condition: datas.alert_level == "THREAT_DETECTED"
+  step 05: memory_sync  push: datac://episodic-vault [ChromaDB :8002]`}</pre>
+          </div>
+        </div>
+      </header>
+
+      {/* 4 Pillars Architecture Breakdown */}
+      <section id="products" className="mx-auto max-w-6xl px-6 py-24">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary mb-2">Modular System Topology</p>
+          <h2 className="text-4xl font-bold md:text-5xl">Four Decoupled Products. One Unified Stack.</h2>
+          <p className="mt-4 text-muted-foreground">
+            Each product compiles to its own independent executable and microservice daemon, or runs seamlessly inside the unified desktop cockpit.
+          </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {products.map((p) => {
+            const Icon = p.icon;
+            return (
+              <div key={p.id} className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="p-2.5 rounded-lg bg-primary/10 text-primary">
+                      <Icon size={22} />
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground border border-border rounded px-2 py-0.5">
+                      {p.port}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold">{p.name}</h3>
+                  <span className="text-xs font-mono text-primary block mt-0.5 mb-3">{p.role}</span>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {p.description}
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-border">
+                  <span className="text-xs font-mono text-muted-foreground block truncate">
+                    exe: {p.binary}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section id="features" className="mx-auto max-w-6xl px-6 py-24 border-t border-border">
+        <h2 className="text-4xl font-bold md:text-5xl">One layer. Every moving part.</h2>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
+          {features.map((f) => (
+            <div key={f.tag} className="bg-background p-8 transition-colors hover:bg-card">
+              <span className="font-mono text-xs text-primary">{f.tag}</span>
+              <h3 className="mt-3 text-xl font-semibold">{f.title}</h3>
+              <p className="mt-2 text-muted-foreground">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Download Hub */}
+      <DownloadSection />
+
+      {/* Cloud & Hardware Deploy */}
+      <section id="deploy" className="mx-auto max-w-6xl px-6 py-24">
+        <div className="rounded-2xl border border-border bg-card p-10 md:p-16">
+          <h2 className="text-4xl font-bold md:text-5xl">Your models. Your infra.</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+            Pull any open model from GitHub at any time and run it on your own GPU, a hourly GPU cloud, or a VM in the cloud you already pay for. Expose Task APIs whenever you're ready.
+          </p>
+
+          <div className="mt-8 space-y-2 rounded-lg border border-border bg-background p-5 font-mono text-sm">
+            <p><span className="text-primary">$</span> aimiddleware pull meta-llama/Llama-3.1-8B-Instruct --host <span className="text-aqua">local:rtx4090</span></p>
+            <p><span className="text-primary">$</span> aimiddleware launch --title "Acoustic Sweep" --cluster "01_spatial_and_edge" --skill "physical-sensor-fusion"</p>
+            <p><span className="text-primary">$</span> vidur-server --port 8000 --gateway-all</p>
+          </div>
+
+          <div className="mt-10 space-y-6">
+            {hosting.map((g) => (
+              <div key={g.group} className="grid gap-3 md:grid-cols-[200px_1fr] md:items-start">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-widest text-primary">{g.group}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{g.note}</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {g.items.map((c) => (
+                    <span key={c} className="rounded-full border border-border bg-background px-4 py-1.5 text-sm">{c}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ExpressInterest />
+
+      <footer className="mx-auto max-w-6xl border-t border-border px-6 py-8 text-sm text-muted-foreground flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          © 2026 AI Middleware Foundation · Open Source under Apache-2.0
+        </div>
+        <div className="flex gap-6">
+          <a href="#products" className="hover:text-foreground">Architecture</a>
+          <a href="#download" className="hover:text-foreground">Releases</a>
+          <Link to="/partner" className="text-primary hover:underline">Partner Program (PDF)</Link>
+          <a href="#interest" className="text-primary hover:underline">Get early access</a>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function DownloadSection() {
+  const [activeTab, setActiveTab] = useState<"powershell" | "bash" | "pip" | "docker">("powershell");
+  const [copied, setCopied] = useState(false);
+
+  const installSnippets = {
+    powershell: "irm https://ai-middleware.io/install.ps1 | iex",
+    bash: "curl -fsSL https://ai-middleware.io/install.sh | bash",
+    pip: "pip install ai-middleware[all]",
+    docker: "curl -O https://ai-middleware.io/docker-compose.yml && docker compose up -d"
+  };
+
+  const copyCommand = () => {
+    navigator.clipboard.writeText(installSnippets[activeTab]);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <section id="download" className="mx-auto max-w-6xl px-6 py-24 border-t border-border">
+      <div className="rounded-2xl border border-border bg-card p-10 md:p-16 glow-shadow">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Open-Source Distribution</p>
+          <h2 className="mt-2 text-4xl font-bold md:text-5xl">Download & Install</h2>
+          <p className="mt-4 text-muted-foreground text-lg">
+            Install the complete ecosystem on your workstation or server. Available as standalone native binaries, 
+            one-line install scripts, PyPI packages, and container images.
+          </p>
+        </div>
+
+        {/* Platform Downloads */}
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-xl border border-border bg-background p-5 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-mono text-primary font-bold">WINDOWS</span>
+              <h3 className="text-lg font-bold mt-1">Windows x64</h3>
+              <p className="text-xs text-muted-foreground mt-1">Installer (.exe) or Portable Zip</p>
+            </div>
+            <div className="mt-6 flex flex-col gap-2">
+              <a 
+                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-windows-setup.exe"
+                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90"
+              >
+                <Download size={14} /> Download Installer (.exe)
+              </a>
+              <a 
+                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-windows-x64.zip" 
+                className="text-xs text-muted-foreground text-center hover:underline"
+              >
+                Download Portable Zip (x64)
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-border bg-background p-5 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-mono text-primary font-bold">LINUX</span>
+              <h3 className="text-lg font-bold mt-1">Linux x86_64</h3>
+              <p className="text-xs text-muted-foreground mt-1">AppImage, Debian, or tar.gz</p>
+            </div>
+            <div className="mt-6 flex flex-col gap-2">
+              <a 
+                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-linux-x86_64.AppImage"
+                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90"
+              >
+                <Download size={14} /> Download AppImage
+              </a>
+              <a 
+                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-linux-x86_64.tar.gz" 
+                className="text-xs text-muted-foreground text-center hover:underline"
+              >
+                Download tar.gz Archive
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-border bg-background p-5 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-mono text-primary font-bold">MACOS</span>
+              <h3 className="text-lg font-bold mt-1">macOS (Apple Silicon & Intel)</h3>
+              <p className="text-xs text-muted-foreground mt-1">DMG with Metal Acceleration</p>
+            </div>
+            <div className="mt-6 flex flex-col gap-2">
+              <a 
+                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-darwin-arm64.dmg"
+                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90"
+              >
+                <Download size={14} /> Apple Silicon (.dmg)
+              </a>
+              <a 
+                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-darwin-x64.dmg" 
+                className="text-xs text-muted-foreground text-center hover:underline"
+              >
+                Intel Mac (.dmg)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Quickstart Command Tabs */}
+        <div className="mt-12">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-semibold flex items-center gap-2">
+              <Terminal size={16} className="text-primary" /> One-Line Quickstart Commands
+            </span>
+            <div className="flex gap-2">
+              <button 
+                onClick={() => setActiveTab("powershell")}
+                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "powershell" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+              >
+                PowerShell
+              </button>
+              <button 
+                onClick={() => setActiveTab("bash")}
+                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "bash" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+              >
+                Bash (Linux/Mac)
+              </button>
+              <button 
+                onClick={() => setActiveTab("pip")}
+                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "pip" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+              >
+                pip / uv
+              </button>
+              <button 
+                onClick={() => setActiveTab("docker")}
+                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "docker" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+              >
+                Docker
+              </button>
+            </div>
+          </div>
+
+          <div className="relative rounded-lg border border-border bg-background p-4 font-mono text-sm flex items-center justify-between">
+            <span className="text-primary select-all overflow-x-auto">
+              $ {installSnippets[activeTab]}
+            </span>
+            <button
+              onClick={copyCommand}
+              className="ml-4 p-2 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+              title="Copy Command"
+            >
+              {copied ? <Check size={16} className="text-primary" /> : <Copy size={16} />}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const emptyValues = { email: "", name: "", role: "", useCase: "" };
+
+type FieldKey = keyof typeof emptyValues;
+type FieldErrors = Partial<Record<FieldKey, string>>;
+
+function ExpressInterest() {
+  const [values, setValues] = useState(emptyValues);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [failure, setFailure] = useState("");
+
+  const setField = (key: keyof typeof emptyValues, value: string) => {
+    setValues((v) => ({ ...v, [key]: value }));
+    setErrors((e) => {
+      if (!e[key]) return e;
+      const next = { ...e };
+      delete next[key];
+      return next;
+    });
+  };
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFailure("");
+
+    const parsed = interestSchema.safeParse(values);
+    if (!parsed.success) {
+      const nextErrors: FieldErrors = {};
+      for (const issue of parsed.error.issues) {
+        const key = (issue.path[0] ?? "email") as FieldKey;
+        if (!nextErrors[key]) nextErrors[key] = issue.message;
+      }
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    setStatus("sending");
+
+    const { error } = await supabase.from("interest_signups").insert(toSignupRow(parsed.data));
+
+    if (error) {
+      setStatus("error");
+      setFailure("Couldn't save that — please try again in a moment.");
+      return;
+    }
+
+    setStatus("sent");
+    setValues(emptyValues);
+  }
+
+  const fieldClass =
+    "w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+  return (
+    <section id="interest" className="mx-auto max-w-6xl px-6 py-24">
+      <div className="grid gap-12 md:grid-cols-[1fr_1.05fr] md:items-start">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">early access</p>
+          <h2 className="mt-3 text-4xl font-bold md:text-5xl">Join the Developer Network.</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            We are onboarding engineering teams working on long-horizon autonomy, edge sensor fusion, and multi-agent physics pipelines.
+          </p>
+          <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-3"><span className="text-primary">→</span> Direct access to Vidur, DataC & DataS binaries</li>
+            <li className="flex gap-3"><span className="text-primary">→</span> Custom task pipeline templates for your domain</li>
+            <li className="flex gap-3"><span className="text-primary">→</span> Enterprise air-gapped deployment architecture</li>
+          </ul>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-8 glow-shadow">
+          {status === "sent" ? (
+            <div className="py-10 text-center">
+              <p className="font-display text-2xl font-bold">You're on the list.</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Thanks — we'll be in touch with release updates and access tokens.
+              </p>
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="mt-6 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold hover:bg-secondary"
+              >
+                Add another team member
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div>
+                <label htmlFor="interest-email" className="mb-2 block text-sm font-medium">
+                  Work email <span className="text-destructive">*</span>
+                </label>
+                <input
+                  id="interest-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  maxLength={255}
+                  placeholder="you@company.com"
+                  value={values.email}
+                  onChange={(e) => setField("email", e.target.value)}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "interest-email-error" : undefined}
+                  className={fieldClass}
+                />
+                {errors.email && (
+                  <p id="interest-email-error" className="mt-2 text-xs text-destructive">{errors.email}</p>
+                )}
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="interest-name" className="mb-2 block text-sm font-medium">Name</label>
+                  <input
+                    id="interest-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    maxLength={100}
+                    placeholder="Priya Raman"
+                    value={values.name}
+                    onChange={(e) => setField("name", e.target.value)}
+                    aria-invalid={Boolean(errors.name)}
+                    className={fieldClass}
+                  />
+                  {errors.name && <p className="mt-2 text-xs text-destructive">{errors.name}</p>}
+                </div>
+                <div>
+                  <label htmlFor="interest-role" className="mb-2 block text-sm font-medium">What you do</label>
+                  <select
+                    id="interest-role"
+                    name="role"
+                    value={values.role}
+                    onChange={(e) => setField("role", e.target.value)}
+                    className={fieldClass}
+                  >
+                    <option value="">Select one…</option>
+                    {roleOptions.map((r) => (
+                      <option key={r} value={r}>{r}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="interest-usecase" className="mb-2 block text-sm font-medium">
+                  What do you want to build?
+                </label>
+                <textarea
+                  id="interest-usecase"
+                  name="useCase"
+                  rows={4}
+                  maxLength={500}
+                  placeholder="Autonomous drone flight with ROS2 sensor telemetry, periodic CFD rotor optimization, and episodic memory persistence."
+                  value={values.useCase}
+                  onChange={(e) => setField("useCase", e.target.value)}
+                  aria-invalid={Boolean(errors.useCase)}
+                  className={`${fieldClass} resize-none`}
+                />
+                <div className="mt-2 flex items-center justify-between">
+                  {errors.useCase ? (
+                    <p className="text-xs text-destructive">{errors.useCase}</p>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="font-mono text-xs text-muted-foreground">{values.useCase.length}/500</span>
+                </div>
+              </div>
+
+              {status === "error" && (
+                <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                  {failure}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="w-full rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+              >
+                {status === "sending" ? "Sending…" : "Express interest"}
+              </button>
+              <p className="text-xs text-muted-foreground">
+                We'll only use this email to notify you regarding AI Middleware releases.
+              </p>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
