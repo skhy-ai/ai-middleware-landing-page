@@ -13,7 +13,9 @@ import {
   Brain,
   Package,
   Layers,
-  ExternalLink
+  ExternalLink,
+  Info,
+  GitBranch
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -83,7 +85,7 @@ const products = [
     icon: Cpu,
     role: "The Muscle",
     description: "Hosts model registry, routes tasks to local or cloud GPUs, executes Python task pipelines across 6 clusters, and proxies MCP tools.",
-    binary: "vidur-server.exe",
+    binary: "vidur-server.exe (Git LFS)",
     command: "pip install aimiddleware-vidur && vidur-server"
   },
   {
@@ -94,7 +96,7 @@ const products = [
     icon: ShieldCheck,
     role: "The Ears & Memory",
     description: "Continuous scraping of RSS, web, and PDFs with heuristic malware sandbox, quarantine isolation, and episodic vector store indexing.",
-    binary: "datac-engine.exe",
+    binary: "datac-engine.exe (Git LFS)",
     command: "pip install aimiddleware-datac && datac-engine"
   },
   {
@@ -105,7 +107,7 @@ const products = [
     icon: Radio,
     role: "The Nervous System",
     description: "High-speed circular ring buffer for IoT, acoustic, and RF telemetry. Live SSE stream dispatching and event webhooks.",
-    binary: "datas-stream.exe",
+    binary: "datas-stream.exe (Git LFS)",
     command: "pip install aimiddleware-datas && datas-stream"
   },
   {
@@ -116,7 +118,7 @@ const products = [
     icon: Brain,
     role: "The Brain",
     description: "Long-horizon multi-agent state machine. Maintains DAGs with state checkpointing, yield & resume sleep cycles, and HITL approvals.",
-    binary: "aimiddleware.exe",
+    binary: "aimiddleware.exe (Git LFS)",
     command: "pip install aimiddleware-orchestrator && aimiddleware server"
   }
 ];
@@ -142,7 +144,7 @@ function Index() {
           <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary hover:bg-primary/20 flex items-center gap-1.5 transition-colors">
             <ExternalLink size={14} /> Open Studio Cockpit (:5173)
           </a>
-          <a href="#download" className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold hover:bg-secondary">Downloads</a>
+          <a href="#download" className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold hover:bg-secondary">Git LFS Downloads</a>
           <a href="#interest" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get early access</a>
         </div>
       </nav>
@@ -166,7 +168,7 @@ function Index() {
               <ExternalLink size={18} /> Launch Desktop Studio Cockpit
             </a>
             <a href="#download" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold flex items-center gap-2">
-              <Download size={18} /> Download Releases
+              <Download size={18} /> Git LFS Releases
             </a>
             <a href="#products" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold">
               Explore 4 Products
@@ -289,7 +291,7 @@ mission "autonomous-sector-survey":
         </div>
         <div className="flex gap-6">
           <a href="#products" className="hover:text-foreground">Architecture</a>
-          <a href="#download" className="hover:text-foreground">Releases</a>
+          <a href="#download" className="hover:text-foreground">Releases (Git LFS)</a>
           <Link to="/partner" className="text-primary hover:underline">Partner Program (PDF)</Link>
           <a href="#interest" className="text-primary hover:underline">Get early access</a>
         </div>
@@ -299,14 +301,15 @@ mission "autonomous-sector-survey":
 }
 
 function DownloadSection() {
-  const [activeTab, setActiveTab] = useState<"powershell" | "bash" | "pip" | "docker">("powershell");
+  const [activeTab, setActiveTab] = useState<"git-lfs" | "powershell" | "bash" | "pip" | "docker">("git-lfs");
   const [copied, setCopied] = useState(false);
 
   const installSnippets = {
-    powershell: "irm https://ai-middleware.io/install.ps1 | iex",
-    bash: "curl -fsSL https://ai-middleware.io/install.sh | bash",
-    pip: "pip install ai-middleware[all]",
-    docker: "curl -O https://ai-middleware.io/docker-compose.yml && docker compose up -d"
+    "git-lfs": "git clone https://github.com/skhy-ai/ai-middleware.git && cd ai-middleware && git lfs install && git lfs pull && python start_aimiddleware.py --all --with-ui",
+    powershell: "git clone https://github.com/skhy-ai/ai-middleware.git; cd ai-middleware; git lfs install; git lfs pull; python start_aimiddleware.py --all --with-ui",
+    bash: "git clone https://github.com/skhy-ai/ai-middleware.git && cd ai-middleware && git lfs install && git lfs pull && python start_aimiddleware.py --all --with-ui",
+    pip: "pip install git+https://github.com/skhy-ai/ai-middleware.git#subdirectory=packages/vidur",
+    docker: "docker run -d -p 8000-8003:8000-8003 -p 5173:5173 ghcr.io/skhy-ai/ai-middleware:latest"
   };
 
   const copyCommand = () => {
@@ -318,79 +321,124 @@ function DownloadSection() {
   return (
     <section id="download" className="mx-auto max-w-6xl px-6 py-24 border-t border-border">
       <div className="rounded-2xl border border-border bg-card p-10 md:p-16 glow-shadow">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">Open-Source Distribution</p>
+        <div className="max-w-3xl">
+          <div className="flex items-center gap-2">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">Open-Source Distribution</p>
+            <span className="rounded bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-400 border border-amber-500/20">
+              Git LFS Tracked
+            </span>
+          </div>
           <h2 className="mt-2 text-4xl font-bold md:text-5xl">Download & Install</h2>
-          <p className="mt-4 text-muted-foreground text-lg">
-            Install the complete ecosystem on your workstation or server. Available as standalone native binaries, 
-            one-line install scripts, PyPI packages, and container images.
+          <p className="mt-4 text-muted-foreground text-lg leading-relaxed">
+            Install the complete ecosystem on your workstation or server. Standalone platform installers 
+            are currently staged as <strong>Git LFS placeholders</strong> in the repository. Full local execution 
+            is available right now by cloning the repo with Git LFS or running via the unified launcher.
           </p>
+        </div>
+
+        {/* Git LFS Placeholder Notice Banner */}
+        <div className="mt-8 rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-amber-200">
+          <div className="flex items-start gap-3">
+            <Info className="text-amber-400 shrink-0 mt-0.5" size={20} />
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <h4 className="font-semibold text-amber-300 text-sm">Git LFS Staged Placeholders Notice</h4>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold uppercase">
+                  Git LFS Staged
+                </span>
+              </div>
+              <p className="text-xs text-amber-200/90 leading-relaxed">
+                The binary installers (<code className="font-mono bg-amber-500/20 px-1 py-0.5 rounded text-amber-200">.exe</code>, <code className="font-mono bg-amber-500/20 px-1 py-0.5 rounded text-amber-200">.dmg</code>, <code className="font-mono bg-amber-500/20 px-1 py-0.5 rounded text-amber-200">.AppImage</code>) linked below are currently <strong>Git LFS pointer placeholders</strong> hosted in the GitHub repository. To pull the binary payloads, ensure Git LFS is installed (<code className="font-mono bg-amber-500/20 px-1 py-0.5 rounded text-amber-200">git lfs install</code>) and run <code className="font-mono bg-amber-500/20 px-1 py-0.5 rounded text-amber-200">git lfs pull</code>, or run directly from source via the supervisor script.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Platform Downloads */}
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-background p-5 flex flex-col justify-between">
             <div>
-              <span className="text-xs font-mono text-primary font-bold">WINDOWS</span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-primary font-bold">WINDOWS</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-secondary text-muted-foreground border border-border">LFS Placeholder</span>
+              </div>
               <h3 className="text-lg font-bold mt-1">Windows x64</h3>
-              <p className="text-xs text-muted-foreground mt-1">Installer (.exe) or Portable Zip</p>
+              <p className="text-xs text-muted-foreground mt-1">NSIS Setup (.exe) or Portable Zip</p>
             </div>
             <div className="mt-6 flex flex-col gap-2">
               <a 
-                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-windows-setup.exe"
-                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90"
+                href="https://github.com/skhy-ai/ai-middleware/releases/download/v0.2.0/aimiddleware-windows-setup.exe"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
               >
-                <Download size={14} /> Download Installer (.exe)
+                <Download size={14} /> Download Installer (.exe) [Git LFS]
               </a>
               <a 
-                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-windows-x64.zip" 
+                href="https://github.com/skhy-ai/ai-middleware/releases/download/v0.2.0/aimiddleware-windows-x64.zip" 
+                target="_blank"
+                rel="noreferrer"
                 className="text-xs text-muted-foreground text-center hover:underline"
               >
-                Download Portable Zip (x64)
+                Download Portable Zip (x64) [Git LFS]
               </a>
             </div>
           </div>
 
           <div className="rounded-xl border border-border bg-background p-5 flex flex-col justify-between">
             <div>
-              <span className="text-xs font-mono text-primary font-bold">LINUX</span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-primary font-bold">LINUX</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-secondary text-muted-foreground border border-border">LFS Placeholder</span>
+              </div>
               <h3 className="text-lg font-bold mt-1">Linux x86_64</h3>
               <p className="text-xs text-muted-foreground mt-1">AppImage, Debian, or tar.gz</p>
             </div>
             <div className="mt-6 flex flex-col gap-2">
               <a 
-                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-linux-x86_64.AppImage"
-                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90"
+                href="https://github.com/skhy-ai/ai-middleware/releases/download/v0.2.0/aimiddleware-linux-x86_64.AppImage"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
               >
-                <Download size={14} /> Download AppImage
+                <Download size={14} /> Download AppImage [Git LFS]
               </a>
               <a 
-                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-linux-x86_64.tar.gz" 
+                href="https://github.com/skhy-ai/ai-middleware/releases/download/v0.2.0/aimiddleware-linux-x86_64.tar.gz" 
+                target="_blank"
+                rel="noreferrer"
                 className="text-xs text-muted-foreground text-center hover:underline"
               >
-                Download tar.gz Archive
+                Download tar.gz Archive [Git LFS]
               </a>
             </div>
           </div>
 
           <div className="rounded-xl border border-border bg-background p-5 flex flex-col justify-between">
             <div>
-              <span className="text-xs font-mono text-primary font-bold">MACOS</span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-primary font-bold">MACOS</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-secondary text-muted-foreground border border-border">LFS Placeholder</span>
+              </div>
               <h3 className="text-lg font-bold mt-1">macOS (Apple Silicon & Intel)</h3>
               <p className="text-xs text-muted-foreground mt-1">DMG with Metal Acceleration</p>
             </div>
             <div className="mt-6 flex flex-col gap-2">
               <a 
-                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-darwin-arm64.dmg"
-                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90"
+                href="https://github.com/skhy-ai/ai-middleware/releases/download/v0.2.0/aimiddleware-darwin-arm64.dmg"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground text-center flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
               >
-                <Download size={14} /> Apple Silicon (.dmg)
+                <Download size={14} /> Apple Silicon (.dmg) [Git LFS]
               </a>
               <a 
-                href="https://github.com/ai-middleware/releases/download/v0.2.0/aimiddleware-darwin-x64.dmg" 
+                href="https://github.com/skhy-ai/ai-middleware/releases/download/v0.2.0/aimiddleware-darwin-x64.dmg" 
+                target="_blank"
+                rel="noreferrer"
                 className="text-xs text-muted-foreground text-center hover:underline"
               >
-                Intel Mac (.dmg)
+                Intel Mac (.dmg) [Git LFS]
               </a>
             </div>
           </div>
@@ -398,32 +446,38 @@ function DownloadSection() {
 
         {/* Quickstart Command Tabs */}
         <div className="mt-12">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <span className="text-sm font-semibold flex items-center gap-2">
-              <Terminal size={16} className="text-primary" /> One-Line Quickstart Commands
+              <Terminal size={16} className="text-primary" /> Source &amp; Git LFS Commands
             </span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              <button 
+                onClick={() => setActiveTab("git-lfs")}
+                className={`px-3 py-1 text-xs rounded-md font-mono transition-colors ${activeTab === "git-lfs" ? "bg-primary text-primary-foreground font-bold" : "bg-background border border-border text-muted-foreground hover:text-foreground"}`}
+              >
+                Git LFS (Recommended)
+              </button>
               <button 
                 onClick={() => setActiveTab("powershell")}
-                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "powershell" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+                className={`px-3 py-1 text-xs rounded-md font-mono transition-colors ${activeTab === "powershell" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground hover:text-foreground"}`}
               >
                 PowerShell
               </button>
               <button 
                 onClick={() => setActiveTab("bash")}
-                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "bash" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+                className={`px-3 py-1 text-xs rounded-md font-mono transition-colors ${activeTab === "bash" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground hover:text-foreground"}`}
               >
                 Bash (Linux/Mac)
               </button>
               <button 
                 onClick={() => setActiveTab("pip")}
-                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "pip" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+                className={`px-3 py-1 text-xs rounded-md font-mono transition-colors ${activeTab === "pip" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground hover:text-foreground"}`}
               >
-                pip / uv
+                pip
               </button>
               <button 
                 onClick={() => setActiveTab("docker")}
-                className={`px-3 py-1 text-xs rounded-md font-mono ${activeTab === "docker" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground"}`}
+                className={`px-3 py-1 text-xs rounded-md font-mono transition-colors ${activeTab === "docker" ? "bg-primary text-primary-foreground" : "bg-background border border-border text-muted-foreground hover:text-foreground"}`}
               >
                 Docker
               </button>
@@ -431,16 +485,35 @@ function DownloadSection() {
           </div>
 
           <div className="relative rounded-lg border border-border bg-background p-4 font-mono text-sm flex items-center justify-between">
-            <span className="text-primary select-all overflow-x-auto">
+            <span className="text-primary select-all overflow-x-auto whitespace-pre-wrap break-all">
               $ {installSnippets[activeTab]}
             </span>
             <button
               onClick={copyCommand}
-              className="ml-4 p-2 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+              className="ml-4 p-2 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
               title="Copy Command"
             >
               {copied ? <Check size={16} className="text-primary" /> : <Copy size={16} />}
             </button>
+          </div>
+
+          {/* 3-Step Git LFS Setup Flow */}
+          <div className="mt-8 grid gap-3 sm:grid-cols-3 pt-6 border-t border-border/60">
+            <div className="rounded-lg border border-border/80 bg-background/50 p-4">
+              <span className="text-[11px] font-mono text-primary font-bold">STEP 1</span>
+              <p className="text-sm font-semibold mt-1">Install Git LFS</p>
+              <p className="text-xs text-muted-foreground mt-1">Run <code className="text-primary font-mono">git lfs install</code> once to enable large file tracking on your machine.</p>
+            </div>
+            <div className="rounded-lg border border-border/80 bg-background/50 p-4">
+              <span className="text-[11px] font-mono text-primary font-bold">STEP 2</span>
+              <p className="text-sm font-semibold mt-1">Pull Placeholders</p>
+              <p className="text-xs text-muted-foreground mt-1">Execute <code className="text-primary font-mono">git lfs pull</code> inside the repository to download binary payloads.</p>
+            </div>
+            <div className="rounded-lg border border-border/80 bg-background/50 p-4">
+              <span className="text-[11px] font-mono text-primary font-bold">STEP 3</span>
+              <p className="text-sm font-semibold mt-1">Run Full Stack</p>
+              <p className="text-xs text-muted-foreground mt-1">Start all 4 microservices + Studio Cockpit via <code className="text-primary font-mono">python start_aimiddleware.py --all --with-ui</code>.</p>
+            </div>
           </div>
         </div>
       </div>

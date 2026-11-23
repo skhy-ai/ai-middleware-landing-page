@@ -10,6 +10,7 @@ Built with **TanStack Start**, **TanStack Router**, **React 19**, **Tailwind CSS
 
 - **Architecture Showcase**: Interactive walkthrough of the decoupled multi-agent architecture (Vidur execution engine, DataC hygiene, DataS streaming telemetry, and aimiddleware orchestrator).
 - **Desktop Studio Cockpit Portal**: Direct entry point and download portal for the Electron / Web Operational Cockpit (`http://localhost:5173`).
+- **Git LFS Distribution & Installers**: Desktop & server installers are tracked as Git LFS placeholders in the core repository, with instructions for pulling assets with `git lfs pull` or running live from source.
 - **Partner Prospectus (`/partner`)**: Comprehensive 5-pillar strategic partnership framework, governance deck, and PDF export.
 - **Early Access & Telemetry Waitlist**: Fully integrated Supabase interest capture form with client-side schema validation (Zod).
 - **Responsive Dark Mode Design**: High-density engineering aesthetics designed with Radix UI and Tailwind CSS.
