@@ -1,11 +1,30 @@
 import { describe, expect, it } from "vitest";
 
-import { interestSchema, toSignupRow, WAITLIST_RECIPIENT_EMAIL, LAUNCH_DATE_LABEL, buildWaitlistMailtoUrl } from "@/lib/interest";
+import { 
+  interestSchema, 
+  toSignupRow, 
+  WAITLIST_RECIPIENT_EMAIL, 
+  LAUNCH_DATE_LABEL, 
+  buildWaitlistMailtoUrl,
+  WHATSAPP_CONTACTS
+} from "@/lib/interest";
 
 describe("Express interest and waitlist form rules", () => {
   it("defines the correct waitlist recipient and launch date", () => {
     expect(WAITLIST_RECIPIENT_EMAIL).toBe("babu@skhy.systems");
     expect(LAUNCH_DATE_LABEL).toBe("Dev 7, 2026");
+  });
+
+  it("configures official WhatsApp connect contact numbers for India, Malaysia, and US", () => {
+    expect(WHATSAPP_CONTACTS).toHaveLength(3);
+    const numbers = WHATSAPP_CONTACTS.map((c) => c.number);
+    expect(numbers).toContain("+91-933519-3489");
+    expect(numbers).toContain("+60-111-637-0315");
+    expect(numbers).toContain("+1-817-616-4295");
+
+    for (const contact of WHATSAPP_CONTACTS) {
+      expect(contact.url).toContain(`wa.me/${contact.cleanNumber}`);
+    }
   });
 
   it("builds a pre-filled mailto URL targeting babu@skhy.systems with Dev 7 2026 in subject", () => {

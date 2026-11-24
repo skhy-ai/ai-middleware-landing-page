@@ -1,6 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { interestSchema, roleOptions, WAITLIST_RECIPIENT_EMAIL, LAUNCH_DATE_LABEL, buildWaitlistMailtoUrl, type InterestFormValues } from "@/lib/interest";
+import { 
+  interestSchema, 
+  roleOptions, 
+  WAITLIST_RECIPIENT_EMAIL, 
+  LAUNCH_DATE_LABEL, 
+  buildWaitlistMailtoUrl, 
+  WHATSAPP_CONTACTS,
+  type InterestFormValues 
+} from "@/lib/interest";
 import { 
   Download, 
   Terminal, 
@@ -139,6 +147,14 @@ const products = [
   }
 ];
 
+function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29" />
+    </svg>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen overflow-hidden">
@@ -146,22 +162,59 @@ function Index() {
         <span className="font-display text-lg font-bold flex items-center gap-2">
           <span className="text-primary">◆</span> AI Middleware
         </span>
-        <div className="hidden gap-8 text-sm text-muted-foreground md:flex">
-          <a href="#products" className="hover:text-foreground">Architecture</a>
-          <a href="#features" className="hover:text-foreground">Features</a>
-          <a href="#download" className="hover:text-foreground">Download</a>
-          <a href="#deploy" className="hover:text-foreground">Deploy</a>
-          <Link to="/partner" className="text-primary hover:text-primary/80 font-medium">Partner Prospectus</Link>
-        </div>
+
+        {/* WhatsApp Direct Connect Contact Bar (replacing toplist headers) */}
         <div className="flex items-center gap-3">
-          <Link to="/partner" className="hidden sm:inline-flex rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary hover:bg-primary/20 items-center gap-1.5 transition-colors">
-            Partner Prospectus
-          </Link>
-          <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-semibold text-primary hover:bg-primary/20 flex items-center gap-1.5 transition-colors">
-            <ExternalLink size={14} /> Open Studio Cockpit (:5173)
+          <div className="hidden lg:flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-50/80 px-4 py-1.5 text-xs text-emerald-950 shadow-xs">
+            <WhatsAppIcon className="h-4 w-4 text-emerald-600 shrink-0" />
+            <span className="font-semibold text-emerald-800">WhatsApp to connect:</span>
+            {WHATSAPP_CONTACTS.map((c, i) => (
+              <span key={c.number} className="flex items-center gap-1.5">
+                {i > 0 && <span className="text-emerald-300">·</span>}
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono hover:text-emerald-700 hover:underline flex items-center gap-1"
+                  title={`Connect on WhatsApp (${c.region})`}
+                >
+                  <span>{c.flag}</span> {c.number}
+                </a>
+              </span>
+            ))}
+          </div>
+
+          {/* Medium Screen Compact View */}
+          <div className="hidden sm:flex lg:hidden items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50/80 px-3 py-1.5 text-xs text-emerald-950">
+            <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <span className="font-semibold text-emerald-800">WhatsApp:</span>
+            <a href={WHATSAPP_CONTACTS[0].url} target="_blank" rel="noreferrer" className="font-mono hover:underline">
+              {WHATSAPP_CONTACTS[0].flag} {WHATSAPP_CONTACTS[0].number}
+            </a>
+            <span className="text-emerald-300">·</span>
+            <a href={WHATSAPP_CONTACTS[2].url} target="_blank" rel="noreferrer" className="font-mono hover:underline">
+              {WHATSAPP_CONTACTS[2].flag} {WHATSAPP_CONTACTS[2].number}
+            </a>
+          </div>
+
+          {/* Mobile Screen View */}
+          <a
+            href={WHATSAPP_CONTACTS[0].url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex sm:hidden items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800"
+            title="Connect on WhatsApp"
+          >
+            <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600" />
+            <span>WhatsApp</span>
           </a>
-          <a href="#download" className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold hover:bg-secondary">Git LFS Downloads</a>
-          <a href="#waitlist" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity">Join the Waitlist</a>
+
+          <a
+            href="#waitlist"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+          >
+            Join the Waitlist
+          </a>
         </div>
       </nav>
 
@@ -316,15 +369,42 @@ mission "autonomous-sector-survey":
 
       <ExpressInterest />
 
-      <footer className="mx-auto max-w-6xl border-t border-border px-6 py-8 text-sm text-muted-foreground flex flex-col md:flex-row justify-between items-center gap-4">
+      <footer className="mx-auto max-w-6xl border-t border-border px-6 py-10 text-sm text-muted-foreground flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          © 2026 AI Middleware Foundation · Launching <strong>Dev 7, 2026</strong> · Contact: <a href="mailto:babu@skhy.systems" className="text-primary hover:underline">babu@skhy.systems</a>
+          <div className="font-semibold text-foreground flex items-center gap-2 mb-1">
+            <span className="text-primary">◆</span> AI Middleware
+          </div>
+          <div>
+            © 2026 AI Middleware Foundation · Launching <strong>Dev 7, 2026</strong> · Email:{" "}
+            <a href={`mailto:${WAITLIST_RECIPIENT_EMAIL}`} className="text-primary hover:underline font-semibold">
+              {WAITLIST_RECIPIENT_EMAIL}
+            </a>
+          </div>
         </div>
-        <div className="flex gap-6">
-          <a href="#products" className="hover:text-foreground">Architecture</a>
-          <a href="#download" className="hover:text-foreground">Releases (Git LFS)</a>
-          <Link to="/partner" className="text-primary hover:underline">Partner Program (PDF)</Link>
-          <a href="#waitlist" className="text-primary hover:underline font-semibold">Join the Waitlist (Dev 7, 2026)</a>
+
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-xs">
+          <div className="flex items-center gap-1.5 font-medium text-emerald-800">
+            <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600" />
+            <span className="font-semibold">WhatsApp to connect:</span>
+          </div>
+          <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-emerald-950">
+            {WHATSAPP_CONTACTS.map((c, i) => (
+              <span key={c.number} className="flex items-center gap-1.5">
+                {i > 0 && <span className="text-muted-foreground/40">·</span>}
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-primary hover:underline flex items-center gap-1"
+                >
+                  <span>{c.flag}</span> {c.number}
+                </a>
+              </span>
+            ))}
+          </div>
+          <a href="#waitlist" className="text-primary hover:underline font-semibold sm:ml-2">
+            Join Waitlist
+          </a>
         </div>
       </footer>
     </div>
@@ -644,6 +724,27 @@ function ExpressInterest() {
               Waitlist applications are submitted directly to <a href={`mailto:${WAITLIST_RECIPIENT_EMAIL}`} className="text-foreground hover:underline font-semibold">{WAITLIST_RECIPIENT_EMAIL}</a> for launch day invitations.
             </span>
           </div>
+          <div className="mt-6 rounded-lg border border-emerald-500/30 bg-emerald-50/70 p-4 text-xs text-emerald-950">
+            <div className="flex items-center gap-2 font-semibold text-emerald-900 mb-2">
+              <WhatsAppIcon className="h-4 w-4 text-emerald-600 shrink-0" />
+              <span>Connect on WhatsApp for Instant Inquiries &amp; Architecture:</span>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3 font-mono text-xs">
+              {WHATSAPP_CONTACTS.map((c) => (
+                <a
+                  key={c.number}
+                  href={c.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 rounded border border-emerald-500/20 bg-white/80 px-2.5 py-1.5 hover:bg-emerald-100/60 hover:text-emerald-900 transition-colors"
+                >
+                  <span>{c.flag}</span>
+                  <span className="truncate">{c.number}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
           <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
             <li className="flex gap-3"><span className="text-primary">→</span> Official Day-1 access on Dev 7, 2026</li>
             <li className="flex gap-3"><span className="text-primary">→</span> Direct download links for Vidur, DataC &amp; DataS executables</li>
@@ -661,6 +762,22 @@ function ExpressInterest() {
               <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto">
                 Thank you! Your waitlist submission for the <strong>Dev 7, 2026</strong> release has been forwarded to <strong>{WAITLIST_RECIPIENT_EMAIL}</strong>.
               </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2 font-mono text-xs text-emerald-800">
+                <span className="flex items-center gap-1 font-sans font-semibold">
+                  <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600" /> WhatsApp:
+                </span>
+                {WHATSAPP_CONTACTS.map((c) => (
+                  <a
+                    key={c.number}
+                    href={c.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline"
+                  >
+                    {c.flag} {c.number}
+                  </a>
+                ))}
+              </div>
               <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
                 {submittedData && (
                   <a

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { WHATSAPP_CONTACTS } from "@/lib/interest";
 import { 
   Printer, 
   Download, 
@@ -23,6 +24,14 @@ import {
   Mail,
   Compass
 } from "lucide-react";
+
+function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29" />
+    </svg>
+  );
+}
 
 export const Route = createFileRoute("/partner")({
   head: () => ({
@@ -59,23 +68,25 @@ export function PartnerProspectusPage() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden md:flex items-center gap-1 bg-background border border-border rounded-lg p-1 text-xs">
-              <a href="#page-1" className="px-2.5 py-1 rounded text-muted-foreground hover:text-foreground transition-colors">
-                Page 1: Defense Core
-              </a>
-              <a href="#page-2" className="px-2.5 py-1 rounded text-muted-foreground hover:text-foreground transition-colors">
-                Page 2: Partner Tracks
-              </a>
+            {/* WhatsApp to connect */}
+            <div className="hidden md:flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50/80 px-3 py-1 text-xs text-emerald-950">
+              <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <span className="font-semibold text-emerald-800">WhatsApp:</span>
+              {WHATSAPP_CONTACTS.map((c, i) => (
+                <span key={c.number} className="flex items-center gap-1.5">
+                  {i > 0 && <span className="text-emerald-300">·</span>}
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono hover:text-emerald-700 hover:underline flex items-center gap-1"
+                    title={`Connect on WhatsApp (${c.region})`}
+                  >
+                    <span>{c.flag}</span> {c.number}
+                  </a>
+                </span>
+              ))}
             </div>
-
-            <a
-              href="http://localhost:5173"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden lg:flex items-center gap-1.5 rounded-lg border border-border bg-secondary/60 px-3 py-1.5 text-xs font-semibold hover:bg-secondary transition-colors"
-            >
-              <ExternalLink size={13} /> Studio Cockpit (:5173)
-            </a>
 
             <button
               onClick={handlePrint}
@@ -519,12 +530,28 @@ export function PartnerProspectusPage() {
                     <a href="mailto:partners@ai-middleware.io" className="text-primary hover:underline font-bold">partners@ai-middleware.io</a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-muted-foreground">Intake Portal:</span>
-                    <a href="/#interest" className="text-primary hover:underline font-bold">ai-middleware.io/#interest</a>
+                    <span className="text-muted-foreground">Lead Architect:</span>
+                    <a href="mailto:babu@skhy.systems" className="text-primary hover:underline font-bold">babu@skhy.systems</a>
+                  </div>
+                  <div className="flex flex-col gap-1 pt-1">
+                    <span className="text-muted-foreground">WhatsApp Connect:</span>
+                    <div className="flex flex-wrap gap-2 text-emerald-800">
+                      {WHATSAPP_CONTACTS.map((c) => (
+                        <a
+                          key={c.number}
+                          href={c.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="hover:underline hover:text-emerald-950 font-bold"
+                        >
+                          {c.flag} {c.number}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-muted-foreground">Operator Cockpit:</span>
-                    <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="text-primary hover:underline font-bold">localhost:5173</a>
+                    <span className="text-muted-foreground">Intake Portal:</span>
+                    <a href="/#waitlist" className="text-primary hover:underline font-bold">ai-middleware.io/#waitlist</a>
                   </div>
                 </div>
               </div>

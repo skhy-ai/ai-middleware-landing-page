@@ -65,6 +65,42 @@ export const roleOptions = [
 export const WAITLIST_RECIPIENT_EMAIL = "babu@skhy.systems";
 export const LAUNCH_DATE_LABEL = "Dev 7, 2026";
 
+export type WhatsAppContact = {
+  country: string;
+  flag: string;
+  region: string;
+  number: string;
+  cleanNumber: string;
+  url: string;
+};
+
+export const WHATSAPP_CONTACTS: readonly WhatsAppContact[] = [
+  {
+    country: "IN",
+    flag: "🇮🇳",
+    region: "India",
+    number: "+91-933519-3489",
+    cleanNumber: "919335193489",
+    url: "https://wa.me/919335193489?text=Hi%20AI%20Middleware%20Team%2C%20I%20would%20like%20to%20connect.",
+  },
+  {
+    country: "MY",
+    flag: "🇲🇾",
+    region: "Malaysia",
+    number: "+60-111-637-0315",
+    cleanNumber: "601116370315",
+    url: "https://wa.me/601116370315?text=Hi%20AI%20Middleware%20Team%2C%20I%20would%20like%20to%20connect.",
+  },
+  {
+    country: "US",
+    flag: "🇺🇸",
+    region: "US / Americas",
+    number: "+1-817-616-4295",
+    cleanNumber: "18176164295",
+    url: "https://wa.me/18176164295?text=Hi%20AI%20Middleware%20Team%2C%20I%20would%20like%20to%20connect.",
+  },
+] as const;
+
 /** Builds a pre-filled mailto link directing waitlist submissions to babu@skhy.systems */
 export function buildWaitlistMailtoUrl(values: InterestFormValues): string {
   const subject = encodeURIComponent(`AI Middleware Waitlist - Dev 7 2026 (${values.email})`);
