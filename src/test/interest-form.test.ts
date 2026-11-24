@@ -1,8 +1,26 @@
 import { describe, expect, it } from "vitest";
 
-import { interestSchema, toSignupRow } from "@/lib/interest";
+import { interestSchema, toSignupRow, WAITLIST_RECIPIENT_EMAIL, LAUNCH_DATE_LABEL, buildWaitlistMailtoUrl } from "@/lib/interest";
 
-describe("Express interest form rules", () => {
+describe("Express interest and waitlist form rules", () => {
+  it("defines the correct waitlist recipient and launch date", () => {
+    expect(WAITLIST_RECIPIENT_EMAIL).toBe("babu@skhy.systems");
+    expect(LAUNCH_DATE_LABEL).toBe("Dev 7, 2026");
+  });
+
+  it("builds a pre-filled mailto URL targeting babu@skhy.systems with Dev 7 2026 in subject", () => {
+    const url = buildWaitlistMailtoUrl({
+      email: "engineer@company.com",
+      name: "Alex Vance",
+      role: "Platform / infra",
+      useCase: "Orchestrate 22 task pipelines with Vidur"
+    });
+
+    expect(url).toContain("mailto:babu@skhy.systems");
+    expect(url).toContain("Dev%207%202026");
+    expect(url).toContain("engineer%40company.com");
+    expect(url).toContain("Alex%20Vance");
+  });
   it("accepts a complete submission and stores the email lower-cased", () => {
     const parsed = interestSchema.safeParse({
       email: "  Priya@Company.com  ",

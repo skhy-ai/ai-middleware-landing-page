@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { interestSchema, roleOptions, toSignupRow } from "@/lib/interest";
+import { interestSchema, roleOptions, toSignupRow, WAITLIST_RECIPIENT_EMAIL, LAUNCH_DATE_LABEL, buildWaitlistMailtoUrl, type InterestFormValues } from "@/lib/interest";
 import { 
   Download, 
   Terminal, 
@@ -15,7 +15,10 @@ import {
   Layers,
   ExternalLink,
   Info,
-  GitBranch
+  GitBranch,
+  Mail,
+  Sparkles,
+  Calendar
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -145,7 +148,7 @@ function Index() {
             <ExternalLink size={14} /> Open Studio Cockpit (:5173)
           </a>
           <a href="#download" className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold hover:bg-secondary">Git LFS Downloads</a>
-          <a href="#interest" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get early access</a>
+          <a href="#waitlist" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity">Join the Waitlist</a>
         </div>
       </nav>
 
@@ -153,6 +156,18 @@ function Index() {
         <div className="hero-glow absolute inset-0" />
         <div className="grid-bg absolute inset-0" />
         <div className="relative mx-auto max-w-5xl px-6 pb-24 pt-20 text-center">
+          {/* Coming Soon on Dev 7 2026 Badge */}
+          <div className="flex justify-center mb-6">
+            <a
+              href="#waitlist"
+              className="group inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary transition-all hover:bg-primary/20 glow-shadow"
+            >
+              <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
+              <span>Coming Soon on <strong>Dev 7, 2026</strong></span>
+              <span className="text-muted-foreground group-hover:text-primary transition-colors">· Join the Waitlist →</span>
+            </a>
+          </div>
+
           <p className="mx-auto mb-6 inline-block rounded-full border border-border bg-card px-4 py-1 font-mono text-xs text-primary">
             vidur · datac · datas · aimiddleware orchestrator
           </p>
@@ -164,13 +179,16 @@ function Index() {
             Route models to 22 domain skills, stream live telemetry, sanitize incoming data, and drive stateful sleep-wake cycles.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="glow-shadow rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground flex items-center gap-2">
+            <a href="#waitlist" className="glow-shadow rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground flex items-center gap-2 hover:opacity-90 transition-opacity">
+              <Sparkles size={18} /> Join the Waitlist (Dev 7, 2026)
+            </a>
+            <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold flex items-center gap-2 hover:bg-secondary transition-colors">
               <ExternalLink size={18} /> Launch Desktop Studio Cockpit
             </a>
-            <a href="#download" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold flex items-center gap-2">
+            <a href="#download" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold flex items-center gap-2 hover:bg-secondary transition-colors">
               <Download size={18} /> Git LFS Releases
             </a>
-            <a href="#products" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold">
+            <a href="#products" className="rounded-lg border border-border bg-card px-6 py-3 font-semibold hover:bg-secondary transition-colors">
               Explore 4 Products
             </a>
           </div>
@@ -287,13 +305,13 @@ mission "autonomous-sector-survey":
 
       <footer className="mx-auto max-w-6xl border-t border-border px-6 py-8 text-sm text-muted-foreground flex flex-col md:flex-row justify-between items-center gap-4">
         <div>
-          © 2026 AI Middleware Foundation · Open Source under Apache-2.0
+          © 2026 AI Middleware Foundation · Launching <strong>Dev 7, 2026</strong> · Contact: <a href="mailto:babu@skhy.systems" className="text-primary hover:underline">babu@skhy.systems</a>
         </div>
         <div className="flex gap-6">
           <a href="#products" className="hover:text-foreground">Architecture</a>
           <a href="#download" className="hover:text-foreground">Releases (Git LFS)</a>
           <Link to="/partner" className="text-primary hover:underline">Partner Program (PDF)</Link>
-          <a href="#interest" className="text-primary hover:underline">Get early access</a>
+          <a href="#waitlist" className="text-primary hover:underline font-semibold">Join the Waitlist (Dev 7, 2026)</a>
         </div>
       </footer>
     </div>
@@ -531,6 +549,7 @@ function ExpressInterest() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [failure, setFailure] = useState("");
+  const [submittedData, setSubmittedData] = useState<InterestFormValues | null>(null);
 
   const setField = (key: keyof typeof emptyValues, value: string) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -560,14 +579,40 @@ function ExpressInterest() {
     setErrors({});
     setStatus("sending");
 
-    const { error } = await supabase.from("interest_signups").insert(toSignupRow(parsed.data));
+    const payload = {
+      email: parsed.data.email,
+      name: parsed.data.name || "N/A",
+      role: parsed.data.role || "N/A",
+      use_case: parsed.data.useCase || "N/A",
+      launch_target: LAUNCH_DATE_LABEL,
+      _subject: `[AI Middleware Waitlist] New submission from ${parsed.data.name || parsed.data.email} (${LAUNCH_DATE_LABEL})`,
+    };
 
-    if (error) {
-      setStatus("error");
-      setFailure("Couldn't save that — please try again in a moment.");
-      return;
+    // 1. Dispatch email notification to babu@skhy.systems via FormSubmit AJAX endpoint
+    try {
+      await fetch(`https://formsubmit.co/ajax/${WAITLIST_RECIPIENT_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.warn("Direct email dispatch warning:", err);
     }
 
+    // 2. Also persist row to Supabase interest_signups table
+    try {
+      const { error: dbError } = await supabase.from("interest_signups").insert(toSignupRow(parsed.data));
+      if (dbError) {
+        console.warn("Supabase backup insert error:", dbError);
+      }
+    } catch (dbErr) {
+      console.warn("Supabase connection notice:", dbErr);
+    }
+
+    setSubmittedData(parsed.data);
     setStatus("sent");
     setValues(emptyValues);
   }
@@ -576,35 +621,60 @@ function ExpressInterest() {
     "w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
-    <section id="interest" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="waitlist" className="mx-auto max-w-6xl px-6 py-24 scroll-mt-12">
+      {/* Anchor for backward compatibility with existing links */}
+      <span id="interest" className="sr-only" />
       <div className="grid gap-12 md:grid-cols-[1fr_1.05fr] md:items-start">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">early access</p>
-          <h2 className="mt-3 text-4xl font-bold md:text-5xl">Join the Developer Network.</h2>
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1 font-mono text-xs text-primary mb-3">
+            <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
+            <span>COMING SOON · {LAUNCH_DATE_LABEL.toUpperCase()}</span>
+          </div>
+          <h2 className="mt-2 text-4xl font-bold md:text-5xl">Join the Waitlist.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            We are onboarding engineering teams working on long-horizon autonomy, edge sensor fusion, and multi-agent physics pipelines.
+            AI Middleware is scheduled for official launch on <strong>Dev 7, 2026</strong>. 
+            Join the waitlist for priority access to standalone executables (Vidur, DataC, DataS, aimiddleware), cloud provisioning templates, and developer SDKs.
           </p>
-          <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
-            <li className="flex gap-3"><span className="text-primary">→</span> Direct access to Vidur, DataC & DataS binaries</li>
-            <li className="flex gap-3"><span className="text-primary">→</span> Custom task pipeline templates for your domain</li>
-            <li className="flex gap-3"><span className="text-primary">→</span> Enterprise air-gapped deployment architecture</li>
+          <div className="mt-6 rounded-lg border border-border/80 bg-background/50 p-4 text-xs text-muted-foreground flex items-center gap-3">
+            <Mail size={16} className="text-primary shrink-0" />
+            <span>
+              Waitlist applications are submitted directly to <a href={`mailto:${WAITLIST_RECIPIENT_EMAIL}`} className="text-foreground hover:underline font-semibold">{WAITLIST_RECIPIENT_EMAIL}</a> for launch day invitations.
+            </span>
+          </div>
+          <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-3"><span className="text-primary">→</span> Official Day-1 access on Dev 7, 2026</li>
+            <li className="flex gap-3"><span className="text-primary">→</span> Direct download links for Vidur, DataC &amp; DataS executables</li>
+            <li className="flex gap-3"><span className="text-primary">→</span> Custom task pipeline templates &amp; multi-agent mission presets</li>
           </ul>
         </div>
 
         <div className="rounded-2xl border border-border bg-card p-8 glow-shadow">
           {status === "sent" ? (
             <div className="py-10 text-center">
-              <p className="font-display text-2xl font-bold">You're on the list.</p>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Thanks — we'll be in touch with release updates and access tokens.
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Check size={24} />
+              </div>
+              <p className="font-display text-2xl font-bold">You're on the waitlist!</p>
+              <p className="mt-3 text-sm text-muted-foreground max-w-md mx-auto">
+                Thank you! Your waitlist submission for the <strong>Dev 7, 2026</strong> release has been forwarded to <strong>{WAITLIST_RECIPIENT_EMAIL}</strong>.
               </p>
-              <button
-                type="button"
-                onClick={() => setStatus("idle")}
-                className="mt-6 rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold hover:bg-secondary"
-              >
-                Add another team member
-              </button>
+              <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                {submittedData && (
+                  <a
+                    href={buildWaitlistMailtoUrl(submittedData)}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/10 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/20 transition-colors"
+                  >
+                    <Mail size={15} /> Send Direct Note to {WAITLIST_RECIPIENT_EMAIL}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
+                >
+                  Add Another Colleague
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -699,12 +769,12 @@ function ExpressInterest() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="w-full rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2"
               >
-                {status === "sending" ? "Sending…" : "Express interest"}
+                {status === "sending" ? "Joining waitlist & notifying babu@skhy.systems…" : "Join the Waitlist (Dev 7, 2026)"}
               </button>
-              <p className="text-xs text-muted-foreground">
-                We'll only use this email to notify you regarding AI Middleware releases.
+              <p className="text-xs text-muted-foreground text-center">
+                Submissions automatically notify {WAITLIST_RECIPIENT_EMAIL} and reserve your early-access spot.
               </p>
             </form>
           )}

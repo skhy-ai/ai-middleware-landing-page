@@ -61,3 +61,16 @@ export const roleOptions = [
   "Platform / infra",
   "Something else",
 ] as const;
+
+export const WAITLIST_RECIPIENT_EMAIL = "babu@skhy.systems";
+export const LAUNCH_DATE_LABEL = "Dev 7, 2026";
+
+/** Builds a pre-filled mailto link directing waitlist submissions to babu@skhy.systems */
+export function buildWaitlistMailtoUrl(values: InterestFormValues): string {
+  const subject = encodeURIComponent(`AI Middleware Waitlist - Dev 7 2026 (${values.email})`);
+  const body = encodeURIComponent(
+    `Hi Babu,\n\nI joined the waitlist for AI Middleware launch on Dev 7, 2026.\n\nMy Details:\n- Email: ${values.email}\n- Name: ${values.name || "N/A"}\n- Role: ${values.role || "N/A"}\n- What I want to build: ${values.useCase || "N/A"}\n\nLooking forward to the release!`
+  );
+  return `mailto:${WAITLIST_RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
