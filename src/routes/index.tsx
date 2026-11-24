@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { interestSchema, roleOptions, toSignupRow, WAITLIST_RECIPIENT_EMAIL, LAUNCH_DATE_LABEL, buildWaitlistMailtoUrl, type InterestFormValues } from "@/lib/interest";
+import { interestSchema, roleOptions, WAITLIST_RECIPIENT_EMAIL, LAUNCH_DATE_LABEL, buildWaitlistMailtoUrl, type InterestFormValues } from "@/lib/interest";
 import { 
   Download, 
   Terminal, 
@@ -25,14 +24,14 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
-      { name: "description", content: "Long-horizon multi-agent control plane powered by Vidur (Execution), DataC (Acquisition & Hygiene) and DataS (Telemetry Streaming) — open-source, modular, self-hostable." },
+      { name: "description", content: "Long-horizon multi-agent control plane powered by Vidur (Execution), DataC (Acquisition & Hygiene) and DataS (Telemetry Streaming) — open-source, modular, self-hostable. Coming Dev 7, 2026." },
       { property: "og:title", content: "AI Middleware — Vidur, DataC & DataS" },
-      { property: "og:description", content: "Route models, execute 22-domain task pipelines, audit data streams and orchestrate stateful multi-week missions." },
+      { property: "og:description", content: "Route models, execute 22-domain task pipelines, audit data streams and orchestrate stateful multi-week missions. Join waitlist for Dev 7, 2026." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://aimiddleware.io/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://aimiddleware.io/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -42,9 +41,23 @@ export const Route = createFileRoute("/")({
           name: "AI Middleware",
           applicationCategory: "DeveloperApplication",
           operatingSystem: "Linux, macOS, Windows",
+          releaseDate: "2026-12-07",
           description:
-            "Modular open-source AI middleware framework consisting of Vidur execution gateway, DataC data hygiene, DataS streaming, and aimiddleware orchestrator.",
+            "Modular open-source AI middleware framework consisting of Vidur execution gateway, DataC data hygiene, DataS streaming, and aimiddleware orchestrator. Launching Dev 7, 2026.",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          author: {
+            "@type": "Organization",
+            name: "AI Middleware / SKHY Systems",
+            email: "babu@skhy.systems",
+            url: "https://aimiddleware.io",
+          },
+          featureList: [
+            "Vidur Execution Plane with model registry and 22-domain task pipelines",
+            "DataC Acquisition & Hygiene with sandbox quarantine and RAG staging",
+            "DataS Real-Time Telemetry with SSE egress and webhook alerts",
+            "aimiddleware Control Plane with PostgreSQL checkpointed LangGraph DAG",
+            "Decoupled stand-alone executables and unified desktop cockpit",
+          ],
         }),
       },
     ],
@@ -193,13 +206,13 @@ function Index() {
             </a>
           </div>
 
-          <div className="mx-auto mt-16 max-w-3xl rounded-xl border border-border bg-card p-6 text-left font-mono text-sm glow-shadow">
+          <div className="mx-auto mt-16 max-w-3xl rounded-xl border border-slate-200 bg-slate-50/80 p-6 text-left font-mono text-sm shadow-sm">
             <div className="mb-4 flex gap-2">
-              <span className="h-3 w-3 rounded-full bg-destructive" />
-              <span className="h-3 w-3 rounded-full bg-accent" />
-              <span className="h-3 w-3 rounded-full bg-primary" />
+              <span className="h-3 w-3 rounded-full bg-rose-500" />
+              <span className="h-3 w-3 rounded-full bg-amber-400" />
+              <span className="h-3 w-3 rounded-full bg-emerald-500" />
             </div>
-            <pre className="overflow-x-auto text-muted-foreground">{`# Multi-Day Long-Horizon Mission DAG
+            <pre className="overflow-x-auto text-slate-700">{`# Multi-Day Long-Horizon Mission DAG
 mission "autonomous-sector-survey":
   control_plane -> `}<span className="text-primary">aimiddleware@port:8003</span>{` [PostgreSQL Checkpointer]
   step 01: plan         task: vidur://meta-planner -> generate JSON DAG
@@ -588,7 +601,7 @@ function ExpressInterest() {
       _subject: `[AI Middleware Waitlist] New submission from ${parsed.data.name || parsed.data.email} (${LAUNCH_DATE_LABEL})`,
     };
 
-    // 1. Dispatch email notification to babu@skhy.systems via FormSubmit AJAX endpoint
+    // Dispatch email notification to babu@skhy.systems via FormSubmit AJAX endpoint
     try {
       await fetch(`https://formsubmit.co/ajax/${WAITLIST_RECIPIENT_EMAIL}`, {
         method: "POST",
@@ -600,16 +613,6 @@ function ExpressInterest() {
       });
     } catch (err) {
       console.warn("Direct email dispatch warning:", err);
-    }
-
-    // 2. Also persist row to Supabase interest_signups table
-    try {
-      const { error: dbError } = await supabase.from("interest_signups").insert(toSignupRow(parsed.data));
-      if (dbError) {
-        console.warn("Supabase backup insert error:", dbError);
-      }
-    } catch (dbErr) {
-      console.warn("Supabase connection notice:", dbErr);
     }
 
     setSubmittedData(parsed.data);

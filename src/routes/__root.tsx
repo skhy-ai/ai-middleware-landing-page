@@ -8,10 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -36,11 +35,8 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
+  console.error("Runtime error caught:", error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -78,14 +74,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ModelFlow Studio — AI middleware for models, pipelines & agents" },
-      { name: "description", content: "Route models to tasks, compose task pipelines with custom code, orchestrate agents and connect MCP servers — self-hosted on your own GPU or cloud." },
-      { name: "author", content: "ModelFlow Studio" },
-      { property: "og:title", content: "ModelFlow Studio — AI middleware" },
-      { property: "og:description", content: "Route models, build task pipelines, orchestrate agents and connect MCP servers from one chat." },
+      { title: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      {
+        name: "description",
+        content:
+          "Modular open-source AI middleware control plane: Vidur execution engine, DataC data hygiene, DataS streaming telemetry, and aimiddleware stateful orchestrator. Launching Dev 7, 2026.",
+      },
+      {
+        name: "keywords",
+        content:
+          "AI middleware, Vidur, DataC, DataS, aimiddleware, multi-agent orchestration, LangGraph DAG, ROS2 telemetry, edge AI, self-hosted LLM, task pipelines, Dev 7 2026",
+      },
+      { name: "author", content: "AI Middleware" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:title", content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      {
+        property: "og:description",
+        content:
+          "Route models to 22 domain skills, stream live telemetry, sanitize incoming data, and orchestrate stateful multi-agent DAGs on your own infrastructure. Launching Dev 7, 2026.",
+      },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "ModelFlow Studio" },
+      { property: "og:site_name", content: "AI Middleware" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      {
+        name: "twitter:description",
+        content:
+          "Route models, build 22 domain task pipelines, sanitize data streams, and orchestrate stateful long-horizon agents. Coming Dev 7, 2026.",
+      },
     ],
     links: [
       {
@@ -97,7 +113,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono&family=Space+Grotesk:wght@500;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
     ],
   }),
   shellComponent: RootShell,
