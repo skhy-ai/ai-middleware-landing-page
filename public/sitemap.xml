@@ -44,7 +44,7 @@
 
   <!-- Git LFS Binary Downloads & Desktop Studio Cockpit -->
   <url>
-    <loc>https://ai-middleware.io/#download</loc>
+    <loc>https://aimiddleware.io/#download</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -52,7 +52,7 @@
 
   <!-- Multi-Cloud & Bare Metal Deployment (AWS, Azure, GCP, GPU Clouds) -->
   <url>
-    <loc>https://ai-middleware.io/#deploy</loc>
+    <loc>https://aimiddleware.io/#deploy</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -60,7 +60,7 @@
 
   <!-- Defense & Industrial Partner Prospectus -->
   <url>
-    <loc>https://ai-middleware.io/partner</loc>
+    <loc>https://aimiddleware.io/partner</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
