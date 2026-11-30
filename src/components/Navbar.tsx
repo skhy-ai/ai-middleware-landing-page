@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const NAV_LINKS = [
+  { label: "Hot-Swap", href: "/#hot-swap" },
   { label: "Need", href: "/#need" },
   { label: "Features", href: "/#features" },
   { label: "Architecture", href: "/#architecture" },
