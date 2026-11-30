@@ -62,6 +62,7 @@ export interface InstallerTier {
   windowsBat: string;
   macosPkg: string;
   macosBin: string;
+  linuxBin: string;
   linuxDeb: string;
   linuxTar: string;
   unixSh: string;
@@ -79,7 +80,7 @@ export interface TutorialStep {
 export interface TutorialModule {
   id: string;
   number: string;
-  category: "Setup" | "Data Planes" | "Orchestration" | "Gateway & UI";
+  category: "Setup" | "Data Planes" | "Orchestration" | "Gateway & UI" | "MCP & Scientific";
   title: string;
   duration: string;
   prerequisites?: string;
@@ -375,10 +376,10 @@ export const ARCHITECTURE_PLANES: ArchitecturePlane[] = [
   },
 ];
 
-const GITHUB_DOWNLOADS_BASE =
-  "https://github.com/skhy-ai/ai-middleware-landing-page/tree/main/public/downloads";
-const PUBLIC_RELEASE_BASE =
-  "https://github.com/skhy-ai/ai-middleware-landing-page/releases/latest/download";
+const GITHUB_LFS_CLI_BASE =
+  "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads/cli";
+const GITHUB_LFS_INSTALLERS_BASE =
+  "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads/installers";
 
 export const INSTALLER_TIERS: InstallerTier[] = [
   {
@@ -386,13 +387,14 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Core Bundle",
     hardwareTarget: "Any OS · Control Plane + Feature Engineering (no heavy ML engine)",
     engines: "AI Gateway, DataC, DataS, Orchestrator, NetworkX, NumPy/SciPy/Pandas",
-    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware.exe`,
-    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/core/install_core.bat`,
-    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-macos-arm64-0.2.0.pkg`,
-    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-macos-arm64`,
-    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-amd64-0.2.0.deb`,
-    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-x86_64-0.2.0.tar.gz`,
-    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/core/install_core.sh`,
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/aimiddleware.exe`,
+    windowsBat: "/downloads/tiers/core/install_core.bat",
+    macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-core-macos-arm64-main.pkg`,
+    macosBin: `${GITHUB_LFS_CLI_BASE}/aimiddleware-macos-arm64`,
+    linuxBin: `${GITHUB_LFS_CLI_BASE}/aimiddleware-linux-x86_64`,
+    linuxDeb: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-core-linux-amd64-0.2.0.deb`,
+    linuxTar: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-core-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: "/downloads/tiers/core/install_core.sh",
     cliFlag: "--bundle core",
   },
   {
@@ -400,13 +402,14 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 0 · CPU-Only",
     hardwareTarget: "Tier 0A/0B/0C · Laptops & Workstations without discrete GPU",
     engines: "llama.cpp, OpenVINO (opt-in), ONNX Runtime",
-    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu.exe`,
-    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier0-cpu/install_tier0-cpu.bat`,
-    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-macos-arm64-0.2.0.pkg`,
-    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-macos-arm64`,
-    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-linux-amd64-0.2.0.deb`,
-    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-linux-x86_64-0.2.0.tar.gz`,
-    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier0-cpu/install_tier0-cpu.sh`,
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier0-cpu/aimiddleware-tier0-cpu.exe`,
+    windowsBat: "/downloads/tiers/tier0-cpu/install_tier0-cpu.bat",
+    macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-tier0-cpu-macos-arm64-main.pkg`,
+    macosBin: `${GITHUB_LFS_CLI_BASE}/tier0-cpu/aimiddleware-tier0-cpu-macos-arm64`,
+    linuxBin: `${GITHUB_LFS_CLI_BASE}/tier0-cpu/aimiddleware-tier0-cpu-linux-x86_64`,
+    linuxDeb: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier0-cpu-linux-amd64-0.2.0.deb`,
+    linuxTar: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier0-cpu-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: "/downloads/tiers/tier0-cpu/install_tier0-cpu.sh",
     cliFlag: "--bundle tier0-cpu",
   },
   {
@@ -414,13 +417,14 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 1 · Edge GPU (8GB)",
     hardwareTarget: "Tier 1A/1B · Entry & Legacy 8GB VRAM GPUs",
     engines: "FreeToken MoE + Faster-Whisper + Torch CUDA",
-    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier1-edge-gpu.exe`,
-    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier1-edge-gpu/install_tier1-edge-gpu.bat`,
-    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-macos-arm64-0.2.0.pkg`,
-    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-macos-arm64`,
-    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier1-edge-gpu-linux-amd64-0.2.0.deb`,
-    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier1-edge-gpu-linux-x86_64-0.2.0.tar.gz`,
-    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier1-edge-gpu/install_tier1-edge-gpu.sh`,
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe`,
+    windowsBat: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.bat",
+    macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-core-macos-arm64-main.pkg`,
+    macosBin: `${GITHUB_LFS_CLI_BASE}/aimiddleware-macos-arm64`,
+    linuxBin: `${GITHUB_LFS_CLI_BASE}/tier1-edge-gpu/aimiddleware-tier1-edge-gpu-linux-x86_64`,
+    linuxDeb: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier1-edge-gpu-linux-amd64-0.2.0.deb`,
+    linuxTar: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier1-edge-gpu-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.sh",
     cliFlag: "--bundle tier1-edge-gpu",
   },
   {
@@ -428,13 +432,14 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 2/3 · FreeToken Powerhouse",
     hardwareTarget: "16GB–32GB+ GPU + 64GB–192GB Host RAM",
     engines: "FreeToken Hybrid CPU-GPU MoE (q* policy + LRU cache)",
-    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier2-3-freetoken.exe`,
-    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier2-3-freetoken/install_tier2-3-freetoken.bat`,
-    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64-0.2.0.pkg`,
-    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64`,
-    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier2-3-freetoken-linux-amd64-0.2.0.deb`,
-    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier2-3-freetoken-linux-x86_64-0.2.0.tar.gz`,
-    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier2-3-freetoken/install_tier2-3-freetoken.sh`,
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe`,
+    windowsBat: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.bat",
+    macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-tier4-apple-mlx-macos-arm64-main.pkg`,
+    macosBin: `${GITHUB_LFS_CLI_BASE}/tier4-apple-mlx/aimiddleware-tier4-apple-mlx-macos-arm64`,
+    linuxBin: `${GITHUB_LFS_CLI_BASE}/tier2-3-freetoken/aimiddleware-tier2-3-freetoken-linux-x86_64`,
+    linuxDeb: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier2-3-freetoken-linux-amd64-0.2.0.deb`,
+    linuxTar: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier2-3-freetoken-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.sh",
     cliFlag: "--bundle tier2-3-freetoken",
   },
   {
@@ -442,13 +447,14 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 4 · Apple Silicon MLX",
     hardwareTarget: "Apple M1/M2/M3/M4 Unified Memory",
     engines: "Apple MLX + mlx-lm + Metal acceleration",
-    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx.exe`,
-    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier4-apple-mlx/install_tier4-apple-mlx.bat`,
-    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64-0.2.0.pkg`,
-    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64`,
-    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-amd64-0.2.0.deb`,
-    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-x86_64-0.2.0.tar.gz`,
-    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier4-apple-mlx/install_tier4-apple-mlx.sh`,
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe`,
+    windowsBat: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.bat",
+    macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-tier4-apple-mlx-macos-arm64-main.pkg`,
+    macosBin: `${GITHUB_LFS_CLI_BASE}/tier4-apple-mlx/aimiddleware-tier4-apple-mlx-macos-arm64`,
+    linuxBin: `${GITHUB_LFS_CLI_BASE}/aimiddleware-linux-x86_64`,
+    linuxDeb: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-core-linux-amd64-0.2.0.deb`,
+    linuxTar: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-core-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.sh",
     cliFlag: "--bundle tier4-apple-mlx",
   },
   {
@@ -456,37 +462,38 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 5/6 · Datacenter & Multi-GPU",
     hardwareTarget: "RTX PRO 6000 / H100 / H200 / B200 Clusters",
     engines: "FreeToken / vLLM / SGLang high-throughput serving",
-    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier5-6-datacenter.exe`,
-    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier5-6-datacenter/install_tier5-6-datacenter.bat`,
-    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-macos-arm64-0.2.0.pkg`,
-    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-macos-arm64`,
-    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier5-6-datacenter-linux-amd64-0.2.0.deb`,
-    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier5-6-datacenter-linux-x86_64-0.2.0.tar.gz`,
-    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier5-6-datacenter/install_tier5-6-datacenter.sh`,
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe`,
+    windowsBat: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.bat",
+    macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-core-macos-arm64-main.pkg`,
+    macosBin: `${GITHUB_LFS_CLI_BASE}/aimiddleware-macos-arm64`,
+    linuxBin: `${GITHUB_LFS_CLI_BASE}/tier5-6-datacenter/aimiddleware-tier5-6-datacenter-linux-x86_64`,
+    linuxDeb: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier5-6-datacenter-linux-amd64-0.2.0.deb`,
+    linuxTar: `${GITHUB_LFS_INSTALLERS_BASE}/linux/aimiddleware-tier5-6-datacenter-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.sh",
     cliFlag: "--bundle tier5-6-datacenter",
   },
 ];
 
-export const WHEEL_DOWNLOAD_URL = `${PUBLIC_RELEASE_BASE}/ai_middleware-0.2.0-py3-none-any.whl`;
+export const WHEEL_DOWNLOAD_URL = "/downloads/dist/ai_middleware-0.2.0-py3-none-any.whl";
 
 export const OS_SCRIPTS = {
   windows: {
     label: "Windows 10/11",
-    installerScript: `${GITHUB_DOWNLOADS_BASE}/scripts/install_windows.ps1`,
+    installerScript: "/downloads/scripts/install_windows.ps1",
     quickCommand: "powershell -ExecutionPolicy Bypass -File install_windows.ps1",
     note: "Native standalone .exe binaries per tier + PowerShell PATH installer.",
   },
   linux: {
     label: "Linux (x86_64 / ARM64)",
-    installerScript: `${GITHUB_DOWNLOADS_BASE}/scripts/install_linux.sh`,
+    installerScript: "/downloads/scripts/install_linux.sh",
     quickCommand: "bash install_linux.sh",
-    note: "Installs isolated .venv, wheel from public dist, and aimiddleware CLI onto PATH.",
+    note: "Standalone x86_64 binaries, .deb/.tar.gz packages, and isolated .venv installer.",
   },
   macos: {
     label: "macOS (Apple Silicon / Intel)",
-    installerScript: `${GITHUB_DOWNLOADS_BASE}/scripts/install_macos.sh`,
+    installerScript: "/downloads/scripts/install_macos.sh",
     quickCommand: "bash install_macos.sh",
-    note: "Supports Tier 4 Apple MLX unified memory acceleration via tier4-apple-mlx.",
+    note: "Standalone arm64 binaries, .pkg installers, and Apple MLX acceleration via tier4-apple-mlx.",
   },
 } as const;
 
@@ -798,18 +805,19 @@ Select option [0-12]:`,
 }`,
       },
       {
-        heading: "2. Load downloaded models on demand via CLI chat",
+        heading: "2. Launch API-driven Intelligence Hub CLI chat",
         detail:
-          "Launch interactive chat to switch between active and downloaded local models without restarting the gateway.",
+          "Start an interactive Intelligence Hub session synced with Vidur (:8000) and Desktop Studio. Use /sessions, /models, /skills, and /mcp slash commands right inside the terminal.",
         command: "aimiddleware chat",
         expectedOutput: `=======================================================
-  AI MIDDLEWARE - INTERACTIVE CHAT
+  AI MIDDLEWARE - INTELLIGENCE COMMAND HUB (CLI)
 =======================================================
-  Active Loaded Models:
-    [1] Qwen/Qwen3.6-35B-A3B-NVFP4 (instance=freetoken-1919)
-  Select model [1] or 'b' for back: 1
-You > Summarize DataC quarantine policy
-AI  > DataC isolates untrusted files in data/quarantine/ before chunking...`,
+  Saved Sessions (shared with Desktop UI):
+    [1] Aerospace Lab Run (chat_1796071001, 4 msgs)
+Hub Ready | session=chat_1796071001 | model=Qwen/Qwen3.6-35B-A3B-NVFP4
+Skills=['mattpocock/grill-me'] | MCP Servers=1 | Tools=7
+you> Summarize DataC quarantine policy
+ai> DataC isolates untrusted files in data/quarantine/ before chunking...`,
       },
       {
         heading: "3. Manage task-to-model routing & CPU OpenVINO",
@@ -867,6 +875,77 @@ AI  > DataC isolates untrusted files in data/quarantine/ before chunking...`,
         command: "aimiddleware serve --with-ui",
         expectedOutput: `[DAEMONS] Active ports persisted in .aimiddleware_daemons.json (:8000–:8003)
 [UI] Operational Cockpit running on http://localhost:5173`,
+      },
+    ],
+  },
+  {
+    id: "mcp-scientific-chat",
+    number: "07",
+    category: "MCP & Scientific",
+    title: "Invoking MCP from Chat: Offline Scientific & Engineering Vidur",
+    duration: "8 min",
+    prerequisites: "Module 01 & Module 05",
+    summary:
+      "Connect the built-in air-gapped Scientific & Engineering MCP server (aimiddleware-science-eng), attach Agentic Skills, and run verified orbital kinematics, FFT vibration, and stoichiometry tool calls directly from CLI chat and Desktop Studio.",
+    steps: [
+      {
+        heading: "1. Browse the MCP catalog & connect offline Scientific Vidur",
+        detail:
+          "AI Middleware bundles `aimiddleware-science-eng` (`vidur.science_mcp_server`) for zero-key, air-gapped math, unit conversions, linear algebra, signal FFT, orbital mechanics, chemical stoichiometry, and regression alongside 25+ engineering/scientific catalog servers.",
+        command:
+          "aimiddleware mcp catalog --search science && aimiddleware mcp connect aimiddleware-science-eng && aimiddleware mcp tools",
+        expectedOutput: `MCP Server Catalog (1 matching):
+  * aimiddleware-science-eng  [Scientific & Math / Engineering Compute] (stdio)
+    Tools: evaluate_math_expr, convert_units, solve_linear_system, signal_fft_analysis, orbital_kinematics, molecular_formula_mass, descriptive_statistics
+
+{"status": "success", "server": "aimiddleware-science-eng", "transport": "stdio"}
+
+Discovered MCP Tools (7):
+  * aimiddleware-science-eng.orbital_kinematics(altitude_km, central_body)
+  * aimiddleware-science-eng.molecular_formula_mass(formula)
+  * aimiddleware-science-eng.signal_fft_analysis(samples, sample_rate_hz, top_k)
+  * aimiddleware-science-eng.convert_units(value, from_unit, to_unit)
+  * aimiddleware-science-eng.solve_linear_system(matrix_a, vector_b)`,
+        tip: "Prefer direct tool verification? Run `aimiddleware mcp call aimiddleware-science-eng orbital_kinematics --args '{\"altitude_km\": 400, \"central_body\": \"earth\"}'` anytime.",
+      },
+      {
+        heading: "2. Run an air-gapped Aerospace & Propellant Lab chat with Skills + MCP",
+        detail:
+          "Attach an Agentic Skill and ask `aimiddleware chat` a multi-step engineering question. Vidur (:8000) automatically injects active skill context and MCP tool schemas, executes `<tool_call>` invocations against `aimiddleware-science-eng`, and persists tool traces.",
+        command:
+          "aimiddleware chat --skill mattpocock/grill-me --prompt \"Compute LEO circular velocity at 400 km altitude, the molar mass of Hydrazine (N2H4), and convert 7.672 km/s to mph.\"",
+        expectedOutput: `  [MCP] aimiddleware-science-eng.orbital_kinematics -> completed (14.2ms)
+  [MCP] aimiddleware-science-eng.molecular_formula_mass -> completed (6.8ms)
+  [MCP] aimiddleware-science-eng.convert_units -> completed (5.1ms)
+ai> At 400 km LEO altitude around Earth:
+  • Circular orbital velocity: 7.67258 km/s (period: 92.56 min, escape velocity: 10.8507 km/s)
+  • Hydrazine (N2H4) molar mass: 32.046 g/mol (87.418% N, 12.582% H)
+  • Speed conversion: 7.672 km/s = 17,161.78 mph`,
+      },
+      {
+        heading: "3. Inspect FFT sensor vibration & MCP traces inside interactive chat",
+        detail:
+          "In interactive `aimiddleware chat`, attach the Physical Sensor Fusion domain skill with `/skill add`, ask for an FFT spectrum diagnosis, and inspect structured execution payloads with `/traces`.",
+        command:
+          "aimiddleware chat  # then inside prompt: /skill add 01_spatial_and_edge/physical-sensor-fusion",
+        expectedOutput: `you> /skill add 01_spatial_and_edge/physical-sensor-fusion
+[SKILL] Active session skills: ['01_spatial_and_edge/physical-sensor-fusion']
+
+you> Analyze this 100 Hz accelerometer burst [0, 1, 0, -1, 0, 1, 0, -1] for dominant vibration frequency
+  [MCP] aimiddleware-science-eng.signal_fft_analysis -> completed (9.4ms)
+ai> Dominant spectral peak detected at 25.0 Hz (AC RMS: 0.7071, Nyquist: 50.0 Hz).
+
+you> /traces
+[{"server": "aimiddleware-science-eng", "tool": "signal_fft_analysis", "status": "completed", "duration_ms": 9.4}]`,
+      },
+      {
+        heading: "4. Verify unified state in Desktop Studio Intelligence Hub",
+        detail:
+          "Because CLI chat and Desktop Studio both call Vidur's `/api/v2/chat/sessions/{id}/complete` and `/api/v2/tools` endpoints, opening Intelligence Hub on `:5173` displays the exact same conversation, active skills chips, and Live Telemetry MCP tool traces.",
+        command: "aimiddleware serve --with-ui",
+        expectedOutput: `[UI] Operational Cockpit -> http://localhost:5173
+✓ Intelligence Hub: Session synced with active skill chips & Live Telemetry MCP traces
+✓ MCP Gateway: aimiddleware-science-eng [CONNECTED] (7 tools ready)`,
       },
     ],
   },

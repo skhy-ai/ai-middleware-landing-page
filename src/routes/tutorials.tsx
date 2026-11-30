@@ -37,6 +37,7 @@ const CATEGORIES: Array<"All" | TutorialModule["category"]> = [
   "Data Planes",
   "Orchestration",
   "Gateway & UI",
+  "MCP & Scientific",
 ];
 
 function TutorialsPage() {

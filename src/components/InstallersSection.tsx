@@ -1,6 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Terminal, BookOpen, ArrowRight, Package, Check, Copy } from "lucide-react";
+import {
+  Download,
+  Terminal,
+  BookOpen,
+  ArrowRight,
+  Package,
+  Check,
+  Copy,
+  Layers,
+  Laptop,
+  Monitor,
+  Zap,
+  Cpu,
+  Server,
+  Gauge,
+} from "lucide-react";
 import {
   INSTALLER_TIERS,
   OS_SCRIPTS,
@@ -11,6 +26,37 @@ import {
 
 type OsKey = keyof typeof OS_SCRIPTS;
 
+function WindowsIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0 fill-sky-600`} aria-hidden="true">
+      <path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z" />
+    </svg>
+  );
+}
+
+function AppleIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0 fill-slate-800`} aria-hidden="true">
+      <path d="M16.36 12.7c0-2.1 1.72-3.12 1.8-3.17-0.98-1.44-2.51-1.64-3.05-1.66-1.29-0.13-2.53 0.77-3.19 0.77-0.66 0-1.67-0.75-2.75-0.73-1.4 0.02-2.7 0.82-3.42 2.08-1.47 2.54-0.37 6.3 1.05 8.36 0.7 1.01 1.53 2.14 2.62 2.1 1.05-0.04 1.45-0.68 2.72-0.68 1.27 0 1.63 0.68 2.74 0.66 1.13-0.02 1.85-1.02 2.54-2.04 0.8-1.17 1.13-2.31 1.15-2.37-0.03-0.01-2.21-0.85-2.21-3.32zM14.27 6.53c0.58-0.71 0.97-1.69 0.86-2.67-0.83 0.03-1.84 0.56-2.43 1.26-0.53 0.62-1 1.62-0.87 2.58 0.93 0.07 1.86-0.47 2.44-1.17z" />
+    </svg>
+  );
+}
+
+function OsIcon({ osKey, className = "h-4 w-4" }: { osKey: OsKey; className?: string }) {
+  if (osKey === "windows") return <WindowsIcon className={className} />;
+  if (osKey === "macos") return <AppleIcon className={className} />;
+  return <Terminal className={`${className} shrink-0 text-emerald-700`} aria-hidden="true" />;
+}
+
+const TIER_ICONS: Record<InstallerTier["id"], typeof Cpu> = {
+  core: Layers,
+  "tier0-cpu": Laptop,
+  "tier1-edge-gpu": Monitor,
+  "tier2-3-freetoken": Zap,
+  "tier4-apple-mlx": Cpu,
+  "tier5-6-datacenter": Server,
+};
+
 export function InstallersSection() {
   const [selectedOs, setSelectedOs] = useState<OsKey>("windows");
   const [selectedTierId, setSelectedTierId] = useState<InstallerTier["id"]>("core");
@@ -18,6 +64,9 @@ export function InstallersSection() {
 
   const activeTier = INSTALLER_TIERS.find((t) => t.id === selectedTierId) ?? INSTALLER_TIERS[0];
   const osInfo = OS_SCRIPTS[selectedOs];
+  if (!activeTier) {
+    return null;
+  }
 
   const copyCommand = async (cmd: string) => {
     try {
@@ -41,20 +90,34 @@ export function InstallersSection() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-              Tiered CLI Executables &amp; OS Installers
+              Performance-Optimized OS &amp; Tier Installers
             </h2>
             <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
               Standalone CLI · Beta
             </span>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Every installer is linked directly to the{" "}
+            Engineered for peak throughput across{" "}
+            <strong className="font-semibold text-foreground">Windows, Linux, and macOS</strong>.
+            Each installer links directly to{" "}
             <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
-              public_setup/dist
+              downloads/cli
             </code>{" "}
-            distribution. Choose your operating system and hardware tier so you only bundle the
-            inference engines your machine actually needs.
+            and{" "}
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+              downloads/dist
+            </code>{" "}
+            and bundles only the native acceleration your hardware needs—OpenVINO, FreeToken MoE,
+            Apple MLX, or vLLM—with zero dependency bloat.
           </p>
+          <div className="flex flex-wrap gap-2 pt-1 text-xs font-mono text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1">
+              <Gauge className="h-3.5 w-3.5 text-primary" /> OS-Native Acceleration
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1">
+              <Zap className="h-3.5 w-3.5 text-primary" /> Zero-Bloat Tier Bundles
+            </span>
+          </div>
         </div>
 
         <a
@@ -81,13 +144,14 @@ export function InstallersSection() {
                   type="button"
                   onClick={() => setSelectedOs(osKey)}
                   aria-pressed={selectedOs === osKey}
-                  className={`rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${
                     selectedOs === osKey
                       ? "border-primary bg-accent text-accent-foreground"
                       : "border-border bg-background text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {OS_SCRIPTS[osKey].label}
+                  <OsIcon osKey={osKey} className="h-4 w-4" />
+                  <span>{OS_SCRIPTS[osKey].label}</span>
                 </button>
               ))}
             </div>
@@ -100,6 +164,7 @@ export function InstallersSection() {
             <div className="grid gap-2.5 sm:grid-cols-2">
               {INSTALLER_TIERS.map((tier) => {
                 const active = tier.id === selectedTierId;
+                const TierIcon = TIER_ICONS[tier.id] ?? Cpu;
                 return (
                   <button
                     key={tier.id}
@@ -112,8 +177,13 @@ export function InstallersSection() {
                         : "border-border bg-background hover:bg-muted/50"
                     }`}
                   >
-                    <div className="text-xs font-semibold text-foreground">{tier.name}</div>
-                    <p className="mt-1 text-[11px] text-muted-foreground line-clamp-2">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary shrink-0">
+                        <TierIcon className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{tier.name}</span>
+                    </div>
+                    <p className="mt-1.5 text-[11px] text-muted-foreground line-clamp-2">
                       {tier.hardwareTarget}
                     </p>
                   </button>
@@ -125,9 +195,12 @@ export function InstallersSection() {
           {/* Active Tier Download Actions */}
           <div className="rounded-xl border border-primary/25 bg-secondary/40 p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="font-display text-base font-bold text-foreground">
-                  {activeTier.name} · {osInfo.label}
+              <div className="space-y-0.5">
+                <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
+                  <OsIcon osKey={selectedOs} className="h-4 w-4" />
+                  <span>
+                    {activeTier.name} · {osInfo.label}
+                  </span>
                 </h3>
                 <p className="text-xs text-muted-foreground">{activeTier.engines}</p>
               </div>
@@ -192,16 +265,25 @@ export function InstallersSection() {
               ) : (
                 <>
                   <a
-                    href={activeTier.linuxDeb}
+                    href={activeTier.linuxBin}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    <span>Download Linux Package (.deb)</span>
+                    <span>Standalone Binary (x86_64)</span>
                     <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
+                  </a>
+                  <a
+                    href={activeTier.linuxDeb}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                  >
+                    <Download className="h-3.5 w-3.5 text-primary" />
+                    <span>Package (.deb)</span>
                   </a>
                   <a
                     href={activeTier.linuxTar}
@@ -210,7 +292,7 @@ export function InstallersSection() {
                     className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
-                    <span>Standalone .tar.gz</span>
+                    <span>Archive (.tar.gz)</span>
                   </a>
                   <a
                     href={activeTier.unixSh}

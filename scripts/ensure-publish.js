@@ -32,12 +32,14 @@ if (fs.existsSync(distDir)) {
   console.log("[postbuild] Mirrored dist -> dist/client");
 }
 
-// 3. Remove large LFS-hosted CLI binaries (>25 MB) from web publish output; served via GitHub LFS media URL
+// 3. Remove large LFS-hosted CLI binaries and native installers (>25 MB) from web publish output; served via GitHub LFS media URL
 for (const target of [outputPublicDir, distDir, distClientDir]) {
-  const cliOut = path.join(target, "downloads", "cli");
-  if (fs.existsSync(cliOut)) {
-    fs.rmSync(cliOut, { recursive: true, force: true });
-    console.log(`[postbuild] Pruned LFS-hosted binaries from ${cliOut}`);
+  for (const folder of ["cli", "installers"]) {
+    const outPath = path.join(target, "downloads", folder);
+    if (fs.existsSync(outPath)) {
+      fs.rmSync(outPath, { recursive: true, force: true });
+      console.log(`[postbuild] Pruned LFS-hosted binaries from ${outPath}`);
+    }
   }
 }
 
