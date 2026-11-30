@@ -295,13 +295,16 @@ export const ARCHITECTURE_PLANES: ArchitecturePlane[] = [
   },
 ];
 
+const GITHUB_LFS_CLI_BASE =
+  "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads/cli";
+
 export const INSTALLER_TIERS: InstallerTier[] = [
   {
     id: "core",
     name: "Core Bundle",
     hardwareTarget: "Any OS · Control Plane + Feature Engineering (no heavy ML engine)",
     engines: "AI Gateway, DataC, DataS, Orchestrator, NetworkX, NumPy/SciPy/Pandas",
-    windowsExe: "/downloads/cli/aimiddleware.exe",
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/aimiddleware.exe`,
     windowsBat: "/downloads/tiers/core/install_core.bat",
     unixSh: "/downloads/tiers/core/install_core.sh",
     cliFlag: "--bundle core",
@@ -311,7 +314,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 0 · CPU-Only",
     hardwareTarget: "Tier 0A/0B/0C · Laptops & Workstations without discrete GPU",
     engines: "llama.cpp, OpenVINO (opt-in), ONNX Runtime",
-    windowsExe: "/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu.exe",
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier0-cpu/aimiddleware-tier0-cpu.exe`,
     windowsBat: "/downloads/tiers/tier0-cpu/install_tier0-cpu.bat",
     unixSh: "/downloads/tiers/tier0-cpu/install_tier0-cpu.sh",
     cliFlag: "--bundle tier0-cpu",
@@ -321,7 +324,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 1 · Edge GPU (8GB)",
     hardwareTarget: "Tier 1A/1B · Entry & Legacy 8GB VRAM GPUs",
     engines: "FreeToken MoE + Faster-Whisper + Torch CUDA",
-    windowsExe: "/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe",
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe`,
     windowsBat: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.bat",
     unixSh: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.sh",
     cliFlag: "--bundle tier1-edge-gpu",
@@ -331,7 +334,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 2/3 · FreeToken Powerhouse",
     hardwareTarget: "16GB–32GB+ GPU + 64GB–192GB Host RAM",
     engines: "FreeToken Hybrid CPU-GPU MoE (q* policy + LRU cache)",
-    windowsExe: "/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe",
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe`,
     windowsBat: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.bat",
     unixSh: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.sh",
     cliFlag: "--bundle tier2-3-freetoken",
@@ -341,7 +344,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 4 · Apple Silicon MLX",
     hardwareTarget: "Apple M1/M2/M3/M4 Unified Memory",
     engines: "Apple MLX + mlx-lm + Metal acceleration",
-    windowsExe: "/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe",
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe`,
     windowsBat: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.bat",
     unixSh: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.sh",
     cliFlag: "--bundle tier4-apple-mlx",
@@ -351,7 +354,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 5/6 · Datacenter & Multi-GPU",
     hardwareTarget: "RTX PRO 6000 / H100 / H200 / B200 Clusters",
     engines: "FreeToken / vLLM / SGLang high-throughput serving",
-    windowsExe: "/downloads/cli/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe",
+    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe`,
     windowsBat: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.bat",
     unixSh: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.sh",
     cliFlag: "--bundle tier5-6-datacenter",

@@ -6,6 +6,7 @@ import { RoiCalculator } from "@/components/RoiCalculator";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { ArchitectureSection } from "@/components/ArchitectureSection";
 import { InstallersSection } from "@/components/InstallersSection";
+import { DesktopTeaserSlider } from "@/components/DesktopTeaserSlider";
 import { WaitlistSection } from "@/components/WaitlistSection";
 import { Footer } from "@/components/Footer";
 
@@ -128,6 +129,7 @@ function Index() {
         <FeaturesSection />
         <ArchitectureSection />
         <InstallersSection />
+        <DesktopTeaserSlider />
         <WaitlistSection />
       </main>
 

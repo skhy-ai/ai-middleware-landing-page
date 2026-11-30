@@ -32,7 +32,16 @@ if (fs.existsSync(distDir)) {
   console.log("[postbuild] Mirrored dist -> dist/client");
 }
 
-// 3. Verify key assets
+// 3. Remove large LFS-hosted CLI binaries (>25 MB) from web publish output; served via GitHub LFS media URL
+for (const target of [outputPublicDir, distDir, distClientDir]) {
+  const cliOut = path.join(target, "downloads", "cli");
+  if (fs.existsSync(cliOut)) {
+    fs.rmSync(cliOut, { recursive: true, force: true });
+    console.log(`[postbuild] Pruned LFS-hosted binaries from ${cliOut}`);
+  }
+}
+
+// 4. Verify key assets
 const checks = ["favicon.ico", "favicon.svg", "robots.txt", "sitemap.xml"];
 for (const target of [distDir, distClientDir]) {
   if (fs.existsSync(target)) {

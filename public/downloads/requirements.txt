@@ -1,0 +1,6 @@
+# AI Middleware Unified Root Requirements
+-r packages/vidur/requirements.txt
+-r packages/datac/requirements.txt
+-r packages/datas/requirements.txt
+-r packages/orchestrator/requirements.txt
+

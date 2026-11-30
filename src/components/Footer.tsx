@@ -81,6 +81,16 @@ export function Footer() {
                   Partner Prospectus
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://github.com/skhy-ai/ai-middleware-landing-page/issues/new"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Open an Issue
+                </a>
+              </li>
             </ul>
           </div>
 

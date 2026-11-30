@@ -38,9 +38,14 @@ export function InstallersSection() {
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
             Installers &amp; Public Distribution
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Tiered CLI Executables &amp; OS Installers
-          </h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Tiered CLI Executables &amp; OS Installers
+            </h2>
+            <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              Standalone CLI · Beta
+            </span>
+          </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Every installer is linked directly to the{" "}
             <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
@@ -132,11 +137,15 @@ export function InstallersSection() {
                 <>
                   <a
                     href={activeTier.windowsExe}
-                    download
+                    target="_blank"
+                    rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Standalone .exe</span>
+                    <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                      Beta
+                    </span>
                   </a>
                   <a
                     href={activeTier.windowsBat}
@@ -156,6 +165,9 @@ export function InstallersSection() {
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download {activeTier.id}.sh Installer</span>
+                    <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                      Beta
+                    </span>
                   </a>
                   <a
                     href={osInfo.installerScript}
