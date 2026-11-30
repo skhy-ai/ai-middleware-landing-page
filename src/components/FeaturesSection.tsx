@@ -38,17 +38,19 @@ const CORE_CAPABILITIES = [
   {
     tag: "02",
     icon: ShieldCheck,
-    title: "DataC Hygiene",
-    subtitle: "Acquisition",
-    summary: "Malware quarantine & context-window chunking.",
+    title: "DataC · Data Collection",
+    subtitle: "Ingestion & Hygiene · :8002",
+    summary:
+      "Collects folders, S3 buckets, web & PDFs with malware quarantine and 5 context-window chunkers.",
     pills: ["S3 / PDF / Web", "Quarantine", "5 Chunkers"],
   },
   {
     tag: "03",
     icon: Radio,
-    title: "DataS Telemetry",
-    subtitle: "Streaming",
-    summary: "Real-time ring buffer & webhook mission triggers.",
+    title: "DataS · Data Streaming",
+    subtitle: "Live Telemetry · :8001",
+    summary:
+      "Streams real-time IoT, ROS2 & sensor feeds via a circular ring buffer, SSE egress & webhook wakeups.",
     pills: ["HTTP / MQTT", "Ring Buffer", "Live SSE"],
   },
   {
@@ -178,9 +180,7 @@ export function FeaturesSection() {
               </span>
             </div>
 
-            <h3 className="font-display text-xl font-bold">
-              Dependency-Ordered Multi-Model DAG
-            </h3>
+            <h3 className="font-display text-xl font-bold">Dependency-Ordered Multi-Model DAG</h3>
 
             {/* Visual SVG DAG Graph */}
             <div className="rounded-lg border border-border bg-secondary/30 p-3">
@@ -264,10 +264,20 @@ export function FeaturesSection() {
                   className="fill-card stroke-border"
                   strokeWidth="1.5"
                 />
-                <text x="59" y="89" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
+                <text
+                  x="59"
+                  y="89"
+                  textAnchor="middle"
+                  className="fill-foreground text-[11px] font-semibold"
+                >
                   DataC Ingest
                 </text>
-                <text x="59" y="105" textAnchor="middle" className="fill-muted-foreground text-[9px] font-mono">
+                <text
+                  x="59"
+                  y="105"
+                  textAnchor="middle"
+                  className="fill-muted-foreground text-[9px] font-mono"
+                >
                   Quarantine
                 </text>
 
@@ -281,10 +291,20 @@ export function FeaturesSection() {
                   className="fill-card stroke-border"
                   strokeWidth="1.5"
                 />
-                <text x="199" y="89" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
+                <text
+                  x="199"
+                  y="89"
+                  textAnchor="middle"
+                  className="fill-foreground text-[11px] font-semibold"
+                >
                   5x Chunker
                 </text>
-                <text x="199" y="105" textAnchor="middle" className="fill-muted-foreground text-[9px] font-mono">
+                <text
+                  x="199"
+                  y="105"
+                  textAnchor="middle"
+                  className="fill-muted-foreground text-[9px] font-mono"
+                >
                   Context Fit
                 </text>
 
@@ -298,10 +318,20 @@ export function FeaturesSection() {
                   className="fill-accent stroke-primary/60"
                   strokeWidth="1.5"
                 />
-                <text x="356" y="39" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
+                <text
+                  x="356"
+                  y="39"
+                  textAnchor="middle"
+                  className="fill-foreground text-[11px] font-semibold"
+                >
                   FreeToken MoE
                 </text>
-                <text x="356" y="55" textAnchor="middle" className="fill-primary text-[9px] font-mono">
+                <text
+                  x="356"
+                  y="55"
+                  textAnchor="middle"
+                  className="fill-primary text-[9px] font-mono"
+                >
                   Local / Hybrid
                 </text>
 
@@ -315,10 +345,20 @@ export function FeaturesSection() {
                   className="fill-card stroke-border"
                   strokeWidth="1.5"
                 />
-                <text x="356" y="139" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
+                <text
+                  x="356"
+                  y="139"
+                  textAnchor="middle"
+                  className="fill-foreground text-[11px] font-semibold"
+                >
                   Knowledge Graph
                 </text>
-                <text x="356" y="155" textAnchor="middle" className="fill-muted-foreground text-[9px] font-mono">
+                <text
+                  x="356"
+                  y="155"
+                  textAnchor="middle"
+                  className="fill-muted-foreground text-[9px] font-mono"
+                >
                   Replay &amp; Cite
                 </text>
 
@@ -332,7 +372,12 @@ export function FeaturesSection() {
                   className="fill-amber-500/15 stroke-amber-500/50"
                   strokeWidth="1"
                 />
-                <text x="356" y="94" textAnchor="middle" className="fill-amber-600 dark:fill-amber-400 text-[9px] font-mono font-semibold">
+                <text
+                  x="356"
+                  y="94"
+                  textAnchor="middle"
+                  className="fill-amber-600 dark:fill-amber-400 text-[9px] font-mono font-semibold"
+                >
                   8GB VRAM Sequential
                 </text>
 
@@ -346,10 +391,20 @@ export function FeaturesSection() {
                   className="fill-primary/15 stroke-primary"
                   strokeWidth="1.5"
                 />
-                <text x="480" y="89" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
+                <text
+                  x="480"
+                  y="89"
+                  textAnchor="middle"
+                  className="fill-foreground text-[11px] font-semibold"
+                >
                   Output
                 </text>
-                <text x="480" y="105" textAnchor="middle" className="fill-primary text-[9px] font-mono">
+                <text
+                  x="480"
+                  y="105"
+                  textAnchor="middle"
+                  className="fill-primary text-[9px] font-mono"
+                >
                   Audited
                 </text>
               </svg>
@@ -370,6 +425,47 @@ export function FeaturesSection() {
           <div className="rounded-lg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
             <code>aimiddleware pipeline-graph clinical_rag</code>
           </div>
+        </div>
+      </div>
+
+      {/* DataC (Data Collection) vs. DataS (Data Streaming) Explainer */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="rounded-xl border border-border bg-card p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <ShieldCheck className="h-4 w-4" />
+              <span>DataC — Data Collection &amp; Hygiene</span>
+            </div>
+            <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+              Port 8002 · datac-engine
+            </span>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            <strong className="font-semibold text-foreground">DataC</strong> handles batch and
+            document <strong className="font-semibold text-foreground">data collection</strong> from
+            local folders, S3 buckets, RSS feeds, web pages, and PDFs. Every file passes through a
+            heuristic malware quarantine sandbox and 5 context-window chunking strategies before
+            entering your vector store or Knowledge Graph.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <Radio className="h-4 w-4" />
+              <span>DataS — Data Streaming &amp; Telemetry</span>
+            </div>
+            <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+              Port 8001 · datas-stream
+            </span>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            <strong className="font-semibold text-foreground">DataS</strong> handles continuous{" "}
+            <strong className="font-semibold text-foreground">data streaming</strong> for IoT, ROS2,
+            acoustic, and RF telemetry. It buffers live packets in a high-throughput circular ring
+            buffer, dispatches Server-Sent Events (SSE) to Desktop Studio, and fires webhook wakeups
+            to resume sleeping Orchestrator missions.
+          </p>
         </div>
       </div>
 

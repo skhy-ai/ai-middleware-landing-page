@@ -41,35 +41,59 @@ export function NeedSection() {
 
       {/* 3 Core Control Pillars */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-border bg-secondary/50 p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Lock className="h-4 w-4 text-primary" />
-            <span>Zero-Egress Data Hygiene</span>
+        <div className="overflow-hidden rounded-xl border border-border bg-secondary/50 flex flex-col">
+          <img
+            src="/images/need-data-hygiene.jpg"
+            alt="Zero-Egress Data Hygiene and Post-Quantum Vault isolation"
+            className="h-44 w-full object-cover border-b border-border/70"
+            loading="lazy"
+          />
+          <div className="p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Lock className="h-4 w-4 text-primary" />
+              <span>Zero-Egress Data Hygiene</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              DataC quarantines untrusted files, chunks context windows locally, and stores
+              credentials in a Hybrid Post-Quantum Vault (ML-KEM-768 + AES-256-GCM).
+            </p>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-            DataC quarantines untrusted files, chunks context windows locally, and stores
-            credentials in a Hybrid Post-Quantum Vault (ML-KEM-768 + AES-256-GCM).
-          </p>
         </div>
-        <div className="rounded-xl border border-border bg-secondary/50 p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Cpu className="h-4 w-4 text-primary" />
-            <span>Sovereign Inference Routing</span>
+        <div className="overflow-hidden rounded-xl border border-border bg-secondary/50 flex flex-col">
+          <img
+            src="/images/need-sovereign-routing.jpg"
+            alt="Sovereign Inference Routing across local GPUs, Apple MLX, CPU, and private VPC"
+            className="h-44 w-full object-cover border-b border-border/70"
+            loading="lazy"
+          />
+          <div className="p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Cpu className="h-4 w-4 text-primary" />
+              <span>Sovereign Inference Routing</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              AI Gateway routes tasks across local FreeToken MoE, Apple MLX, OpenVINO CPU, or your
+              own cloud VPC—never locking workflows into a single vendor.
+            </p>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-            AI Gateway routes tasks across local FreeToken MoE, Apple MLX, OpenVINO CPU, or your own
-            cloud VPC—never locking workflows into a single vendor.
-          </p>
         </div>
-        <div className="rounded-xl border border-border bg-secondary/50 p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <CheckCircle2 className="h-4 w-4 text-primary" />
-            <span>Deterministic Long-Horizon Audit</span>
+        <div className="overflow-hidden rounded-xl border border-border bg-secondary/50 flex flex-col">
+          <img
+            src="/images/need-hitl-audit.jpg"
+            alt="Deterministic Long-Horizon DAG Audit and Human-In-The-Loop approvals"
+            className="h-44 w-full object-cover border-b border-border/70"
+            loading="lazy"
+          />
+          <div className="p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <CheckCircle2 className="h-4 w-4 text-primary" />
+              <span>Deterministic Long-Horizon Audit</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              Every DAG step is checkpointed in SQLite/PostgreSQL with cryptographic
+              Human-In-The-Loop (HITL) approvals for high-consequence actions.
+            </p>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-            Every DAG step is checkpointed in SQLite/PostgreSQL with cryptographic Human-In-The-Loop
-            (HITL) approvals for high-consequence actions.
-          </p>
         </div>
       </div>
 

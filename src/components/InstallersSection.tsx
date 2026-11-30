@@ -4,6 +4,7 @@ import { Download, Terminal, BookOpen, ArrowRight, Package, Check, Copy } from "
 import {
   INSTALLER_TIERS,
   OS_SCRIPTS,
+  TUTORIAL_MODULES,
   WHEEL_DOWNLOAD_URL,
   type InstallerTier,
 } from "@/data/middleware-data";
@@ -156,26 +157,68 @@ export function InstallersSection() {
                     <span>Tier .bat Installer</span>
                   </a>
                 </>
-              ) : (
+              ) : selectedOs === "macos" ? (
                 <>
                   <a
-                    href={activeTier.unixSh}
-                    download
+                    href={activeTier.macosPkg}
+                    target="_blank"
+                    rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    <span>Download {activeTier.id}.sh Installer</span>
+                    <span>Download macOS Installer (.pkg)</span>
                     <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
                   </a>
                   <a
-                    href={osInfo.installerScript}
+                    href={activeTier.macosBin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                  >
+                    <Download className="h-3.5 w-3.5 text-primary" />
+                    <span>Standalone Binary (arm64)</span>
+                  </a>
+                  <a
+                    href={activeTier.unixSh}
                     download
                     className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
-                    <span>OS PATH Script (.sh)</span>
+                    <span>Fallback .sh Script</span>
+                  </a>
+                </>
+              ) : (
+                <>
+                  <a
+                    href={activeTier.linuxDeb}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Download Linux Package (.deb)</span>
+                    <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                      Beta
+                    </span>
+                  </a>
+                  <a
+                    href={activeTier.linuxTar}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                  >
+                    <Download className="h-3.5 w-3.5 text-primary" />
+                    <span>Standalone .tar.gz</span>
+                  </a>
+                  <a
+                    href={activeTier.unixSh}
+                    download
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                  >
+                    <Terminal className="h-3.5 w-3.5 text-primary" />
+                    <span>Fallback .sh Script</span>
                   </a>
                 </>
               )}
@@ -219,29 +262,21 @@ export function InstallersSection() {
               Post-Quantum Vault, inspect NetworkX task DAGs, and launch the Desktop Studio.
             </p>
 
-            <ul className="space-y-2.5 text-xs">
-              <li className="rounded-lg border border-border bg-secondary/40 px-3.5 py-2.5">
-                <span className="font-mono font-bold text-primary mr-2">01</span>
-                <span className="font-semibold text-foreground">CLI Quickstart &amp; Onboard</span>
-              </li>
-              <li className="rounded-lg border border-border bg-secondary/40 px-3.5 py-2.5">
-                <span className="font-mono font-bold text-primary mr-2">02</span>
-                <span className="font-semibold text-foreground">
-                  Recipes &amp; NetworkX Task Pipelines
-                </span>
-              </li>
-              <li className="rounded-lg border border-border bg-secondary/40 px-3.5 py-2.5">
-                <span className="font-mono font-bold text-primary mr-2">03</span>
-                <span className="font-semibold text-foreground">
-                  AI Gateway, FreeToken MoE &amp; Chat
-                </span>
-              </li>
-              <li className="rounded-lg border border-border bg-secondary/40 px-3.5 py-2.5">
-                <span className="font-mono font-bold text-primary mr-2">04</span>
-                <span className="font-semibold text-foreground">
-                  Full-Stack Desktop Studio Cockpit
-                </span>
-              </li>
+            <ul className="space-y-2 text-xs">
+              {TUTORIAL_MODULES.map((mod) => (
+                <li
+                  key={mod.id}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-border bg-secondary/40 px-3.5 py-2"
+                >
+                  <div className="truncate">
+                    <span className="font-mono font-bold text-primary mr-2">{mod.number}</span>
+                    <span className="font-semibold text-foreground">{mod.title}</span>
+                  </div>
+                  <span className="font-mono text-[10px] text-muted-foreground shrink-0">
+                    {mod.duration}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -22,7 +22,8 @@ const SLIDES = [
   {
     id: "models",
     title: "Models & VRAM",
-    caption: "Unified HuggingFace & provider catalog with instant hardware-tier feasibility checks.",
+    caption:
+      "Unified HuggingFace & provider catalog with instant hardware-tier feasibility checks.",
     src: "/screenshots/desktop-models.png",
     icon: Cpu,
   },
@@ -36,14 +37,16 @@ const SLIDES = [
   {
     id: "chat",
     title: "Intelligence Hub",
-    caption: "Sovereign multi-turn chat with on-demand local model loading and active-model inspection.",
+    caption:
+      "Sovereign multi-turn chat with on-demand local model loading and active-model inspection.",
     src: "/screenshots/desktop-chat.png",
     icon: MessageSquareCode,
   },
   {
     id: "dag",
     title: "Missions & Brain (DAG)",
-    caption: "Interactive NetworkX task pipeline graph with automatic VRAM-guarded sequential execution.",
+    caption:
+      "Interactive NetworkX task pipeline graph with automatic VRAM-guarded sequential execution.",
     src: "/screenshots/desktop-dag.png",
     icon: Workflow,
   },
@@ -97,7 +100,11 @@ export function DesktopTeaserSlider() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Desktop UI views">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="tablist"
+            aria-label="Desktop UI views"
+          >
             {SLIDES.map((slide, idx) => {
               const Icon = slide.icon;
               const isActive = idx === activeIndex;
@@ -164,7 +171,9 @@ export function DesktopTeaserSlider() {
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Show ${slide.title}`}
                 className={`h-2 rounded-full transition-all ${
-                  idx === activeIndex ? "w-6 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                  idx === activeIndex
+                    ? "w-6 bg-primary"
+                    : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
                 }`}
               />
             ))}

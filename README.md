@@ -4,7 +4,7 @@ Official web portal and binary distribution repository for **AI Middleware**: [h
 
 - **Report Issues / Feedback**: [Open a GitHub Issue](https://github.com/skhy-ai/ai-middleware-landing-page/issues/new)
 - **Desktop Studio Cockpit**: Launching **Dec 15, 2026** (waitlist open on the landing page)
-- **License**: **GNU Affero General Public License v3.0 (AGPL-3.0)** *(full source code release planned as community traction grows)*
+- **License**: **GNU Affero General Public License v3.0 (AGPL-3.0)** _(full source code release planned as community traction grows)_
 
 ---
 
@@ -38,13 +38,13 @@ bash public/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.sh
 powershell -ExecutionPolicy Bypass -File public\downloads\scripts\install_windows.ps1
 ```
 
-| Bundle | Target Hardware Tier | Standalone CLI Binary (Git LFS) |
-|---|---|---|
-| `core` | Any OS · Control Plane + Feature Engineering | `public/downloads/cli/aimiddleware.exe` |
-| `tier0-cpu` | CPU-Only Laptops & Workstations (llama.cpp / OpenVINO / ONNX) | `public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu.exe` |
-| `tier1-edge-gpu` | 8GB Entry/Legacy GPU (FreeToken MoE + Faster-Whisper) | `public/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe` |
-| `tier2-3-freetoken` | 16GB–32GB+ GPU + High RAM (FreeToken MoE Powerhouse) | `public/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe` |
-| `tier4-apple-mlx` | Apple Silicon Unified Memory (MLX) | `public/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe` |
+| Bundle               | Target Hardware Tier                                                   | Standalone CLI Binary (Git LFS)                                               |
+| -------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `core`               | Any OS · Control Plane + Feature Engineering                           | `public/downloads/cli/aimiddleware.exe`                                       |
+| `tier0-cpu`          | CPU-Only Laptops & Workstations (llama.cpp / OpenVINO / ONNX)          | `public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu.exe`                   |
+| `tier1-edge-gpu`     | 8GB Entry/Legacy GPU (FreeToken MoE + Faster-Whisper)                  | `public/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe`         |
+| `tier2-3-freetoken`  | 16GB–32GB+ GPU + High RAM (FreeToken MoE Powerhouse)                   | `public/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe`   |
+| `tier4-apple-mlx`    | Apple Silicon Unified Memory (MLX)                                     | `public/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe`       |
 | `tier5-6-datacenter` | RTX PRO 6000 / H100 / H200 / B200 Clusters (FreeToken / vLLM / SGLang) | `public/downloads/cli/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe` |
 
 ### Common CLI Commands (Beta)

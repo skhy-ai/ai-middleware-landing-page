@@ -25,6 +25,7 @@ export interface RoiTierBenchmark {
 
 export interface ArchitecturePlane {
   id: string;
+  layerNumber: number;
   name: string;
   formerName?: string;
   role: string;
@@ -33,6 +34,17 @@ export interface ArchitecturePlane {
   cliCommand: string;
   summary: string;
   highlights: string[];
+  comingSoon?: string[];
+}
+
+export interface HotSwapTarget {
+  id: string;
+  label: string;
+  hosting: string;
+  engine: string;
+  model: string;
+  tunnel: string;
+  latency: string;
 }
 
 export interface InstallerTier {
@@ -48,21 +60,31 @@ export interface InstallerTier {
   engines: string;
   windowsExe: string;
   windowsBat: string;
+  macosPkg: string;
+  macosBin: string;
+  linuxDeb: string;
+  linuxTar: string;
   unixSh: string;
   cliFlag: string;
+}
+
+export interface TutorialStep {
+  heading: string;
+  detail: string;
+  command?: string;
+  expectedOutput?: string;
+  tip?: string;
 }
 
 export interface TutorialModule {
   id: string;
   number: string;
+  category: "Setup" | "Data Planes" | "Orchestration" | "Gateway & UI";
   title: string;
   duration: string;
+  prerequisites?: string;
   summary: string;
-  steps: {
-    heading: string;
-    detail: string;
-    command?: string;
-  }[];
+  steps: TutorialStep[];
 }
 
 export const INDUSTRIES: IndustryMotivation[] = [
@@ -140,7 +162,12 @@ export const INDUSTRIES: IndustryMotivation[] = [
       "Institutional research, unreleased media assets, and proprietary curricula lose competitive moat when ingested into shared commercial model weights.",
     whyControlInference:
       "Ontology-grounded Knowledge Graphs prevent hallucination drift across massive document corpora and multi-stage media pipelines.",
-    domains: ["Knowledge Graph Ontologies", "Technical Media", "Storyboarding", "Curriculum Synthesis"],
+    domains: [
+      "Knowledge Graph Ontologies",
+      "Technical Media",
+      "Storyboarding",
+      "Curriculum Synthesis",
+    ],
     complianceDrivers: ["IP Sovereignty", "Context-Window Chunking", "Verifiable Citations"],
   },
 ];
@@ -201,102 +228,157 @@ export const ROI_BENCHMARKS: RoiTierBenchmark[] = [
   },
 ];
 
-export const ARCHITECTURE_PLANES: ArchitecturePlane[] = [
-  {
-    id: "ai-gateway",
-    name: "AI Gateway",
-    formerName: "formerly Vidur",
-    role: "Execution Plane & Model Router",
-    port: ":8000",
-    packagePath: "packages/vidur",
-    cliCommand: "vidur-server",
-    summary:
-      "Unified inference gateway with model registry, dynamic VRAM safety guard, 22-domain task pipelines, MCP tool proxy, and 2026 ROI telemetry.",
-    highlights: [
-      "Routes across local FreeToken/OpenVINO/MLX & cloud APIs (Anthropic, OpenAI, Gemini, Bedrock)",
-      "NetworkX DiGraph task pipelines with sequential execution under VRAM constraints",
-      "Hybrid Post-Quantum Vault (ML-KEM-768 + X25519 + AES-256-GCM) for credentials",
-    ],
-  },
-  {
-    id: "orchestrator",
-    name: "aimiddleware Control Plane",
-    role: "Cognitive Brain & DAG State Machine",
-    port: ":8003",
-    packagePath: "packages/orchestrator",
-    cliCommand: "aimiddleware server",
-    summary:
-      "LangGraph-backed Directed Acyclic Graph (DAG) orchestrator with SQLite/PostgreSQL checkpointing, Yield-and-Sleep cycles, and HITL gates.",
-    highlights: [
-      "PENDING → EXECUTING → SLEEPING / AWAITING_HITL → COMPLETED lifecycle",
-      "Yield-and-Sleep suspends multi-week missions with zero polling overhead",
-      "Cryptographic Human-In-The-Loop approvals for high-consequence actions",
-    ],
-  },
+export const HOT_SWAP_TARGETS: HotSwapTarget[] = [
   {
     id: "freetoken",
-    name: "FreeToken MoE Engine",
-    role: "Default Hybrid CPU-GPU Co-Executor",
-    port: ":1919",
-    packagePath: "FreeToken-main",
-    cliCommand: "aimiddleware ft",
+    label: "FreeToken Local MoE",
+    hosting: "Local Workstation (Tier 2/3)",
+    engine: "FreeToken Hybrid CPU-GPU",
+    model: "Qwen/Qwen3.6-35B-A3B-NVFP4",
+    tunnel: "Local Loopback (:1919)",
+    latency: "~28ms TTFT",
+  },
+  {
+    id: "doubleword",
+    label: "Doubleword Endpoint",
+    hosting: "Cloud AI Endpoint",
+    engine: "Doubleword High-Throughput",
+    model: "deepseek-ai/DeepSeek-V4.1",
+    tunnel: "TLS Public API (PQC Vault Key)",
+    latency: "~95ms TTFT",
+  },
+  {
+    id: "aws-bedrock",
+    label: "AWS EC2 / Bedrock",
+    hosting: "AWS Cloud (g5.12xlarge / Bedrock)",
+    engine: "AWS Bedrock / vLLM",
+    model: "anthropic.claude-sonnet-5.5",
+    tunnel: "Private Tailscale Mesh / VPC",
+    latency: "~110ms TTFT",
+  },
+  {
+    id: "gcp-azure",
+    label: "GCP / Azure GPU VM",
+    hosting: "GCP (a2-highgpu) or Azure (NC A100)",
+    engine: "SGLang / vLLM Remote Worker",
+    model: "meta-llama/Llama-4-70B",
+    tunnel: "Public Allowlist or Private Tunnel",
+    latency: "~85ms TTFT",
+  },
+  {
+    id: "openvino",
+    label: "OpenVINO / llama.cpp CPU",
+    hosting: "Local Air-Gapped CPU (Tier 0)",
+    engine: "OpenVINO / llama.cpp",
+    model: "google/gemma-4-12b-it-int4",
+    tunnel: "Offline Zero-Egress",
+    latency: "~60ms TTFT",
+  },
+];
+
+export const ARCHITECTURE_PLANES: ArchitecturePlane[] = [
+  {
+    id: "pipelines-recipes",
+    layerNumber: 5,
+    name: "Task Pipelines & Reusable Recipes",
+    role: "Top Abstraction Layer · Long-Horizon Composition",
+    port: ":8003 / CLI",
+    packagePath: "packages/orchestrator & aimiddleware/recipes",
+    cliCommand: "aimiddleware recipe run <name>",
     summary:
-      "Bandwidth-adaptive CPU-GPU Mixture-of-Experts (q* policy) co-executor with LRU expert caching—running 80B–753B MoE models without 8x H100 clusters.",
+      "Highest abstraction layer: long-horizon workflows combining DataC hygiene, DataS streaming, and individual Tasks via NetworkX DiGraphs and LangGraph Yield-and-Sleep—decoupled from model versions.",
     highlights: [
-      "OpenAI & Anthropic-compatible local REST endpoint",
-      "Downsizes 8x H100 cloud workloads to single-GPU + host RAM topologies",
-      "Auto-detected by Hardware Tier Engine (Tier 0A–Tier 6)",
+      "Long-horizon LangGraph DAGs with Yield-and-Sleep and cryptographic HITL gates",
+      "11 auto-discovered industry & modality recipes extending GenericE2ERecipe",
+      "Zero pipeline edits required when underlying task models are hot-swapped",
+    ],
+    comingSoon: [
+      "Interactive NetworkX DAG & TrustGraph Visual Explorer UI (v0.5.0)",
+      "PostgreSQL/Supabase state migrations, OpenTelemetry tracing & RBAC (v1.0.0)",
     ],
   },
   {
-    id: "datac",
-    name: "DataC",
-    role: "Acquisition & Hygiene Plane",
-    port: ":8002",
-    packagePath: "packages/datac",
-    cliCommand: "datac-engine",
+    id: "data-planes",
+    layerNumber: 4,
+    name: "Data Collection (DataC), Data Streaming (DataS) & Knowledge Graph",
+    role: "DataC (:8002), DataS (:8001) & TrustGraph (:8088)",
+    port: ":8001 · :8002 · :8088",
+    packagePath: "packages/datac & packages/datas",
+    cliCommand: "datac-engine / datas-stream",
     summary:
-      "Continuous ingestion from folders, S3 buckets, RSS, web, and PDFs with heuristic malware quarantine and context-window chunking.",
+      "DataC handles data collection from folders/S3/web/PDFs, quarantines threats, and runs 5 context-window chunkers; DataS handles real-time data streaming via a circular ring buffer and wakes sleeping pipelines; Knowledge Graph builds ontology hypergraphs.",
     highlights: [
-      "5 context-window chunking strategies for clean RAG staging",
-      "Automatic quarantine sandbox before vector store indexing",
-      "Bucket-to-pipeline endpoints (aimiddleware pipeline from-bucket)",
+      "DataC (Data Collection): Folder/S3 bucket ingestion, malware quarantine & multi-modal chunkers",
+      "DataS (Data Streaming): Circular telemetry ring buffer, live SSE egress & webhook wakeups",
+      "Knowledge Graph: LLM ontology generation + local SQLite/JSON-LD storage",
+    ],
+    comingSoon: [
+      "DataS Background MQTT Broker Subscriber for skhy/sensors/# (v0.3.0)",
+      "Per-package unit/integration test suites for DataC & DataS (v0.3.0)",
     ],
   },
   {
-    id: "datas",
-    name: "DataS",
-    role: "Real-Time Telemetry & Nervous System",
-    port: ":8001",
-    packagePath: "packages/datas",
-    cliCommand: "datas-stream",
+    id: "task-routing",
+    layerNumber: 3,
+    name: "Tasks & Dynamic Task Routing",
+    role: "Model-Agnostic Contract · AI Gateway (:8000)",
+    port: ":8000",
+    packagePath: "packages/vidur/router.py & task_pipeline.py",
+    cliCommand: "aimiddleware tasks / auto_route",
     summary:
-      "High-throughput circular ring buffer for IoT, ROS2, acoustic, and RF telemetry with live SSE egress and event-driven alert webhooks.",
+      "Decouples stable Task APIs from specific models. Swap any task to a newer local or cloud model anytime via routing rules without rewriting Task Pipeline jobs.",
     highlights: [
-      "Dual-ingress HTTP/MQTT circular buffer",
-      "Live Server-Sent Events (/stream/subscribe) to Desktop Studio",
-      "Fires webhook wakeups to resume sleeping Orchestrator missions",
+      "1-to-1 Task-to-Model routing & 1-to-many multi-model pipeline orchestration",
+      "Hot-swap models via set_default_route / auto_route with zero pipeline downtime",
+      "VRAM Guard + Hybrid Post-Quantum Vault (ML-KEM-768 + AES-256-GCM)",
+    ],
+    comingSoon: ["Multi-Node Distributed Vidur/FreeToken Clustering & Auto-Failover (v1.0.0)"],
+  },
+  {
+    id: "inference-engines",
+    layerNumber: 2,
+    name: "Inference Engines & Cloud AI Endpoints",
+    role: "Multi-Engine Execution Layer",
+    port: ":1919 / HTTPS",
+    packagePath: "FreeToken-main & vidur/providers.py",
+    cliCommand: "aimiddleware ft / aimiddleware onboard",
+    summary:
+      "Unified execution across self-hosted local/edge/datacenter inference engines and external high-throughput cloud AI endpoints like Doubleword, Anthropic, OpenAI, Gemini, and Bedrock.",
+    highlights: [
+      "Local/Edge Engines: FreeToken MoE (:1919), llama.cpp, OpenVINO, ONNX, Apple MLX, vLLM, SGLang",
+      "Cloud AI Endpoints: Doubleword (api.doubleword.ai), Anthropic, OpenAI, Gemini, AWS Bedrock, HF",
+      "Normalized OpenAI/Anthropic-compatible request/response & 2026 ROI tracking",
+    ],
+    comingSoon: [
+      "Streaming CLI Chat token UX polish & automatic warm-up fallback indicators (v0.5.0)",
     ],
   },
   {
-    id: "knowledge-graph",
-    name: "Knowledge Graph & Desktop Studio",
-    role: "Knowledge Plane & Operational Cockpit",
-    port: ":8088 / :5173",
-    packagePath: "packages/knowledge-graph & packages/desktop-ui",
-    cliCommand: "aimiddleware kg / npm run ui:desktop",
+    id: "hosting-tunnels",
+    layerNumber: 1,
+    name: "Hosting Plane & Network Tunnels",
+    role: "Local Hardware or Multi-Cloud + Public/Private Tunnel",
+    port: "Local / VPC / Tunnel",
+    packagePath: "packages/vidur/cloud & hardware_tiers.py",
+    cliCommand: "aimiddleware hosts list / cloud deploy",
     summary:
-      "LLM-generated ontology hypergraphs with local SQLite/JSON-LD fallback paired with an Electron/React operational cockpit.",
+      "Deploy anywhere from Tier 0A–6 local machines to multi-cloud GPUs across AWS, GCP, and Azure—choosing between Direct Public endpoints or Private Tunnel connectivity.",
     highlights: [
-      "Live GPU/VRAM telemetry, recipe replay, and Knowledge Graph explorer",
-      "Full API parity between Desktop UI and aimiddleware CLI",
-      "Runs standalone in browser (:5173) or native Electron window",
+      "Local Hosting: CPU laptops, Edge GPUs, Apple Silicon M1–M4, and multi-GPU workstations",
+      "Multi-Cloud Catalog & SSH: AWS (EC2), GCP (GCE), Azure (NC/T4 VMs), Lambda, RunPod, DigitalOcean",
+      "Cloud Tunnels: Direct Public IP/Allowlist & Zero-Trust Tailscale Mesh",
+    ],
+    comingSoon: [
+      "WireGuard / AWS PrivateLink / Cloudflare Private Tunnel drivers (Roadmap)",
+      "Containerized Docker Compose stack profiles for cloud & local hosts (v0.4.0)",
     ],
   },
 ];
 
-const GITHUB_LFS_CLI_BASE =
-  "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads/cli";
+const GITHUB_DOWNLOADS_BASE =
+  "https://github.com/skhy-ai/ai-middleware-landing-page/tree/main/public/downloads";
+const PUBLIC_RELEASE_BASE =
+  "https://github.com/skhy-ai/ai-middleware-landing-page/releases/latest/download";
 
 export const INSTALLER_TIERS: InstallerTier[] = [
   {
@@ -304,9 +386,13 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Core Bundle",
     hardwareTarget: "Any OS · Control Plane + Feature Engineering (no heavy ML engine)",
     engines: "AI Gateway, DataC, DataS, Orchestrator, NetworkX, NumPy/SciPy/Pandas",
-    windowsExe: `${GITHUB_LFS_CLI_BASE}/aimiddleware.exe`,
-    windowsBat: "/downloads/tiers/core/install_core.bat",
-    unixSh: "/downloads/tiers/core/install_core.sh",
+    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware.exe`,
+    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/core/install_core.bat`,
+    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-macos-arm64-0.2.0.pkg`,
+    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-macos-arm64`,
+    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-amd64-0.2.0.deb`,
+    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/core/install_core.sh`,
     cliFlag: "--bundle core",
   },
   {
@@ -314,9 +400,13 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 0 · CPU-Only",
     hardwareTarget: "Tier 0A/0B/0C · Laptops & Workstations without discrete GPU",
     engines: "llama.cpp, OpenVINO (opt-in), ONNX Runtime",
-    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier0-cpu/aimiddleware-tier0-cpu.exe`,
-    windowsBat: "/downloads/tiers/tier0-cpu/install_tier0-cpu.bat",
-    unixSh: "/downloads/tiers/tier0-cpu/install_tier0-cpu.sh",
+    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu.exe`,
+    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier0-cpu/install_tier0-cpu.bat`,
+    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-macos-arm64-0.2.0.pkg`,
+    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-macos-arm64`,
+    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-linux-amd64-0.2.0.deb`,
+    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier0-cpu-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier0-cpu/install_tier0-cpu.sh`,
     cliFlag: "--bundle tier0-cpu",
   },
   {
@@ -324,9 +414,13 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 1 · Edge GPU (8GB)",
     hardwareTarget: "Tier 1A/1B · Entry & Legacy 8GB VRAM GPUs",
     engines: "FreeToken MoE + Faster-Whisper + Torch CUDA",
-    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe`,
-    windowsBat: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.bat",
-    unixSh: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.sh",
+    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier1-edge-gpu.exe`,
+    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier1-edge-gpu/install_tier1-edge-gpu.bat`,
+    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-macos-arm64-0.2.0.pkg`,
+    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-macos-arm64`,
+    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier1-edge-gpu-linux-amd64-0.2.0.deb`,
+    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier1-edge-gpu-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier1-edge-gpu/install_tier1-edge-gpu.sh`,
     cliFlag: "--bundle tier1-edge-gpu",
   },
   {
@@ -334,9 +428,13 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 2/3 · FreeToken Powerhouse",
     hardwareTarget: "16GB–32GB+ GPU + 64GB–192GB Host RAM",
     engines: "FreeToken Hybrid CPU-GPU MoE (q* policy + LRU cache)",
-    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe`,
-    windowsBat: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.bat",
-    unixSh: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.sh",
+    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier2-3-freetoken.exe`,
+    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier2-3-freetoken/install_tier2-3-freetoken.bat`,
+    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64-0.2.0.pkg`,
+    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64`,
+    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier2-3-freetoken-linux-amd64-0.2.0.deb`,
+    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier2-3-freetoken-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier2-3-freetoken/install_tier2-3-freetoken.sh`,
     cliFlag: "--bundle tier2-3-freetoken",
   },
   {
@@ -344,9 +442,13 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 4 · Apple Silicon MLX",
     hardwareTarget: "Apple M1/M2/M3/M4 Unified Memory",
     engines: "Apple MLX + mlx-lm + Metal acceleration",
-    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe`,
-    windowsBat: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.bat",
-    unixSh: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.sh",
+    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx.exe`,
+    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier4-apple-mlx/install_tier4-apple-mlx.bat`,
+    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64-0.2.0.pkg`,
+    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier4-apple-mlx-macos-arm64`,
+    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-amd64-0.2.0.deb`,
+    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier4-apple-mlx/install_tier4-apple-mlx.sh`,
     cliFlag: "--bundle tier4-apple-mlx",
   },
   {
@@ -354,31 +456,35 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 5/6 · Datacenter & Multi-GPU",
     hardwareTarget: "RTX PRO 6000 / H100 / H200 / B200 Clusters",
     engines: "FreeToken / vLLM / SGLang high-throughput serving",
-    windowsExe: `${GITHUB_LFS_CLI_BASE}/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe`,
-    windowsBat: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.bat",
-    unixSh: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.sh",
+    windowsExe: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier5-6-datacenter.exe`,
+    windowsBat: `${GITHUB_DOWNLOADS_BASE}/tiers/tier5-6-datacenter/install_tier5-6-datacenter.bat`,
+    macosPkg: `${PUBLIC_RELEASE_BASE}/aimiddleware-core-macos-arm64-0.2.0.pkg`,
+    macosBin: `${PUBLIC_RELEASE_BASE}/aimiddleware-macos-arm64`,
+    linuxDeb: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier5-6-datacenter-linux-amd64-0.2.0.deb`,
+    linuxTar: `${PUBLIC_RELEASE_BASE}/aimiddleware-tier5-6-datacenter-linux-x86_64-0.2.0.tar.gz`,
+    unixSh: `${GITHUB_DOWNLOADS_BASE}/tiers/tier5-6-datacenter/install_tier5-6-datacenter.sh`,
     cliFlag: "--bundle tier5-6-datacenter",
   },
 ];
 
-export const WHEEL_DOWNLOAD_URL = "/downloads/dist/ai_middleware-0.2.0-py3-none-any.whl";
+export const WHEEL_DOWNLOAD_URL = `${PUBLIC_RELEASE_BASE}/ai_middleware-0.2.0-py3-none-any.whl`;
 
 export const OS_SCRIPTS = {
   windows: {
     label: "Windows 10/11",
-    installerScript: "/downloads/scripts/install_windows.ps1",
+    installerScript: `${GITHUB_DOWNLOADS_BASE}/scripts/install_windows.ps1`,
     quickCommand: "powershell -ExecutionPolicy Bypass -File install_windows.ps1",
     note: "Native standalone .exe binaries per tier + PowerShell PATH installer.",
   },
   linux: {
     label: "Linux (x86_64 / ARM64)",
-    installerScript: "/downloads/scripts/install_linux.sh",
+    installerScript: `${GITHUB_DOWNLOADS_BASE}/scripts/install_linux.sh`,
     quickCommand: "bash install_linux.sh",
     note: "Installs isolated .venv, wheel from public dist, and aimiddleware CLI onto PATH.",
   },
   macos: {
     label: "macOS (Apple Silicon / Intel)",
-    installerScript: "/downloads/scripts/install_macos.sh",
+    installerScript: `${GITHUB_DOWNLOADS_BASE}/scripts/install_macos.sh`,
     quickCommand: "bash install_macos.sh",
     note: "Supports Tier 4 Apple MLX unified memory acceleration via tier4-apple-mlx.",
   },
@@ -388,8 +494,10 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
   {
     id: "quickstart",
     number: "01",
+    category: "Setup",
     title: "CLI Quickstart, Onboarding & Post-Quantum Vault",
     duration: "5 min",
+    prerequisites: "Python 3.10–3.12 or standalone tier executable",
     summary:
       "Install the tiered aimiddleware CLI, configure LLM providers & cloud accounts, and seal credentials in the Hybrid Post-Quantum Vault.",
     steps: [
@@ -398,26 +506,215 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
         detail:
           "Download the pre-built wheel or tier-specific executable from the Installers section. Running aimiddleware with no arguments opens the interactive command center.",
         command: "pip install ai_middleware-0.2.0-py3-none-any.whl && aimiddleware",
+        expectedOutput: `=======================================================
+  AI MIDDLEWARE - INTERACTIVE COMMAND CENTER
+=======================================================
+  [1] Install CLI to System PATH
+  [2] Onboarding & Hardware-Tier Wizard (Setup / Reconfigure)
+  [3] System Status, FreeToken Memory & Microservices Health
+  [4] Search, Download & Host Models (Provider + HF + Auto-Route)
+  [5] Interactive Chat (Active Models / Load Downloaded)
+  [6] Run an Orchestration Recipe (Model-Aligned)
+  [7] Create a New Recipe (Generator based on generic_e2e)
+  [8] Manage Tasks, Routing & Pipeline DAG (1:1 / 1:N)
+  [9] List & Replay Auto-Saved Projects
+  [10] Quantum Vault & Local Key Details
+  [11] Run a CLI Subcommand (or '--help')
+  [12] Stop / Restart Background Daemons
+  [0] Exit
+-------------------------------------------------------
+Select option [0-12]:`,
+        tip: "On Windows, double-clicking aimiddleware.exe launches the same interactive menu without activating a virtualenv.",
       },
       {
         heading: "2. Run the interactive onboarding wizard",
         detail:
           "Configure Anthropic, OpenAI, Gemini, Bedrock, Hugging Face, or Doubleword plus cloud targets and SQLite/PostgreSQL/Supabase storage.",
         command: "aimiddleware onboard",
+        expectedOutput: `=======================================================
+  AI MIDDLEWARE - ONBOARDING & HARDWARE-TIER WIZARD
+=======================================================
+  [Hardware Tier] Tier 2 (16GB VRAM + 64GB RAM) -> FreeToken MoE
+  [LLM Providers] anthropic, doubleword, huggingface
+  [Database]      sqlite (local) / postgresql
+✓ Provider models registered into model_specs
+✓ Credentials encrypted in .ai_middleware.pqc.vault`,
       },
       {
         heading: "3. Inspect hardware tier & seal credentials",
         detail:
           "Verify live CPU, RAM, VRAM pool ratio, and service ports (:8000–:8003), then seal secrets with ML-KEM-768 + X25519 + AES-256-GCM.",
         command: "aimiddleware status && aimiddleware vault seal",
+        expectedOutput: `=======================================================
+  AI MIDDLEWARE COMMAND CENTER - SYSTEM TELEMETRY
+=======================================================
+  CPU Load:            24.5% (8 cores)
+  System RAM:          14.20 / 64.0 GB (22.2%)
+  Dynamic VRAM Pool:   0.50 / 16.00 GB (3.1%)
+  FreeToken Total Mem: 38.40 GB (VRAM + Available RAM)
+-------------------------------------------------------
+  MICROSERVICES TOPOLOGY & HEALTH
+-------------------------------------------------------
+  :8000  🟢 [ONLINE]   Vidur AI Execution Gateway                 (18.2 ms)
+  :8001  🟢 [ONLINE]   DataS Telemetry & Streaming Engine         (12.4 ms)
+  :8002  🟢 [ONLINE]   DataC Acquisition & Hygiene Engine         (11.8 ms)
+  :8003  🟢 [ONLINE]   aimiddleware Orchestrator Control Plane    (4.1 ms)
+-------------------------------------------------------
+  CONFIGURED KEYS, CLOUD & QUANTUM VAULT
+-------------------------------------------------------
+  🟢 [CONFIGURED] anthropic          (anthropic_onboard)
+  🟢 [CONFIGURED] doubleword         (doubleword-default)
+  🟢 [UNLOCKED]     Quantum Vault (ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM)
+=======================================================
+{
+  "sealed": true,
+  "algorithm": "ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM",
+  "vault_file": ".ai_middleware.pqc.vault"
+}`,
+      },
+    ],
+  },
+  {
+    id: "datac-collection",
+    number: "02",
+    category: "Data Planes",
+    title: "DataC (Data Collection): Buckets, Quarantine & Chunking",
+    duration: "6 min",
+    prerequisites: "Module 01 completed",
+    summary:
+      "Collect documents from local folders, S3 buckets, web URLs, and PDFs through DataC's heuristic malware quarantine and 5 context-window chunkers.",
+    steps: [
+      {
+        heading: "1. List DataC buckets & inspect chunking strategies",
+        detail:
+          "DataC organizes collected sources into isolated buckets under data/buckets/<bucket>/ and provides 5 context-window chunkers for clean RAG staging.",
+        command: "aimiddleware datac buckets && aimiddleware datac strategies",
+        expectedOutput: `{
+  "buckets": [
+    {
+      "name": "default",
+      "type": "local_bucket",
+      "path": "data/buckets/default",
+      "file_count": 0,
+      "total_bytes": 0
+    },
+    {
+      "name": "medical_rag",
+      "type": "local_bucket",
+      "path": "data/buckets/medical_rag",
+      "file_count": 12,
+      "total_bytes": 482910
+    }
+  ]
+}
+{
+  "strategies": [
+    { "id": "recursive_character", "name": "Recursive Character" },
+    { "id": "markdown_structure", "name": "Markdown Structure" },
+    { "id": "semantic_similarity", "name": "Semantic Similarity" },
+    { "id": "sentence_window", "name": "Sentence Window" },
+    { "id": "fixed_token", "name": "Fixed Token" }
+  ],
+  "recommended_params": {
+    "context_window": 8192,
+    "chunk_size_tokens": 655,
+    "chunk_size_chars": 2620,
+    "chunk_overlap_chars": 314
+  }
+}`,
+      },
+      {
+        heading: "2. Ingest a folder or S3 bucket through quarantine",
+        detail:
+          "Every collected file is scanned by DataC's heuristic malware analyzer before promotion into ingestion_ready/ and vector indexing.",
+        command: "aimiddleware datac ingest-folder ./clinical_pdfs --bucket medical_rag",
+        expectedOutput: `{
+  "bucket": "medical_rag",
+  "scanned": 12,
+  "accepted": 11,
+  "quarantined": 1,
+  "ingestion_ready_dir": "data/ingestion_ready",
+  "quarantine_dir": "data/quarantine"
+}`,
+        tip: "Quarantined files never reach your vector store or LLM context window unless explicitly triaged.",
+      },
+      {
+        heading: "3. Triage quarantined items & build Knowledge Graph",
+        detail:
+          "Inspect or purge quarantined artifacts, then generate an LLM ontology and TrustGraph Knowledge Graph from clean chunks.",
+        command:
+          "aimiddleware datac quarantine && aimiddleware knowledge build --bucket medical_rag",
+        expectedOutput: `{
+  "quarantined_files": [
+    { "file": "suspicious_macro.pdf", "reason": "embedded_script_heuristic" }
+  ]
+}
+{
+  "status": "built",
+  "kg_path": "data/knowledge_graphs/kg_medical_rag.jsonld",
+  "ontology_path": "data/knowledge_graphs/kg_medical_rag_ontology.json"
+}`,
+      },
+    ],
+  },
+  {
+    id: "datas-streaming",
+    number: "03",
+    category: "Data Planes",
+    title: "DataS (Data Streaming): Ring Buffer, SSE & Webhooks",
+    duration: "6 min",
+    prerequisites: "Module 01 completed",
+    summary:
+      "Stream real-time IoT, ROS2, acoustic, and RF telemetry through DataS (:8001) to drive live UI updates and wake sleeping Orchestrator DAGs.",
+    steps: [
+      {
+        heading: "1. Check DataS ring buffer & stream status",
+        detail:
+          "DataS maintains a high-speed circular ring buffer over HTTP and MQTT ingress so sensor bursts never overwhelm downstream inference.",
+        command: "aimiddleware stream status",
+        expectedOutput: `{
+  "status": "healthy",
+  "buffer_capacity": 5000,
+  "buffer_current_size": 0,
+  "total_packets_received": 0,
+  "active_sse_subscribers": 0,
+  "webhooks_count": 1,
+  "last_packet": null
+}`,
+      },
+      {
+        heading: "2. Register a webhook trigger for sleeping missions",
+        detail:
+          "Connect DataS alert thresholds to the Orchestrator (:8003) so sleeping Yield-and-Sleep missions wake automatically with zero polling.",
+        command:
+          "aimiddleware stream connect --topic acoustic_anomaly --webhook http://127.0.0.1:8003/api/v1/events/webhook",
+        expectedOutput: `{
+  "status": "connected",
+  "topic": "acoustic_anomaly",
+  "webhook_url": "http://127.0.0.1:8003/api/v1/events/webhook"
+}`,
+      },
+      {
+        heading: "3. Simulate live telemetry packets",
+        detail:
+          "Test end-to-end streaming, SSE dashboard updates, and automated mission wakeup using simulated telemetry payloads.",
+        command: "aimiddleware stream simulate --modality acoustic --count 5",
+        expectedOutput: `{
+  "dispatched": 5,
+  "modality": "acoustic",
+  "buffer_current_size": 5,
+  "webhooks_triggered": 1
+}`,
       },
     ],
   },
   {
     id: "recipes-pipelines",
-    number: "02",
+    number: "04",
+    category: "Orchestration",
     title: "Reusable Recipes & NetworkX Task Pipelines",
     duration: "8 min",
+    prerequisites: "Modules 01–02",
     summary:
       "Execute any of the 11 auto-discovered industry & modality recipes, generate custom recipes, and inspect NetworkX dependency DAGs.",
     steps: [
@@ -426,27 +723,63 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
         detail:
           "Recipes are reusable templates in scripts/recipes/. Each run creates an isolated project in projects/<id>/project.json with a unique Step 0 Project Name.",
         command: "aimiddleware recipe list && aimiddleware recipe run scientific_discovery",
+        expectedOutput: `Available Recipes (11 discovered in scripts/recipes/):
+  * generic_e2e              [multimodal] - Generic reusable E2E workflow...
+  * acoustic_surveillance    [acoustic -> extends generic_e2e] - Acoustic MQTT/WAV surveillance...
+  * aerospace_astrodynamics  [rf -> extends generic_e2e] - TLE ephemeris & telemetry ingest...
+  * engineering_cyber        [code -> extends generic_e2e] - Code/CVE corpus quarantine...
+  * fintech_enterprise       [text -> extends generic_e2e] - Ledger/compliance ingestion...
+  * knowledge_media          [vision -> extends generic_e2e] - Curriculum/media bucket ingestion...
+  * rf_signal_intel          [rf_spectrum -> extends generic_e2e] - RF I/Q stream ingestion...
+  * scientific_discovery     [text -> extends generic_e2e] - Literature/molecular corpus ingestion...
+  * scientific_rag           [text -> extends generic_e2e] - PDF/Markdown hygiene & quarantine...
+  * spatial_edge             [spatial -> extends generic_e2e] - Edge sensor fusion...
+  * vision_inspection        [vision -> extends generic_e2e] - Spatial vision folder ingestion...
+
+[Step 0] Project Name [scientific_discovery_run]: clinical_docking_alpha
+✓ Saved isolated project -> projects/proj_7a31c9/project.json`,
       },
       {
         heading: "2. Create a custom recipe or bucket pipeline",
         detail:
-          "Use the interactive recipe generator or turn a DataC ingestion bucket directly into a callable AI Gateway Task Pipeline endpoint.",
+          "Use the interactive recipe generator or turn a DataC collection bucket directly into a callable AI Gateway Task Pipeline endpoint.",
         command:
-          "aimiddleware recipe create && aimiddleware pipeline from-bucket --name clinical_rag --bucket medical_pdfs",
+          "aimiddleware recipe create && aimiddleware pipeline from-bucket --name clinical_rag --bucket medical_rag",
+        expectedOutput: `[SUCCESS] Generated recipe -> scripts/recipes/custom_triage.py
+{
+  "pipeline_id": "clinical_rag",
+  "bucket": "medical_rag",
+  "endpoint": "/api/v2/pipelines/clinical_rag/run"
+}`,
       },
       {
         heading: "3. Inspect the NetworkX DAG execution graph",
         detail:
           "View task dependencies and verify sequential vs. parallel execution mode under single-GPU VRAM constraints.",
         command: "aimiddleware pipeline-graph clinical_rag",
+        expectedOutput: `{
+  "task_id": "clinical_rag",
+  "name": "clinical_rag",
+  "is_dag": true,
+  "execution_mode": "sequential",
+  "topological_order": ["datac_collect", "chunk_context", "clinical_rag_infer"],
+  "nodes": [
+    { "id": "datac_collect", "model": "auto-routed", "order": 0 },
+    { "id": "chunk_context", "model": "auto-routed", "order": 1 },
+    { "id": "clinical_rag_infer", "model": "Qwen/Qwen3.6-35B-A3B-NVFP4", "order": 2 }
+  ],
+  "ascii_graph": "Pipeline DAG: clinical_rag [SEQUENTIAL]\\n  ● [datac_collect] ...\\n  └─▶ [clinical_rag_infer]"
+}`,
       },
     ],
   },
   {
     id: "ai-gateway-chat",
-    number: "03",
+    number: "05",
+    category: "Gateway & UI",
     title: "AI Gateway, FreeToken MoE & Interactive Chat",
     duration: "6 min",
+    prerequisites: "Module 01 completed",
     summary:
       "Search both Hugging Face Hub and validated cloud providers, check local RAM/VRAM feasibility, and chat with downloaded models on demand.",
     steps: [
@@ -456,27 +789,55 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
           "AI Gateway (formerly Vidur) combines Hugging Face weights with validated provider specs and evaluates FreeToken hybrid feasibility.",
         command:
           "aimiddleware models search qwen && aimiddleware models check-compute Qwen/Qwen3-32B",
+        expectedOutput: `[Catalog] Qwen/Qwen3.6-35B-A3B-NVFP4 (provider=freetoken)
+[HF Hub]  Qwen/Qwen2.5-Coder-1.5B-Instruct (3.1 GB)
+{
+  "model_id": "Qwen/Qwen3-32B",
+  "local_feasible": true,
+  "recommended_engine": "freetoken"
+}`,
       },
       {
         heading: "2. Load downloaded models on demand via CLI chat",
         detail:
           "Launch interactive chat to switch between active and downloaded local models without restarting the gateway.",
         command: "aimiddleware chat",
+        expectedOutput: `=======================================================
+  AI MIDDLEWARE - INTERACTIVE CHAT
+=======================================================
+  Active Loaded Models:
+    [1] Qwen/Qwen3.6-35B-A3B-NVFP4 (instance=freetoken-1919)
+  Select model [1] or 'b' for back: 1
+You > Summarize DataC quarantine policy
+AI  > DataC isolates untrusted files in data/quarantine/ before chunking...`,
       },
       {
         heading: "3. Manage task-to-model routing & CPU OpenVINO",
         detail:
-          "Reassign any task to a local or cloud model, or toggle CPU-only OpenVINO auto-conversion for Tier 0 workstations.",
+          "Reassign any task to a local or cloud model without touching pipeline code, or toggle CPU-only OpenVINO auto-conversion for Tier 0 workstations.",
         command:
           "aimiddleware tasks edit my_task --model claude-sonnet-5-5 && aimiddleware openvino --enable",
+        expectedOutput: `{
+  "task": "my_task",
+  "routed_model": "claude-sonnet-5-5",
+  "updated": true
+}
+{
+  "tier_id": "Tier 0B",
+  "bundle_extra": "tier0-cpu",
+  "openvino_eligible": true,
+  "openvino_auto_convert": true
+}`,
       },
     ],
   },
   {
     id: "full-stack-studio",
-    number: "04",
+    number: "06",
+    category: "Gateway & UI",
     title: "Full-Stack Launch & Desktop Studio Cockpit",
     duration: "5 min",
+    prerequisites: "Node.js 18+ and Python 3.10+",
     summary:
       "Start all 4 backend microservices (:8000–:8003) and connect the Operational Cockpit in browser or native Electron mode.",
     steps: [
@@ -485,18 +846,27 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
         detail:
           "Starts AI Gateway (:8000), DataS (:8001), DataC (:8002), and Orchestrator (:8003) alongside the React 19 cockpit on :5173.",
         command: "python start_aimiddleware.py --all --with-ui",
+        expectedOutput: `[START] Vidur AI Execution Gateway on http://127.0.0.1:8000
+[START] DataS Telemetry & Streaming on http://127.0.0.1:8001
+[START] DataC Acquisition & Hygiene on http://127.0.0.1:8002
+[START] Orchestrator Control Plane on http://127.0.0.1:8003
+[START] Desktop Studio Cockpit -> http://localhost:5173`,
       },
       {
         heading: "2. Or launch as a native Electron Desktop window",
         detail:
           "Auto-probes running local daemons and provides live GPU/VRAM telemetry, Knowledge Graph viewer, and HITL mission approvals.",
         command: "python start_aimiddleware.py --all --with-app",
+        expectedOutput: `[START] Backend services active (:8000–:8003)
+[ELECTRON] Desktop Studio Cockpit attached to active daemons`,
       },
       {
         heading: "3. Verify persistent daemons & port shifting",
         detail:
           "Active ports are persisted in .aimiddleware_daemons.json so CLI and Desktop UI stay synchronized across restarts.",
         command: "aimiddleware serve --with-ui",
+        expectedOutput: `[DAEMONS] Active ports persisted in .aimiddleware_daemons.json (:8000–:8003)
+[UI] Operational Cockpit running on http://localhost:5173`,
       },
     ],
   },

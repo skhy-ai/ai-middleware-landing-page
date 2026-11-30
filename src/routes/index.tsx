@@ -81,10 +81,10 @@ function Index() {
                 Sovereign, modular middleware powered by{" "}
                 <strong className="font-semibold text-foreground">AI Gateway</strong> (formerly
                 Vidur), <strong className="font-semibold text-foreground">FreeToken MoE</strong>,{" "}
-                <strong className="font-semibold text-foreground">DataC</strong>,{" "}
-                <strong className="font-semibold text-foreground">DataS</strong>, and{" "}
-                <strong className="font-semibold text-foreground">Knowledge Graph</strong>—built for
-                healthcare, fintech, cyber, edge autonomy, aerospace, and knowledge synthesis.
+                <strong className="font-semibold text-foreground">DataC</strong> (Data Collection),{" "}
+                <strong className="font-semibold text-foreground">DataS</strong> (Data Streaming),
+                and <strong className="font-semibold text-foreground">Knowledge Graph</strong>—built
+                for healthcare, fintech, cyber, edge autonomy, aerospace, and knowledge synthesis.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -124,11 +124,11 @@ function Index() {
           </div>
         </section>
 
+        <InstallersSection />
         <NeedSection />
         <RoiCalculator />
         <FeaturesSection />
         <ArchitectureSection />
-        <InstallersSection />
         <DesktopTeaserSlider />
         <WaitlistSection />
       </main>

@@ -100,9 +100,9 @@ export function WaitlistSection() {
             Request Enterprise Onboarding
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Deploying AI Gateway (formerly Vidur), FreeToken, DataC, DataS, and Knowledge Graph across
-            healthcare, fintech, or air-gapped infrastructure? Connect with our engineering team for
-            custom recipes and deployment support.
+            Deploying AI Gateway (formerly Vidur), FreeToken, DataC, DataS, and Knowledge Graph
+            across healthcare, fintech, or air-gapped infrastructure? Connect with our engineering
+            team for custom recipes and deployment support.
           </p>
           <ul className="pt-2 space-y-2.5 text-sm text-muted-foreground">
             <li className="flex gap-3">
