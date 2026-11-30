@@ -145,7 +145,7 @@ export function PartnerProspectusPage() {
               Sovereign AI Middleware for Defense & High-Consequence Industries
             </h1>
             <p className="mt-3 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl">
-              A strictly decoupled, open-source AI infrastructure platform designed for long-horizon
+              A strictly decoupled, sovereign AI infrastructure platform designed for long-horizon
               autonomous tasks. ai-middleware unifies local GPU execution, real-time acoustic/RF
               sensor streaming, heuristic data hygiene, and stateful mission state machines under a
               verifiable zero-trust security perimeter.
@@ -378,7 +378,7 @@ export function PartnerProspectusPage() {
 
           {/* Page 1 Footer */}
           <div className="mt-8 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-mono">
-            <span>AI MIDDLEWARE FOUNDATION · APACHE-2.0 CORE</span>
+            <span>AI MIDDLEWARE FOUNDATION · AGPL-3.0 LICENSE</span>
             <a
               href="#page-2"
               className="text-primary hover:underline flex items-center gap-1 font-sans font-medium"
@@ -697,7 +697,7 @@ export function PartnerProspectusPage() {
 
           {/* Page 2 Footer */}
           <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground font-mono">
-            <div>© 2026 AI Middleware Foundation · Open Source Core under Apache-2.0 License</div>
+            <div>© 2026 AI Middleware Foundation · Licensed under AGPL-3.0</div>
             <div className="flex items-center gap-4">
               <Link to="/" className="text-primary hover:underline">
                 Home Overview

@@ -40,17 +40,17 @@
 :root {
   --radius: 0.625rem;
   --background: #ffffff;
-  --foreground: #090d16;
+  --foreground: #020617;
   --card: #ffffff;
-  --card-foreground: #090d16;
+  --card-foreground: #020617;
   --popover: #ffffff;
-  --popover-foreground: #090d16;
+  --popover-foreground: #020617;
   --primary: #0284c7;
   --primary-foreground: #ffffff;
   --secondary: #f8fafc;
   --secondary-foreground: #0f172a;
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  --muted-foreground: #334155;
   --accent: #f0f9ff;
   --accent-foreground: #0369a1;
   --destructive: #ef4444;

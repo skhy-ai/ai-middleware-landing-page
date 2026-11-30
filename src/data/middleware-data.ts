@@ -139,8 +139,8 @@ export const INDUSTRIES: IndustryMotivation[] = [
     whyControlData:
       "Institutional research, unreleased media assets, and proprietary curricula lose competitive moat when ingested into shared commercial model weights.",
     whyControlInference:
-      "Ontology-grounded TrustGraph knowledge graphs prevent hallucination drift across massive document corpora and multi-stage media pipelines.",
-    domains: ["TrustGraph Ontologies", "Technical Media", "Storyboarding", "Curriculum Synthesis"],
+      "Ontology-grounded Knowledge Graphs prevent hallucination drift across massive document corpora and multi-stage media pipelines.",
+    domains: ["Knowledge Graph Ontologies", "Technical Media", "Storyboarding", "Curriculum Synthesis"],
     complianceDrivers: ["IP Sovereignty", "Context-Window Chunking", "Verifiable Citations"],
   },
 ];
@@ -279,16 +279,16 @@ export const ARCHITECTURE_PLANES: ArchitecturePlane[] = [
     ],
   },
   {
-    id: "trustgraph",
-    name: "TrustGraph & Desktop Studio",
+    id: "knowledge-graph",
+    name: "Knowledge Graph & Desktop Studio",
     role: "Knowledge Plane & Operational Cockpit",
     port: ":8088 / :5173",
-    packagePath: "TrustGraph-main & packages/desktop-ui",
-    cliCommand: "aimiddleware tg / npm run ui:desktop",
+    packagePath: "packages/knowledge-graph & packages/desktop-ui",
+    cliCommand: "aimiddleware kg / npm run ui:desktop",
     summary:
       "LLM-generated ontology hypergraphs with local SQLite/JSON-LD fallback paired with an Electron/React operational cockpit.",
     highlights: [
-      "Live GPU/VRAM telemetry, recipe replay, and TrustGraph KG explorer",
+      "Live GPU/VRAM telemetry, recipe replay, and Knowledge Graph explorer",
       "Full API parity between Desktop UI and aimiddleware CLI",
       "Runs standalone in browser (:5173) or native Electron window",
     ],
@@ -489,7 +489,7 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
       {
         heading: "2. Or launch as a native Electron Desktop window",
         detail:
-          "Auto-probes running local daemons and provides live GPU/VRAM telemetry, TrustGraph KG viewer, and HITL mission approvals.",
+          "Auto-probes running local daemons and provides live GPU/VRAM telemetry, Knowledge Graph viewer, and HITL mission approvals.",
         command: "python start_aimiddleware.py --all --with-app",
       },
       {

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Control your data and inference across 6 regulated industries including healthcare. Powered by AI Gateway (formerly Vidur), FreeToken MoE, DataC, DataS, and TrustGraph.",
+          "Control your data and inference across 6 regulated industries including healthcare. Powered by AI Gateway (formerly Vidur), FreeToken MoE, DataC, DataS, and Knowledge Graph.",
       },
       { property: "og:title", content: "AI Middleware — Sovereign Data & Inference Control" },
       {
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/")({
           operatingSystem: "Windows, Linux, macOS",
           releaseDate: "2026-12-07",
           description:
-            "Modular open-source AI middleware framework featuring AI Gateway (formerly Vidur), FreeToken MoE, DataC data hygiene, DataS streaming, TrustGraph, and aimiddleware orchestrator.",
+            "Modular, hardware-aware AI middleware framework featuring AI Gateway (formerly Vidur), FreeToken MoE, DataC data hygiene, DataS streaming, Knowledge Graph, and aimiddleware orchestrator.",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           author: {
             "@type": "Organization",
@@ -72,18 +72,18 @@ function Index() {
                 <span>SOVEREIGN DATA &amp; INFERENCE · v0.2.0</span>
               </div>
 
-              <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">
+              <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl">
                 Control Your Data &amp; AI Inference Across{" "}
                 <span className="text-primary">6 Industries</span>.
               </h1>
 
               <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                Open-source, modular middleware powered by{" "}
+                Sovereign, modular middleware powered by{" "}
                 <strong className="font-semibold text-foreground">AI Gateway</strong> (formerly
                 Vidur), <strong className="font-semibold text-foreground">FreeToken MoE</strong>,{" "}
                 <strong className="font-semibold text-foreground">DataC</strong>,{" "}
                 <strong className="font-semibold text-foreground">DataS</strong>, and{" "}
-                <strong className="font-semibold text-foreground">TrustGraph</strong>—built for
+                <strong className="font-semibold text-foreground">Knowledge Graph</strong>—built for
                 healthcare, fintech, cyber, edge autonomy, aerospace, and knowledge synthesis.
               </p>
 

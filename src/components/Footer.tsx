@@ -28,7 +28,7 @@ export function Footer() {
               <strong className="font-medium text-foreground">FreeToken</strong>,{" "}
               <strong className="font-medium text-foreground">DataC</strong>,{" "}
               <strong className="font-medium text-foreground">DataS</strong>, and{" "}
-              <strong className="font-medium text-foreground">TrustGraph</strong>.
+              <strong className="font-medium text-foreground">Knowledge Graph</strong>.
             </p>
             <div className="pt-1 flex items-center gap-2 text-sm">
               <Mail className="h-4 w-4 text-primary shrink-0" />
@@ -119,7 +119,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
-          <p>© 2026 AI Middleware / SKHY Systems. Open-source under Apache-2.0.</p>
+          <p>© 2026 AI Middleware / SKHY Systems. Licensed under AGPL-3.0.</p>
           <p className="font-mono">v0.2.0 · Launching Dec 7, 2026</p>
         </div>
       </div>

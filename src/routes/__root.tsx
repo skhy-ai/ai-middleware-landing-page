@@ -74,16 +74,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      { title: "AI Middleware — Sovereign Architecture for Models, Tasks & Agents" },
       {
         name: "description",
         content:
-          "Modular open-source AI middleware control plane: AI Gateway (formerly Vidur) execution engine, FreeToken MoE, DataC data hygiene, DataS streaming telemetry, TrustGraph, and aimiddleware stateful orchestrator.",
+          "Modular AI middleware control plane: AI Gateway (formerly Vidur) execution engine, FreeToken MoE, DataC data hygiene, DataS streaming telemetry, Knowledge Graph, and aimiddleware stateful orchestrator.",
       },
       {
         name: "keywords",
         content:
-          "AI middleware, AI Gateway, FreeToken, DataC, DataS, TrustGraph, aimiddleware, multi-agent orchestration, LangGraph DAG, healthcare AI, edge AI, self-hosted LLM, task pipelines",
+          "AI middleware, AI Gateway, FreeToken, DataC, DataS, Knowledge Graph, aimiddleware, multi-agent orchestration, LangGraph DAG, healthcare AI, edge AI, self-hosted LLM, task pipelines",
       },
       { name: "author", content: "AI Middleware" },
       {
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         property: "og:title",
-        content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents",
+        content: "AI Middleware — Sovereign Architecture for Models, Tasks & Agents",
       },
       {
         property: "og:description",
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents",
+        content: "AI Middleware — Sovereign Architecture for Models, Tasks & Agents",
       },
       {
         name: "twitter:description",

@@ -96,11 +96,11 @@ export function WaitlistSection() {
             <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse" />
             <span>ENTERPRISE &amp; EARLY ACCESS · {LAUNCH_DATE_LABEL.toUpperCase()}</span>
           </div>
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Request Enterprise Onboarding
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Deploying AI Gateway (formerly Vidur), FreeToken, DataC, DataS, and TrustGraph across
+            Deploying AI Gateway (formerly Vidur), FreeToken, DataC, DataS, and Knowledge Graph across
             healthcare, fintech, or air-gapped infrastructure? Connect with our engineering team for
             custom recipes and deployment support.
           </p>
@@ -111,7 +111,7 @@ export function WaitlistSection() {
             </li>
             <li className="flex gap-3">
               <span className="text-primary font-bold">→</span>
-              <span>Custom 22-domain task pipeline &amp; TrustGraph ontology templates</span>
+              <span>Custom 22-domain task pipeline &amp; Knowledge Graph ontology templates</span>
             </li>
             <li className="flex gap-3">
               <span className="text-primary font-bold">→</span>

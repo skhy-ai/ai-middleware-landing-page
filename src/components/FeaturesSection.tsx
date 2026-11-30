@@ -17,7 +17,7 @@ const RECIPE_STAGES = [
   { step: "01", label: "Model Search", sub: "HF + Local", icon: Search },
   { step: "02", label: "Compute Check", sub: "RAM / VRAM", icon: Gauge },
   { step: "03", label: "DataC Ingest", sub: "Quarantine", icon: ShieldCheck },
-  { step: "04", label: "TrustGraph KG", sub: "Ontology", icon: Network },
+  { step: "04", label: "Knowledge Graph", sub: "Ontology", icon: Network },
 ] as const;
 
 const FOOTPRINT_BARS = [
@@ -71,7 +71,7 @@ export function FeaturesSection() {
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
           Features · Visual Orchestration
         </p>
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           Recipes, NetworkX DAGs &amp; Core Planes
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -188,7 +188,7 @@ export function FeaturesSection() {
                 viewBox="0 0 520 185"
                 className="w-full h-auto"
                 role="img"
-                aria-label="NetworkX Task Pipeline DAG showing DataC Ingest feeding Chunker, branching to FreeToken MoE and TrustGraph KG with VRAM Guard sequential fallback into Audit Output"
+                aria-label="NetworkX Task Pipeline DAG showing DataC Ingest feeding Chunker, branching to FreeToken MoE and Knowledge Graph with VRAM Guard sequential fallback into Audit Output"
               >
                 <defs>
                   <marker
@@ -305,7 +305,7 @@ export function FeaturesSection() {
                   Local / Hybrid
                 </text>
 
-                {/* Node 3B: TrustGraph KG */}
+                {/* Node 3B: Knowledge Graph */}
                 <rect
                   x="300"
                   y="118"
@@ -316,7 +316,7 @@ export function FeaturesSection() {
                   strokeWidth="1.5"
                 />
                 <text x="356" y="139" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
-                  TrustGraph KG
+                  Knowledge Graph
                 </text>
                 <text x="356" y="155" textAnchor="middle" className="fill-muted-foreground text-[9px] font-mono">
                   Replay &amp; Cite

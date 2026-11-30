@@ -39,7 +39,7 @@ export function InstallersSection() {
             Installers &amp; Public Distribution
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
               Tiered CLI Executables &amp; OS Installers
             </h2>
             <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">

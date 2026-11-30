@@ -49,7 +49,7 @@ function TutorialsPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Overview</span>
             </Link>
-            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
               AI Middleware Tutorials
             </h1>
             <p className="max-w-2xl text-sm text-muted-foreground leading-relaxed">

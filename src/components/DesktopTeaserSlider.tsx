@@ -67,7 +67,7 @@ export function DesktopTeaserSlider() {
             <Sparkles className="h-3.5 w-3.5" />
             <span>DESKTOP STUDIO TEASER · DEC 15, 2026</span>
           </div>
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Preview the AI Middleware Desktop Cockpit
           </h2>
           <p className="text-sm text-muted-foreground">

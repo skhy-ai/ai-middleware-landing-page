@@ -47,7 +47,7 @@ export function RoiCalculator() {
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
             2026 Infrastructure ROI Calculator
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Estimate your cloud vs. sovereign inference savings
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">

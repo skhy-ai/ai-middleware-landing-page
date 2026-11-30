@@ -24,7 +24,7 @@ const WORKFLOW_STEPS = [
     step: "04",
     title: "HITL Gate & Knowledge Push",
     detail:
-      "High-consequence actions pause at AWAITING_HITL for cryptographic approval, then push summaries to DataC (:8002) and TrustGraph (:8088).",
+      "High-consequence actions pause at AWAITING_HITL for cryptographic approval, then push summaries to DataC (:8002) and Knowledge Graph (:8088).",
   },
 ];
 
@@ -42,7 +42,7 @@ export function ArchitectureSection() {
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
           System Architecture &amp; How It Works
         </p>
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           Decoupled Planes Powered by AI Gateway
         </h2>
         <p className="text-base text-muted-foreground leading-relaxed">
@@ -59,7 +59,7 @@ export function ArchitectureSection() {
           <svg
             viewBox="0 0 720 430"
             role="img"
-            aria-label="AI Middleware decoupled system architecture diagram showing Desktop Studio, aimiddleware Orchestrator, AI Gateway, FreeToken, DataS, DataC, and TrustGraph"
+            aria-label="AI Middleware decoupled system architecture diagram showing Desktop Studio, aimiddleware Orchestrator, AI Gateway, FreeToken, DataS, DataC, and Knowledge Graph"
             className="w-full h-auto select-none"
           >
             <defs>
@@ -88,15 +88,15 @@ export function ArchitectureSection() {
             </defs>
 
             {/* Top: Operator / Desktop Studio */}
-            <g onClick={() => setActivePlaneId("trustgraph")} className="cursor-pointer">
+            <g onClick={() => setActivePlaneId("knowledge-graph")} className="cursor-pointer">
               <rect
                 x="210"
                 y="16"
                 width="300"
                 height="56"
                 rx="10"
-                fill={activePlaneId === "trustgraph" ? "#e0f2fe" : "#ffffff"}
-                stroke={activePlaneId === "trustgraph" ? "#0284c7" : "#cbd5e1"}
+                fill={activePlaneId === "knowledge-graph" ? "#e0f2fe" : "#ffffff"}
+                stroke={activePlaneId === "knowledge-graph" ? "#0284c7" : "#cbd5e1"}
                 strokeWidth="2"
               />
               <text
@@ -113,7 +113,7 @@ export function ArchitectureSection() {
                 textAnchor="middle"
                 className="fill-slate-500 text-[11px] font-mono"
               >
-                React 19 / Electron · TrustGraph KG (:8088)
+                React 19 / Electron · Knowledge Graph (:8088)
               </text>
             </g>
 

@@ -27,7 +27,7 @@ export function NeedSection() {
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
           Need &amp; Motivation
         </p>
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           Why data &amp; inference must stay under your control
         </h2>
         <p className="text-base text-muted-foreground leading-relaxed">
