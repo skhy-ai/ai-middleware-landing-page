@@ -50,4 +50,3 @@ for (const target of [distDir, distClientDir]) {
 }
 
 console.log("[postbuild] Build verification complete.");
-

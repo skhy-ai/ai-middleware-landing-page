@@ -78,16 +78,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Modular open-source AI middleware control plane: Vidur execution engine, DataC data hygiene, DataS streaming telemetry, and aimiddleware stateful orchestrator. Launching Dev 7, 2026.",
+          "Modular open-source AI middleware control plane: AI Gateway (formerly Vidur) execution engine, FreeToken MoE, DataC data hygiene, DataS streaming telemetry, TrustGraph, and aimiddleware stateful orchestrator.",
       },
       {
         name: "keywords",
         content:
-          "AI middleware, Vidur, DataC, DataS, aimiddleware, multi-agent orchestration, LangGraph DAG, ROS2 telemetry, edge AI, self-hosted LLM, task pipelines, Dev 7 2026",
+          "AI middleware, AI Gateway, FreeToken, DataC, DataS, TrustGraph, aimiddleware, multi-agent orchestration, LangGraph DAG, healthcare AI, edge AI, self-hosted LLM, task pipelines",
       },
       { name: "author", content: "AI Middleware" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-      { property: "og:title", content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      {
+        property: "og:title",
+        content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents",
+      },
       {
         property: "og:description",
         content:
@@ -96,7 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "AI Middleware" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents" },
+      {
+        name: "twitter:title",
+        content: "AI Middleware — Open Source Architecture for Models, Tasks & Agents",
+      },
       {
         name: "twitter:description",
         content:

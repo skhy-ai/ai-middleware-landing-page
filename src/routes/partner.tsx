@@ -1,20 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { WHATSAPP_CONTACTS } from "@/lib/interest";
-import { 
-  Printer, 
-  Download, 
-  ExternalLink, 
-  ShieldCheck, 
-  Cpu, 
-  Radio, 
-  Brain, 
-  Lock, 
-  Layers, 
-  Workflow, 
-  Server, 
-  CheckCircle2, 
-  ArrowRight, 
+import {
+  Printer,
+  Download,
+  ExternalLink,
+  ShieldCheck,
+  Cpu,
+  Radio,
+  Brain,
+  Lock,
+  Layers,
+  Workflow,
+  Server,
+  CheckCircle2,
+  ArrowRight,
   Sparkles,
   ChevronRight,
   Flame,
@@ -22,7 +22,7 @@ import {
   HardDrive,
   FileText,
   Mail,
-  Compass
+  Compass,
 } from "lucide-react";
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -37,9 +37,17 @@ export const Route = createFileRoute("/partner")({
   head: () => ({
     meta: [
       { title: "Defense & Industrial Partner Prospectus — AI Middleware" },
-      { name: "description", content: "Executive two-pager for defense primes, system integrators, OEM hardware, compute providers, and agentic skill developers." },
+      {
+        name: "description",
+        content:
+          "Executive two-pager for defense primes, system integrators, OEM hardware, compute providers, and agentic skill developers.",
+      },
       { property: "og:title", content: "AI Middleware Partner Prospectus — Defense & Industry" },
-      { property: "og:description", content: "Sovereign, air-gapped AI middleware for mission-critical operations. Explore partner tracks and integration frameworks." },
+      {
+        property: "og:description",
+        content:
+          "Sovereign, air-gapped AI middleware for mission-critical operations. Explore partner tracks and integration frameworks.",
+      },
     ],
   }),
   component: PartnerProspectusPage,
@@ -58,7 +66,10 @@ export function PartnerProspectusPage() {
       <header className="no-print sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-md px-6 py-3">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2 font-display text-base font-bold text-foreground hover:text-primary transition-colors">
+            <Link
+              to="/"
+              className="flex items-center gap-2 font-display text-base font-bold text-foreground hover:text-primary transition-colors"
+            >
               <span className="text-primary">◆</span> AI Middleware
             </Link>
             <span className="text-muted-foreground text-xs font-mono hidden sm:inline">/</span>
@@ -105,8 +116,8 @@ export function PartnerProspectusPage() {
         {/* =========================================================================
             PAGE 1: DEFENSE & INDUSTRIAL SOVEREIGN PLATFORM OFFERING
            ========================================================================= */}
-        <section 
-          id="page-1" 
+        <section
+          id="page-1"
           className="prospectus-page relative mb-12 rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-2xl overflow-hidden"
         >
           {/* Subtle Top Watermark / Status Strip */}
@@ -127,35 +138,53 @@ export function PartnerProspectusPage() {
           {/* Hero Banner Header */}
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-medium text-primary mb-3">
-              <ShieldCheck size={14} /> Mission-Critical Edge Computing · Air-Gapped Autonomy · Zero-Leakage DLP
+              <ShieldCheck size={14} /> Mission-Critical Edge Computing · Air-Gapped Autonomy ·
+              Zero-Leakage DLP
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
               Sovereign AI Middleware for Defense & High-Consequence Industries
             </h1>
             <p className="mt-3 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl">
-              A strictly decoupled, open-source AI infrastructure platform designed for long-horizon autonomous tasks. 
-              ai-middleware unifies local GPU execution, real-time acoustic/RF sensor streaming, heuristic data hygiene, 
-              and stateful mission state machines under a verifiable zero-trust security perimeter.
+              A strictly decoupled, open-source AI infrastructure platform designed for long-horizon
+              autonomous tasks. ai-middleware unifies local GPU execution, real-time acoustic/RF
+              sensor streaming, heuristic data hygiene, and stateful mission state machines under a
+              verifiable zero-trust security perimeter.
             </p>
           </div>
 
           {/* Key Operational Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
             <div className="rounded-xl border border-border bg-background/80 p-3.5">
-              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-primary">&lt; 3.0ms</span>
-              <span className="block text-xs text-muted-foreground mt-0.5">Local Dispatch Overhead</span>
+              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-primary">
+                &lt; 3.0ms
+              </span>
+              <span className="block text-xs text-muted-foreground mt-0.5">
+                Local Dispatch Overhead
+              </span>
             </div>
             <div className="rounded-xl border border-border bg-background/80 p-3.5">
-              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400">100%</span>
-              <span className="block text-xs text-muted-foreground mt-0.5">Air-Gapped Local Execution</span>
+              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400">
+                100%
+              </span>
+              <span className="block text-xs text-muted-foreground mt-0.5">
+                Air-Gapped Local Execution
+              </span>
             </div>
             <div className="rounded-xl border border-border bg-background/80 p-3.5">
-              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-indigo-400">22 Domains</span>
-              <span className="block text-xs text-muted-foreground mt-0.5">6 Industrial Task Clusters</span>
+              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-indigo-400">
+                22 Domains
+              </span>
+              <span className="block text-xs text-muted-foreground mt-0.5">
+                6 Industrial Task Clusters
+              </span>
             </div>
             <div className="rounded-xl border border-border bg-background/80 p-3.5">
-              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-amber-400">Zero Leak</span>
-              <span className="block text-xs text-muted-foreground mt-0.5">NemoClaw DLP Enforced</span>
+              <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-amber-400">
+                Zero Leak
+              </span>
+              <span className="block text-xs text-muted-foreground mt-0.5">
+                NemoClaw DLP Enforced
+              </span>
             </div>
           </div>
 
@@ -166,7 +195,9 @@ export function PartnerProspectusPage() {
                 <Layers className="text-primary" size={20} />
                 The Four Decoupled Architectural Planes
               </h2>
-              <span className="font-mono text-xs text-muted-foreground">Independent Daemons & Executables</span>
+              <span className="font-mono text-xs text-muted-foreground">
+                Independent Daemons & Executables
+              </span>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
@@ -184,10 +215,13 @@ export function PartnerProspectusPage() {
                       Port :8000
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-cyan-400 block mb-2 font-medium">Execution Engine & MCP Registry</span>
+                  <span className="text-xs font-mono text-cyan-400 block mb-2 font-medium">
+                    Execution Engine & MCP Registry
+                  </span>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Manages VRAM tensor allocations, routes to local PyTorch/vLLM engines, enforces hardware preflight checks, 
-                    and proxies Model Context Protocol (MCP) tool schemas across isolated memory spaces.
+                    Manages VRAM tensor allocations, routes to local PyTorch/vLLM engines, enforces
+                    hardware preflight checks, and proxies Model Context Protocol (MCP) tool schemas
+                    across isolated memory spaces.
                   </p>
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
@@ -210,10 +244,13 @@ export function PartnerProspectusPage() {
                       Port :8002
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-emerald-400 block mb-2 font-medium">Exploit Auditing & Vector Staging</span>
+                  <span className="text-xs font-mono text-emerald-400 block mb-2 font-medium">
+                    Exploit Auditing & Vector Staging
+                  </span>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Continuous acquisition of external manuals, PDFs, and feeds with automated heuristic sandbox isolation. 
-                    Scrubs embedded JavaScript and malicious macro payloads before vector indexing.
+                    Continuous acquisition of external manuals, PDFs, and feeds with automated
+                    heuristic sandbox isolation. Scrubs embedded JavaScript and malicious macro
+                    payloads before vector indexing.
                   </p>
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
@@ -236,10 +273,13 @@ export function PartnerProspectusPage() {
                       Port :8001
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-purple-400 block mb-2 font-medium">Circular Ring Buffer & Alert Bus</span>
+                  <span className="text-xs font-mono text-purple-400 block mb-2 font-medium">
+                    Circular Ring Buffer & Alert Bus
+                  </span>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Ultra-high throughput circular memory buffer ingesting high-frequency RF spectra, acoustic hydrophones, 
-                    and IoT telemetry. Egresses real-time Server-Sent Events (SSE) and alert webhooks.
+                    Ultra-high throughput circular memory buffer ingesting high-frequency RF
+                    spectra, acoustic hydrophones, and IoT telemetry. Egresses real-time Server-Sent
+                    Events (SSE) and alert webhooks.
                   </p>
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
@@ -262,10 +302,13 @@ export function PartnerProspectusPage() {
                       Port :8003
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-amber-400 block mb-2 font-medium">Cognitive Control Plane & DAG Brain</span>
+                  <span className="text-xs font-mono text-amber-400 block mb-2 font-medium">
+                    Cognitive Control Plane & DAG Brain
+                  </span>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Stateful multi-week mission state machine with PostgreSQL checkpointing. Supports non-blocking 
-                    "Yield-and-Sleep" long-horizon operations and Human-in-the-Loop (HITL) authorization gates.
+                    Stateful multi-week mission state machine with PostgreSQL checkpointing.
+                    Supports non-blocking "Yield-and-Sleep" long-horizon operations and
+                    Human-in-the-Loop (HITL) authorization gates.
                   </p>
                 </div>
                 <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
@@ -284,21 +327,30 @@ export function PartnerProspectusPage() {
             </h2>
             <div className="grid sm:grid-cols-3 gap-3.5">
               <div className="p-3.5 rounded-xl border border-border bg-background/60">
-                <span className="text-xs font-mono font-bold text-cyan-400 uppercase block mb-1">01. RF & Acoustic Fusion</span>
+                <span className="text-xs font-mono font-bold text-cyan-400 uppercase block mb-1">
+                  01. RF & Acoustic Fusion
+                </span>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Correlates hydrophone/microphone spectral spikes with radio frequency sweeper signals to classify electronic warfare transients.
+                  Correlates hydrophone/microphone spectral spikes with radio frequency sweeper
+                  signals to classify electronic warfare transients.
                 </p>
               </div>
               <div className="p-3.5 rounded-xl border border-border bg-background/60">
-                <span className="text-xs font-mono font-bold text-emerald-400 uppercase block mb-1">02. Autonomous Vision Tracking</span>
+                <span className="text-xs font-mono font-bold text-emerald-400 uppercase block mb-1">
+                  02. Autonomous Vision Tracking
+                </span>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Integrates YOLOv8 edge object tracking, thermal infrared classification, and multi-camera spatial handoff with sub-5ms latency.
+                  Integrates YOLOv8 edge object tracking, thermal infrared classification, and
+                  multi-camera spatial handoff with sub-5ms latency.
                 </p>
               </div>
               <div className="p-3.5 rounded-xl border border-border bg-background/60">
-                <span className="text-xs font-mono font-bold text-purple-400 uppercase block mb-1">03. CFD Physics & Aerodynamics</span>
+                <span className="text-xs font-mono font-bold text-purple-400 uppercase block mb-1">
+                  03. CFD Physics & Aerodynamics
+                </span>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Couples OpenFOAM computational fluid dynamics and CAD/CAM modeling directly into agent task graphs for drone aerodynamics.
+                  Couples OpenFOAM computational fluid dynamics and CAD/CAM modeling directly into
+                  agent task graphs for drone aerodynamics.
                 </p>
               </div>
             </div>
@@ -309,10 +361,13 @@ export function PartnerProspectusPage() {
             <div className="flex items-start gap-3">
               <Lock className="text-emerald-400 mt-0.5 shrink-0" size={18} />
               <div>
-                <span className="text-sm font-bold text-foreground">NemoClaw Sovereign Guardrails & OpenShell Isolation</span>
+                <span className="text-sm font-bold text-foreground">
+                  NemoClaw Sovereign Guardrails & OpenShell Isolation
+                </span>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Real-time regex DLP scrubs coordinates, military grid references, and secret tokens. If any exfiltration risk is detected, 
-                  execution automatically degrades to local air-gapped PyTorch weights with zero external network connectivity.
+                  Real-time regex DLP scrubs coordinates, military grid references, and secret
+                  tokens. If any exfiltration risk is detected, execution automatically degrades to
+                  local air-gapped PyTorch weights with zero external network connectivity.
                 </p>
               </div>
             </div>
@@ -324,7 +379,10 @@ export function PartnerProspectusPage() {
           {/* Page 1 Footer */}
           <div className="mt-8 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-mono">
             <span>AI MIDDLEWARE FOUNDATION · APACHE-2.0 CORE</span>
-            <a href="#page-2" className="text-primary hover:underline flex items-center gap-1 font-sans font-medium">
+            <a
+              href="#page-2"
+              className="text-primary hover:underline flex items-center gap-1 font-sans font-medium"
+            >
               Continue to Page 2: Partner Participation Framework <ArrowRight size={13} />
             </a>
           </div>
@@ -333,8 +391,8 @@ export function PartnerProspectusPage() {
         {/* =========================================================================
             PAGE 2: PARTNER ECOSYSTEM & INTEGRATION BLUEPRINT
            ========================================================================= */}
-        <section 
-          id="page-2" 
+        <section
+          id="page-2"
           className="prospectus-page relative rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-2xl overflow-hidden"
         >
           {/* Subtle Top Watermark / Status Strip */}
@@ -355,14 +413,16 @@ export function PartnerProspectusPage() {
           {/* Section Header */}
           <div className="mb-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-medium text-primary mb-3">
-              <Sparkles size={14} /> Five Specialized Partnership Tracks · Joint Defense R&D · Commercial Integration
+              <Sparkles size={14} /> Five Specialized Partnership Tracks · Joint Defense R&D ·
+              Commercial Integration
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
               Partner Participation & Commercial Integration Framework
             </h2>
             <p className="mt-3 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl">
-              We collaborate with defense prime contractors, silicon manufacturers, GPU cloud providers, and agentic developers 
-              to deploy hardened AI nodes in the field. Choose the track aligned with your organization's core capability:
+              We collaborate with defense prime contractors, silicon manufacturers, GPU cloud
+              providers, and agentic developers to deploy hardened AI nodes in the field. Choose the
+              track aligned with your organization's core capability:
             </p>
           </div>
 
@@ -376,17 +436,25 @@ export function PartnerProspectusPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-base">Track 1: Tactical System Integrators & Defense Primes</h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Prime Contractors</span>
+                    <h3 className="font-bold text-base">
+                      Track 1: Tactical System Integrators & Defense Primes
+                    </h3>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                      Prime Contractors
+                    </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    Deploy sovereign middleware nodes inside armored vehicles, UAV ground stations, forward tactical operation centers, 
-                    and naval command networks. Integrate custom mission DAGs with MIL-STD-810 environmental hardware.
+                    Deploy sovereign middleware nodes inside armored vehicles, UAV ground stations,
+                    forward tactical operation centers, and naval command networks. Integrate custom
+                    mission DAGs with MIL-STD-810 environmental hardware.
                   </p>
                 </div>
               </div>
               <div className="shrink-0 flex items-center gap-2 md:self-center">
-                <a href="mailto:partners@ai-middleware.io?subject=Defense%20Integrator%20Track" className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors whitespace-nowrap">
+                <a
+                  href="mailto:partners@ai-middleware.io?subject=Defense%20Integrator%20Track"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors whitespace-nowrap"
+                >
                   Inquire Prime Track
                 </a>
               </div>
@@ -400,17 +468,25 @@ export function PartnerProspectusPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-base">Track 2: OEM Silicon & Edge Hardware Manufacturers</h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Hardware Vendors</span>
+                    <h3 className="font-bold text-base">
+                      Track 2: OEM Silicon & Edge Hardware Manufacturers
+                    </h3>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                      Hardware Vendors
+                    </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    Certify your edge AI hardware (NVIDIA Jetson, Intel, AMD, custom FPGA/ASIC sensor processors) for Vidur VRAM acceleration. 
-                    Pre-bundle certified ai-middleware runtimes directly onto ruggedized hardware appliances.
+                    Certify your edge AI hardware (NVIDIA Jetson, Intel, AMD, custom FPGA/ASIC
+                    sensor processors) for Vidur VRAM acceleration. Pre-bundle certified
+                    ai-middleware runtimes directly onto ruggedized hardware appliances.
                   </p>
                 </div>
               </div>
               <div className="shrink-0 flex items-center gap-2 md:self-center">
-                <a href="mailto:partners@ai-middleware.io?subject=Hardware%20OEM%20Certification" className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors whitespace-nowrap">
+                <a
+                  href="mailto:partners@ai-middleware.io?subject=Hardware%20OEM%20Certification"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors whitespace-nowrap"
+                >
                   Certify Hardware
                 </a>
               </div>
@@ -424,17 +500,25 @@ export function PartnerProspectusPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-base">Track 3: Cloud Compute & GPU Infrastructure Providers</h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Compute Hosts</span>
+                    <h3 className="font-bold text-base">
+                      Track 3: Cloud Compute & GPU Infrastructure Providers
+                    </h3>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      Compute Hosts
+                    </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    Join Lambda Cloud, RunPod, and Modal as native offload destinations in our desktop studio. Enable operators 
-                    to burst large parameter fine-tuning and CFD compute seamlessly to your hourly GPU fleet.
+                    Join Lambda Cloud, RunPod, and Modal as native offload destinations in our
+                    desktop studio. Enable operators to burst large parameter fine-tuning and CFD
+                    compute seamlessly to your hourly GPU fleet.
                   </p>
                 </div>
               </div>
               <div className="shrink-0 flex items-center gap-2 md:self-center">
-                <a href="mailto:partners@ai-middleware.io?subject=Compute%20Provider%20Integration" className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors whitespace-nowrap">
+                <a
+                  href="mailto:partners@ai-middleware.io?subject=Compute%20Provider%20Integration"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
+                >
                   Connect GPU Cloud
                 </a>
               </div>
@@ -448,17 +532,27 @@ export function PartnerProspectusPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-base">Track 4: Agentic Skill & MCP Tool Developers</h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Ecosystem Builders</span>
+                    <h3 className="font-bold text-base">
+                      Track 4: Agentic Skill & MCP Tool Developers
+                    </h3>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                      Ecosystem Builders
+                    </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    Build specialized Python pipelines and Model Context Protocol (MCP) servers for the 22-domain Tactical Task Studio. 
-                    Monetize proprietary algorithms, satellite imagery scrapers, and automated threat telemetry analyzers.
+                    Build specialized Python pipelines and Model Context Protocol (MCP) servers for
+                    the 22-domain Tactical Task Studio. Monetize proprietary algorithms, satellite
+                    imagery scrapers, and automated threat telemetry analyzers.
                   </p>
                 </div>
               </div>
               <div className="shrink-0 flex items-center gap-2 md:self-center">
-                <a href="https://github.com/ai-middleware" target="_blank" rel="noreferrer" className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/30 hover:bg-purple-500/20 transition-colors whitespace-nowrap">
+                <a
+                  href="https://github.com/ai-middleware"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/30 hover:bg-purple-500/20 transition-colors whitespace-nowrap"
+                >
                   Explore Task SDK
                 </a>
               </div>
@@ -472,17 +566,25 @@ export function PartnerProspectusPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-base">Track 5: Enterprise Resellers & Certified Solution Providers</h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">VARs & MSPs</span>
+                    <h3 className="font-bold text-base">
+                      Track 5: Enterprise Resellers & Certified Solution Providers
+                    </h3>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      VARs & MSPs
+                    </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    Provide certified implementation, security compliance audits, and 24/7 SLA support to government, aerospace, 
-                    energy, and pharmaceutical enterprise customers with multi-tenant tenant isolation.
+                    Provide certified implementation, security compliance audits, and 24/7 SLA
+                    support to government, aerospace, energy, and pharmaceutical enterprise
+                    customers with multi-tenant tenant isolation.
                   </p>
                 </div>
               </div>
               <div className="shrink-0 flex items-center gap-2 md:self-center">
-                <a href="mailto:partners@ai-middleware.io?subject=Enterprise%20Reseller%20Program" className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-colors whitespace-nowrap">
+                <a
+                  href="mailto:partners@ai-middleware.io?subject=Enterprise%20Reseller%20Program"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
+                >
                   Join Reseller Network
                 </a>
               </div>
@@ -493,24 +595,37 @@ export function PartnerProspectusPage() {
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
             <div className="rounded-xl border border-border bg-background/60 p-5">
               <h3 className="font-bold text-sm mb-3 flex items-center gap-2 text-foreground">
-                <CheckCircle2 size={16} className="text-emerald-400" /> Four-Stage Partner Onboarding
+                <CheckCircle2 size={16} className="text-emerald-400" /> Four-Stage Partner
+                Onboarding
               </h3>
               <ol className="space-y-2.5 text-xs text-muted-foreground font-mono">
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">1.</span>
-                  <span><strong>Sandbox & SDK Access</strong>: Local operator cockpit & starter task DAG templates.</span>
+                  <span>
+                    <strong>Sandbox & SDK Access</strong>: Local operator cockpit & starter task DAG
+                    templates.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">2.</span>
-                  <span><strong>Security Sandbox Audit</strong>: Validation inside DataC hygiene & NemoClaw DLP.</span>
+                  <span>
+                    <strong>Security Sandbox Audit</strong>: Validation inside DataC hygiene &
+                    NemoClaw DLP.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">3.</span>
-                  <span><strong>Hardware & Driver Benchmark</strong>: Edge benchmark & latency verification.</span>
+                  <span>
+                    <strong>Hardware & Driver Benchmark</strong>: Edge benchmark & latency
+                    verification.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">4.</span>
-                  <span><strong>Mission Deployment</strong>: Co-sell listing in catalog & field deployment.</span>
+                  <span>
+                    <strong>Mission Deployment</strong>: Co-sell listing in catalog & field
+                    deployment.
+                  </span>
                 </li>
               </ol>
             </div>
@@ -521,17 +636,27 @@ export function PartnerProspectusPage() {
                   <Mail size={16} className="text-primary" /> Direct Partner Engagement Channels
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-                  Our defense architecture team is available for technical architecture reviews, custom sensor integration pilots, 
-                  and hardware co-engineering:
+                  Our defense architecture team is available for technical architecture reviews,
+                  custom sensor integration pilots, and hardware co-engineering:
                 </p>
                 <div className="space-y-1.5 text-xs font-mono">
                   <div className="flex items-center gap-2">
                     <span className="text-muted-foreground">Partner Email:</span>
-                    <a href="mailto:partners@ai-middleware.io" className="text-primary hover:underline font-bold">partners@ai-middleware.io</a>
+                    <a
+                      href="mailto:partners@ai-middleware.io"
+                      className="text-primary hover:underline font-bold"
+                    >
+                      partners@ai-middleware.io
+                    </a>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-muted-foreground">Lead Architect:</span>
-                    <a href="mailto:babu@skhy.systems" className="text-primary hover:underline font-bold">babu@skhy.systems</a>
+                    <a
+                      href="mailto:babu@skhy.systems"
+                      className="text-primary hover:underline font-bold"
+                    >
+                      babu@skhy.systems
+                    </a>
                   </div>
                   <div className="flex flex-col gap-1 pt-1">
                     <span className="text-muted-foreground">WhatsApp Connect:</span>
@@ -551,15 +676,17 @@ export function PartnerProspectusPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-muted-foreground">Intake Portal:</span>
-                    <a href="/#waitlist" className="text-primary hover:underline font-bold">ai-middleware.io/#waitlist</a>
+                    <a href="/#waitlist" className="text-primary hover:underline font-bold">
+                      ai-middleware.io/#waitlist
+                    </a>
                   </div>
                 </div>
               </div>
 
               <div className="mt-4 pt-3 border-t border-border/80 flex items-center justify-between text-xs">
                 <span className="text-muted-foreground font-mono">Ready to initiate a pilot?</span>
-                <a 
-                  href="mailto:partners@ai-middleware.io?subject=New%20Partner%20Inquiry%20-%20AI%20Middleware" 
+                <a
+                  href="mailto:partners@ai-middleware.io?subject=New%20Partner%20Inquiry%20-%20AI%20Middleware"
                   className="rounded-lg bg-primary px-3 py-1.5 font-bold text-primary-foreground text-xs hover:opacity-90 transition-opacity"
                 >
                   Contact Partner Team
@@ -570,15 +697,18 @@ export function PartnerProspectusPage() {
 
           {/* Page 2 Footer */}
           <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground font-mono">
-            <div>
-              © 2026 AI Middleware Foundation · Open Source Core under Apache-2.0 License
-            </div>
+            <div>© 2026 AI Middleware Foundation · Open Source Core under Apache-2.0 License</div>
             <div className="flex items-center gap-4">
               <Link to="/" className="text-primary hover:underline">
                 Home Overview
               </Link>
               <span>·</span>
-              <a href="https://github.com/ai-middleware" target="_blank" rel="noreferrer" className="text-primary hover:underline">
+              <a
+                href="https://github.com/ai-middleware"
+                target="_blank"
+                rel="noreferrer"
+                className="text-primary hover:underline"
+              >
                 GitHub Repository
               </a>
               <span>·</span>

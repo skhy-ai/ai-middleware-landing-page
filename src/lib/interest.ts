@@ -12,21 +12,9 @@ export const interestSchema = z.object({
     .min(3, "Enter your email address.")
     .max(255, "That email address is too long.")
     .email("Enter a valid email address."),
-  name: z
-    .string()
-    .trim()
-    .max(100, "Keep your name under 100 characters.")
-    .optional(),
-  role: z
-    .string()
-    .trim()
-    .max(60, "Keep that under 60 characters.")
-    .optional(),
-  useCase: z
-    .string()
-    .trim()
-    .max(500, "Keep it under 500 characters.")
-    .optional(),
+  name: z.string().trim().max(100, "Keep your name under 100 characters.").optional(),
+  role: z.string().trim().max(60, "Keep that under 60 characters.").optional(),
+  useCase: z.string().trim().max(500, "Keep it under 500 characters.").optional(),
 });
 
 export type InterestFormValues = z.infer<typeof interestSchema>;
@@ -105,8 +93,7 @@ export const WHATSAPP_CONTACTS: readonly WhatsAppContact[] = [
 export function buildWaitlistMailtoUrl(values: InterestFormValues): string {
   const subject = encodeURIComponent(`AI Middleware Waitlist - Dev 7 2026 (${values.email})`);
   const body = encodeURIComponent(
-    `Hi Babu,\n\nI joined the waitlist for AI Middleware launch on Dev 7, 2026.\n\nMy Details:\n- Email: ${values.email}\n- Name: ${values.name || "N/A"}\n- Role: ${values.role || "N/A"}\n- What I want to build: ${values.useCase || "N/A"}\n\nLooking forward to the release!`
+    `Hi Babu,\n\nI joined the waitlist for AI Middleware launch on Dev 7, 2026.\n\nMy Details:\n- Email: ${values.email}\n- Name: ${values.name || "N/A"}\n- Role: ${values.role || "N/A"}\n- What I want to build: ${values.useCase || "N/A"}\n\nLooking forward to the release!`,
   );
   return `mailto:${WAITLIST_RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
 }
-

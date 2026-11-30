@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { 
-  interestSchema, 
-  toSignupRow, 
-  WAITLIST_RECIPIENT_EMAIL, 
-  LAUNCH_DATE_LABEL, 
+import {
+  interestSchema,
+  toSignupRow,
+  WAITLIST_RECIPIENT_EMAIL,
+  LAUNCH_DATE_LABEL,
   buildWaitlistMailtoUrl,
-  WHATSAPP_CONTACTS
+  WHATSAPP_CONTACTS,
 } from "@/lib/interest";
 
 describe("Express interest and waitlist form rules", () => {
@@ -32,7 +32,7 @@ describe("Express interest and waitlist form rules", () => {
       email: "engineer@company.com",
       name: "Alex Vance",
       role: "Platform / infra",
-      useCase: "Orchestrate 22 task pipelines with Vidur"
+      useCase: "Orchestrate 22 task pipelines with Vidur",
     });
 
     expect(url).toContain("mailto:babu@skhy.systems");
@@ -85,12 +85,18 @@ describe("Express interest and waitlist form rules", () => {
   });
 
   it("enforces the stored column length limits", () => {
-    expect(interestSchema.safeParse({ email: "a@b.co", name: "n".repeat(101) }).success).toBe(false);
+    expect(interestSchema.safeParse({ email: "a@b.co", name: "n".repeat(101) }).success).toBe(
+      false,
+    );
     expect(interestSchema.safeParse({ email: "a@b.co", role: "r".repeat(61) }).success).toBe(false);
-    expect(interestSchema.safeParse({ email: "a@b.co", useCase: "u".repeat(501) }).success).toBe(false);
+    expect(interestSchema.safeParse({ email: "a@b.co", useCase: "u".repeat(501) }).success).toBe(
+      false,
+    );
 
     expect(interestSchema.safeParse({ email: "a@b.co", name: "n".repeat(100) }).success).toBe(true);
-    expect(interestSchema.safeParse({ email: "a@b.co", useCase: "u".repeat(500) }).success).toBe(true);
+    expect(interestSchema.safeParse({ email: "a@b.co", useCase: "u".repeat(500) }).success).toBe(
+      true,
+    );
   });
 
   it("trims the message without changing its content", () => {
