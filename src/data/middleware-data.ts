@@ -45,7 +45,13 @@ export interface HotSwapTarget {
   model: string;
   tunnel: string;
   latency: string;
+  egressCost?: string;
+  privacy?: string;
+  cliCommand?: string;
+  badge?: string;
 }
+
+export type OsKey = "windows" | "linux" | "macos";
 
 export interface InstallerTier {
   id:
@@ -58,6 +64,7 @@ export interface InstallerTier {
   name: string;
   hardwareTarget: string;
   engines: string;
+  supportedOs: OsKey[];
   windowsExe: string;
   windowsBat: string;
   macosPkg: string;
@@ -232,48 +239,73 @@ export const ROI_BENCHMARKS: RoiTierBenchmark[] = [
 export const HOT_SWAP_TARGETS: HotSwapTarget[] = [
   {
     id: "freetoken",
-    label: "FreeToken Local MoE",
-    hosting: "Local Workstation (Tier 2/3)",
-    engine: "FreeToken Hybrid CPU-GPU",
+    label: "Local Workstation (MoE)",
+    badge: "Workstation (Tier 2/3)",
+    hosting: "Local Workstation · 24GB VRAM + Host RAM",
+    engine: "FreeToken Hybrid CPU-GPU MoE",
     model: "Qwen/Qwen3.6-35B-A3B-NVFP4",
     tunnel: "Local Loopback (:1919)",
     latency: "~28ms TTFT",
+    egressCost: "$0.00 / 1M tok (Zero Egress)",
+    privacy: "100% Air-Gapped Local Hardware",
+    cliCommand:
+      "aimiddleware route swap --task code.review --host local --model Qwen/Qwen3.6-35B-A3B-NVFP4",
   },
   {
-    id: "doubleword",
-    label: "Doubleword Endpoint",
-    hosting: "Cloud AI Endpoint",
-    engine: "Doubleword High-Throughput",
-    model: "deepseek-ai/DeepSeek-V4.1",
-    tunnel: "TLS Public API (PQC Vault Key)",
-    latency: "~95ms TTFT",
+    id: "apple-mlx",
+    label: "Apple Silicon (MLX)",
+    badge: "Mac M1–M4 (Tier 4)",
+    hosting: "MacBook Pro / Mac Studio · Unified Memory",
+    engine: "Apple MLX + Metal Acceleration",
+    model: "meta-llama/Llama-3.3-70B-Instruct",
+    tunnel: "In-Memory Metal Buffer",
+    latency: "~34ms TTFT",
+    egressCost: "$0.00 / 1M tok (Zero Egress)",
+    privacy: "100% On-Device Sovereign Inference",
+    cliCommand:
+      "aimiddleware route swap --task code.review --host apple-mlx --model meta-llama/Llama-3.3-70B-Instruct",
   },
   {
     id: "aws-bedrock",
-    label: "AWS EC2 / Bedrock",
-    hosting: "AWS Cloud (g5.12xlarge / Bedrock)",
-    engine: "AWS Bedrock / vLLM",
-    model: "anthropic.claude-sonnet-5.5",
-    tunnel: "Private Tailscale Mesh / VPC",
+    label: "Private Cloud VPC (Bedrock)",
+    badge: "HIPAA / ITAR Dedicated",
+    hosting: "AWS Private VPC / Dedicated Bedrock",
+    engine: "AWS Bedrock Enterprise Gateway",
+    model: "anthropic.claude-3-5-sonnet-20241022",
+    tunnel: "Private Tailscale Mesh / VPC Endpoint",
     latency: "~110ms TTFT",
+    egressCost: "Standard AWS Enterprise Contract",
+    privacy: "Zero Data Retention (BAA Signed)",
+    cliCommand:
+      "aimiddleware route swap --task code.review --host aws-bedrock --model anthropic.claude-3-5-sonnet-20241022",
+  },
+  {
+    id: "doubleword",
+    label: "High-Throughput Cloud",
+    badge: "Public AI Endpoint",
+    hosting: "Cloud AI Infrastructure Cluster",
+    engine: "Doubleword High-Throughput Serving",
+    model: "deepseek-ai/DeepSeek-V4.1",
+    tunnel: "TLS Public API (Quantum Vault Key)",
+    latency: "~85ms TTFT",
+    egressCost: "Lowest $/Mtok Scale Economics",
+    privacy: "Encrypted TLS + PQC Vault Key Management",
+    cliCommand:
+      "aimiddleware route swap --task code.review --host doubleword --model deepseek-ai/DeepSeek-V4.1",
   },
   {
     id: "gcp-azure",
-    label: "GCP / Azure GPU VM",
-    hosting: "GCP (a2-highgpu) or Azure (NC A100)",
-    engine: "SGLang / vLLM Remote Worker",
-    model: "meta-llama/Llama-4-70B",
-    tunnel: "Public Allowlist or Private Tunnel",
-    latency: "~85ms TTFT",
-  },
-  {
-    id: "openvino",
-    label: "OpenVINO / llama.cpp CPU",
-    hosting: "Local Air-Gapped CPU (Tier 0)",
-    engine: "OpenVINO / llama.cpp",
-    model: "google/gemma-4-12b-it-int4",
-    tunnel: "Offline Zero-Egress",
-    latency: "~60ms TTFT",
+    label: "Datacenter Cluster (vLLM)",
+    badge: "Multi-GPU H100 (Tier 5/6)",
+    hosting: "GCP (a2-highgpu) / Azure (NC A100/H100)",
+    engine: "vLLM / SGLang Distributed Worker",
+    model: "meta-llama/Llama-3.3-70B-Instruct",
+    tunnel: "Direct WireGuard / Tailscale Tunnel",
+    latency: "~45ms TTFT",
+    egressCost: "Dedicated Cloud GPU Hourly",
+    privacy: "Enterprise Tenant VPC Isolation",
+    cliCommand:
+      "aimiddleware route swap --task code.review --host gcp-azure --model meta-llama/Llama-3.3-70B-Instruct",
   },
 ];
 
@@ -381,12 +413,19 @@ const GITHUB_LFS_CLI_BASE =
 const GITHUB_LFS_INSTALLERS_BASE =
   "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads/installers";
 
+export const OS_TIERS: Record<OsKey, InstallerTier["id"][]> = {
+  windows: ["core", "tier0-cpu", "tier1-edge-gpu", "tier2-3-freetoken", "tier5-6-datacenter"],
+  macos: ["core", "tier0-cpu", "tier4-apple-mlx"],
+  linux: ["core", "tier0-cpu", "tier1-edge-gpu", "tier2-3-freetoken", "tier5-6-datacenter"],
+};
+
 export const INSTALLER_TIERS: InstallerTier[] = [
   {
     id: "core",
     name: "Core Bundle",
     hardwareTarget: "Any OS · Control Plane + Feature Engineering (no heavy ML engine)",
     engines: "AI Gateway, DataC, DataS, Orchestrator, NetworkX, NumPy/SciPy/Pandas",
+    supportedOs: ["windows", "linux", "macos"],
     windowsExe: `${GITHUB_LFS_CLI_BASE}/aimiddleware.exe`,
     windowsBat: "/downloads/tiers/core/install_core.bat",
     macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-core-macos-arm64-main.pkg`,
@@ -402,6 +441,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 0 · CPU-Only",
     hardwareTarget: "Tier 0A/0B/0C · Laptops & Workstations without discrete GPU",
     engines: "llama.cpp, OpenVINO (opt-in), ONNX Runtime",
+    supportedOs: ["windows", "linux", "macos"],
     windowsExe: `${GITHUB_LFS_CLI_BASE}/tier0-cpu/aimiddleware-tier0-cpu.exe`,
     windowsBat: "/downloads/tiers/tier0-cpu/install_tier0-cpu.bat",
     macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-tier0-cpu-macos-arm64-main.pkg`,
@@ -417,6 +457,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 1 · Edge GPU (8GB)",
     hardwareTarget: "Tier 1A/1B · Entry & Legacy 8GB VRAM GPUs",
     engines: "FreeToken MoE + Faster-Whisper + Torch CUDA",
+    supportedOs: ["windows", "linux"],
     windowsExe: `${GITHUB_LFS_CLI_BASE}/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe`,
     windowsBat: "/downloads/tiers/tier1-edge-gpu/install_tier1-edge-gpu.bat",
     macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-core-macos-arm64-main.pkg`,
@@ -432,6 +473,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 2/3 · FreeToken Powerhouse",
     hardwareTarget: "16GB–32GB+ GPU + 64GB–192GB Host RAM",
     engines: "FreeToken Hybrid CPU-GPU MoE (q* policy + LRU cache)",
+    supportedOs: ["windows", "linux"],
     windowsExe: `${GITHUB_LFS_CLI_BASE}/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe`,
     windowsBat: "/downloads/tiers/tier2-3-freetoken/install_tier2-3-freetoken.bat",
     macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-tier4-apple-mlx-macos-arm64-main.pkg`,
@@ -447,6 +489,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 4 · Apple Silicon MLX",
     hardwareTarget: "Apple M1/M2/M3/M4 Unified Memory",
     engines: "Apple MLX + mlx-lm + Metal acceleration",
+    supportedOs: ["macos"],
     windowsExe: `${GITHUB_LFS_CLI_BASE}/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe`,
     windowsBat: "/downloads/tiers/tier4-apple-mlx/install_tier4-apple-mlx.bat",
     macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-tier4-apple-mlx-macos-arm64-main.pkg`,
@@ -462,6 +505,7 @@ export const INSTALLER_TIERS: InstallerTier[] = [
     name: "Tier 5/6 · Datacenter & Multi-GPU",
     hardwareTarget: "RTX PRO 6000 / H100 / H200 / B200 Clusters",
     engines: "FreeToken / vLLM / SGLang high-throughput serving",
+    supportedOs: ["windows", "linux"],
     windowsExe: `${GITHUB_LFS_CLI_BASE}/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe`,
     windowsBat: "/downloads/tiers/tier5-6-datacenter/install_tier5-6-datacenter.bat",
     macosPkg: `${GITHUB_LFS_INSTALLERS_BASE}/macos/aimiddleware-core-macos-arm64-main.pkg`,

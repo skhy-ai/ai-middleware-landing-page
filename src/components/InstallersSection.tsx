@@ -19,12 +19,12 @@ import {
 import {
   INSTALLER_TIERS,
   OS_SCRIPTS,
+  OS_TIERS,
   TUTORIAL_MODULES,
   WHEEL_DOWNLOAD_URL,
   type InstallerTier,
+  type OsKey,
 } from "@/data/middleware-data";
-
-type OsKey = keyof typeof OS_SCRIPTS;
 
 function WindowsIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -62,11 +62,23 @@ export function InstallersSection() {
   const [selectedTierId, setSelectedTierId] = useState<InstallerTier["id"]>("core");
   const [copied, setCopied] = useState(false);
 
-  const activeTier = INSTALLER_TIERS.find((t) => t.id === selectedTierId) ?? INSTALLER_TIERS[0];
+  const availableTiers = INSTALLER_TIERS.filter((t) => t.supportedOs.includes(selectedOs));
+  const activeTier = availableTiers.find((t) => t.id === selectedTierId) ?? availableTiers[0];
   const osInfo = OS_SCRIPTS[selectedOs];
   if (!activeTier) {
     return null;
   }
+
+  const handleSelectOs = (osKey: OsKey) => {
+    setSelectedOs(osKey);
+    const validTierIds = OS_TIERS[osKey];
+    if (!validTierIds.includes(selectedTierId)) {
+      const fallbackId = validTierIds[0];
+      if (fallbackId) {
+        setSelectedTierId(fallbackId);
+      }
+    }
+  };
 
   const copyCommand = async (cmd: string) => {
     try {
@@ -142,7 +154,7 @@ export function InstallersSection() {
                 <button
                   key={osKey}
                   type="button"
-                  onClick={() => setSelectedOs(osKey)}
+                  onClick={() => handleSelectOs(osKey)}
                   aria-pressed={selectedOs === osKey}
                   className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${
                     selectedOs === osKey
@@ -158,12 +170,17 @@ export function InstallersSection() {
           </div>
 
           <div>
-            <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-              2. Select Hardware Tier Bundle
-            </span>
+            <div className="flex items-center justify-between mb-3">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                2. Select Hardware Tier Bundle
+              </span>
+              <span className="text-[11px] font-mono text-muted-foreground">
+                {availableTiers.length} tier{availableTiers.length > 1 ? "s" : ""} supported on {osInfo.label}
+              </span>
+            </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
-              {INSTALLER_TIERS.map((tier) => {
-                const active = tier.id === selectedTierId;
+              {availableTiers.map((tier) => {
+                const active = tier.id === activeTier.id;
                 const TierIcon = TIER_ICONS[tier.id] ?? Cpu;
                 return (
                   <button
