@@ -151,11 +151,15 @@ const LAYER_SHADES: Record<string, string> = {
 
 export function ArchitectureSection() {
   const [activePlaneId, setActivePlaneId] = useState<string>("task-routing");
-  const [hotSwapId, setHotSwapId] = useState<string>(HOT_SWAP_TARGETS[0].id);
+  const [hotSwapId, setHotSwapId] = useState<string>(HOT_SWAP_TARGETS[0]?.id ?? "freetoken");
 
   const activePlane =
     ARCHITECTURE_PLANES.find((p) => p.id === activePlaneId) ?? ARCHITECTURE_PLANES[0];
   const activeRoute = HOT_SWAP_TARGETS.find((t) => t.id === hotSwapId) ?? HOT_SWAP_TARGETS[0];
+
+  if (!activePlane || !activeRoute) {
+    return null;
+  }
 
   const cardRing = (id: string) => {
     const shade = LAYER_SHADES[id] ?? "bg-card border-border";

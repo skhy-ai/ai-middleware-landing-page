@@ -1,0 +1,137 @@
+{
+  "capturedAt": "2026-12-01T11:50:24Z",
+  "scenes": [
+    {
+      "id": "onboarding-sizing",
+      "category": "setup-security",
+      "title": "Onboarding & Tier Sizing",
+      "command": "aimiddleware onboard && aimiddleware tier-detect",
+      "summary": "Detects local CPU/RAM/GPU tier on first launch, recommends machine-sized local models and runtime engines, and suggests per-modality models.",
+      "screenshot": "/screenshots/cli-onboarding-sizing.png",
+      "durationMs": 1219,
+      "exitCode": 0,
+      "output": "=======================================================\n  AI MIDDLEWARE - ONBOARDING & CREDENTIALS WIZARD\n  (Enter 'b' at any menu prompt to go back / skip)\n=======================================================\n[HARDWARE TIER] Tier 0B \u2014 CPU-Only Productivity Laptop / Mini PC (No dGPU, 24GB RAM)\n  Why:              Detected CPU-only host (23.7 GB RAM, no dGPU); 1.58-bit ternary / 3B-active MoE & OpenVINO recommended.\n  Primary Engine:   llama.cpp (Vulkan iGPU + CPU) / BitNet.cpp / Ollama / OpenVINO\n  Tier Bundle:      --bundle tier0-cpu\n  Comparable Cloud: Claude Haiku 5.5 / Gemini 3.5 Flash-Lite / GPT-6 Luna\n  Recommended Chat: Qwen/Qwen3.6-35B-A3B\n\n# Suggested Models for Machine Size (`aimiddleware tier-detect`):\n{\n  \"tier_id\": \"Tier 0B\",\n  \"specs\": {\n    \"ram_total_gb\": 23.7,\n    \"has_gpu\": false,\n    \"device\": \"cpu\"\n  },\n  \"est_speed\": \"10\u201318 tok/s (MoE 3B active & Ternary)\",\n  \"top_local_models\": {\n    \"chat\": \"Qwen/Qwen3.6-35B-A3B\",\n    \"coding\": \"Qwen/Qwen3.6-35B-A3B\",\n    \"vision\": \"ultralytics/yolo26s\",\n    \"acoustic\": \"ced-small\",\n    \"stt\": \"Systran/faster-whisper-small\",\n    \"tts\": \"hexgrad/Kokoro-82M\"\n  }\n}"
+    },
+    {
+      "id": "model-search-fit",
+      "category": "setup-security",
+      "title": "Model Search & Fit",
+      "command": "aimiddleware models search Qwen2.5-Coder-1.5B --limit 2 && aimiddleware models check-compute Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "summary": "Searches local + Hugging Face catalogs with weight sizing and verifies RAM/VRAM feasibility against your host before pulling weights.",
+      "screenshot": "/screenshots/cli-model-search-fit.png",
+      "durationMs": 3515,
+      "exitCode": 0,
+      "output": "# Search Matches (`aimiddleware models search Qwen2.5-Coder-1.5B`):\n{\n  \"models\": [\n    {\n      \"id\": \"Qwen/Qwen2.5-Coder-1.5B-Instruct\",\n      \"source\": \"provider_catalog\",\n      \"size_gb\": null,\n      \"downloads\": 0\n    },\n    {\n      \"id\": \"Qwen/Qwen2.5-Coder-1.5B\",\n      \"source\": \"huggingface_hub\",\n      \"size_gb\": 2.88,\n      \"downloads\": 393138\n    }\n  ]\n}\n\n# Compute Feasibility (`aimiddleware models check-compute Qwen/Qwen2.5-Coder-1.5B-Instruct`):\n{\n  \"status\": \"feasible\",\n  \"model_size_gb\": 2.88,\n  \"estimated_req_gb\": 3.46,\n  \"recommended_device\": \"cpu\",\n  \"recommended_runtime\": \"cpu\",\n  \"ram_total_gb\": 23.7,\n  \"ram_available_gb\": 5.85\n}"
+    },
+    {
+      "id": "model-download",
+      "category": "setup-security",
+      "title": "Download & Auto-Route",
+      "command": "aimiddleware models download karpathy/tinyllamas",
+      "summary": "Downloads verified Hugging Face model weights through Vidur (:8000) under network policy controls and auto-routes local tasks on completion.",
+      "screenshot": "/screenshots/cli-model-download.png",
+      "durationMs": 3282,
+      "exitCode": 0,
+      "output": "[*] Download initiated for karpathy/tinyllamas via Vidur :8000\n  [#######################-]  99.0% | 1272.3/1272.3 MB | 132670.14 MB/s | ETA 0s\n  [########################] 100.0% | 1272.3/1272.3 MB | 132670.14 MB/s | ETA 0s\n[SUCCESS] Download completed for karpathy/tinyllamas.\n[AUTO-ROUTE] Routed pre-configured tasks -> karpathy/tinyllamas: Text Generation, Chat, Text Summarization"
+    },
+    {
+      "id": "command-center",
+      "category": "setup-security",
+      "title": "Command Center",
+      "command": "aimiddleware",
+      "summary": "Unified terminal command center with 14 workflows: PATH install, hardware advisor, model hosting, chat, recipes, Quantum Vault, MCP Gateway, and air-gap firewall.",
+      "screenshot": "/screenshots/cli-command-center.png",
+      "durationMs": 516,
+      "exitCode": 0,
+      "output": "=======================================================\n  AI MIDDLEWARE - INTERACTIVE COMMAND CENTER\n  \ud83d\udcb0 Cumulative Saved: $48.45 USD | Cloud Hrs Saved: 56.0h | Tokens: 24,051,000\n=======================================================\n  [1] Install CLI to System PATH\n  [2] Onboarding & Hardware-Tier Wizard (Setup / Reconfigure)\n  [3] System Status, FreeToken Memory & Microservices Health\n  [4] Search, Download & Host Models (Provider + HF + Auto-Route)\n  [5] Interactive Chat (Active Models / Load Downloaded)\n  [6] Run an Orchestration Recipe (Model-Aligned)\n  [7] Create a New Recipe (Generator based on generic_e2e)\n  [8] Manage Tasks, Routing & Pipeline DAG (1:1 / 1:N)\n  [9] List & Replay Auto-Saved Projects\n  [10] Quantum Vault & Local Key Details\n  [11] Run a CLI Subcommand (or '--help')\n  [12] Stop / Restart Background Daemons\n  [13] MCP Server Gateway & Agentic Skills\n  [14] Network Connectivity & OS Firewall Settings (Air-Gap Control)\n  [0] Exit\n-------------------------------------------------------\nSelect option [0-14]: Goodbye."
+    },
+    {
+      "id": "status",
+      "category": "setup-security",
+      "title": "Telemetry & Health",
+      "command": "aimiddleware status",
+      "summary": "Live CPU/RAM/FreeToken dynamic VRAM pool metrics, microservice health (:8000\u2013:8003), configured providers, and Post-Quantum Vault status.",
+      "screenshot": "/screenshots/cli-status.png",
+      "durationMs": 1140,
+      "exitCode": 0,
+      "output": "=======================================================\n  AI MIDDLEWARE COMMAND CENTER - SYSTEM TELEMETRY\n=======================================================\n  CPU Load:            100.0% (8 cores)\n  System RAM:          17.93 / 23.7 GB (75.7%)\n  Dynamic VRAM Pool:   0.03 / 6.16 GB (0.5%)\n  VRAM Allocation:     26% of physical RAM [Shared Host RAM]\n  FreeToken Total Mem: 11.93 GB (VRAM 6.16 GB + Available RAM 5.77 GB)\n  Hardware Device:     cpu [Integrated / CPU]\n-------------------------------------------------------\n  MICROSERVICES TOPOLOGY & HEALTH\n-------------------------------------------------------\n  :8000  \ud83d\udfe2 [ONLINE]   Vidur AI Execution Gateway                 (105.7 ms)\n  :8001  \ud83d\udfe2 [ONLINE]   DataS Telemetry & Streaming Engine         (48.0 ms)\n  :8002  \ud83d\udfe2 [ONLINE]   DataC Acquisition & Hygiene Engine         (48.3 ms)\n  :8003  \ud83d\udfe2 [ONLINE]   aimiddleware Orchestrator Control Plane    (34.7 ms)\n-------------------------------------------------------\n  CONFIGURED KEYS, CLOUD & QUANTUM VAULT\n-------------------------------------------------------\n  \ud83d\udfe2 [CONFIGURED] db_postgresql      (primary_db)\n  \ud83d\udfe2 [CONFIGURED] anthropic          (anthropic_onboard)\n  \ud83d\udfe2 [CONFIGURED] aws                (aws_recipe)\n  \ud83d\udfe2 [CONFIGURED] hf_s3              (babuskhy)\n  \ud83d\udfe2 [CONFIGURED] gemini             (gemini-default)\n  \ud83d\udfe2 [CONFIGURED] hf_local           (hf-default)\n  \ud83d\udfe2 [CONFIGURED] doubleword         (doubleword-default)\n  \ud83d\udfe2 [UNLOCKED]     Quantum Vault (ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM)\n======================================================="
+    },
+    {
+      "id": "quantum-vault",
+      "category": "setup-security",
+      "title": "Quantum Vault",
+      "command": "aimiddleware vault status && aimiddleware vault inspect",
+      "summary": "Hybrid Post-Quantum ML-KEM-768 + X25519 + AES-256-GCM credential vault keeping API/cloud tokens encrypted at rest and masked on inspection.",
+      "screenshot": "/screenshots/cli-quantum-vault.png",
+      "durationMs": 1016,
+      "exitCode": 0,
+      "output": "{\n  \"vault_file\": \"~/ai-middleware\\\\.ai_middleware.pqc.vault\",\n  \"sealed\": false,\n  \"unlocked\": true,\n  \"algorithm\": \"ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM\",\n  \"native_pqcrypto\": false\n}\n\n{\n  \"credentials\": [\n    {\n      \"provider\": \"db_postgresql\",\n      \"name\": \"primary_db\",\n      \"is_active\": true,\n      \"secret_detail\": \"******** (unlock quantum vault to reveal)\"\n    },\n    {\n      \"provider\": \"anthropic\",\n      \"name\": \"anthropic_onboard\",\n      \"is_active\": true,\n      \"secret_detail\": \"******** (unlock quantum vault to reveal)\"\n    }\n  ],\n  \"additional_encrypted_entries\": 5\n}"
+    },
+    {
+      "id": "define-task",
+      "category": "tasks-recipes",
+      "title": "Define Custom Task",
+      "command": "aimiddleware tasks add acoustic.anomaly --modality audio2txt --model ced-small",
+      "summary": "Define semantic task contracts with modality requirements and default routed models directly from the CLI.",
+      "screenshot": "/screenshots/cli-define-task.png",
+      "durationMs": 1422,
+      "exitCode": 0,
+      "output": "{\n  \"status\": \"added\",\n  \"task\": \"acoustic.anomaly\",\n  \"modality\": \"audio2txt\",\n  \"routed_model\": \"ced-small\"\n}\n\n# Verified in task registry:\n{\n  \"name\": \"acoustic.anomaly\",\n  \"type\": \"custom\",\n  \"required_modality\": \"audio2txt\",\n  \"default_modality\": \"audio2txt\",\n  \"modality_overridden\": false,\n  \"feature_engineering\": null,\n  \"description\": \"Real-time MEMS array drone & acoustic anomaly detection\",\n  \"input_schema\": null,\n  \"output_schema\": null,\n  \"routed_model\": \"ced-small\"\n}"
+    },
+    {
+      "id": "hotswap",
+      "category": "tasks-recipes",
+      "title": "0ms Host Hot-Swap",
+      "command": "aimiddleware route swap --task clinical.summarize --host local --model Qwen/Qwen3.6-35B-A3B-NVFP4",
+      "summary": "Atomically rebinds semantic task contracts (`clinical.summarize`, `code.review`, `acoustic.classify`) to a local GPU or cloud host with zero code edits.",
+      "screenshot": "/screenshots/cli-hotswap.png",
+      "durationMs": 1093,
+      "exitCode": 0,
+      "output": "=======================================================\n  \ud83d\udd04 AI MIDDLEWARE \u00b7 MODEL & HOST HOT-SWAP\n=======================================================\n  Stable Task Contract : clinical.summarize\n  Target Host          : LOCAL\n  Inference Engine     : freetoken\n  Routed Model ID      : Qwen/Qwen3.6-35B-A3B-NVFP4\n  Calling Pipelines    : UNCHANGED (Zero code rewrite)\n  Downtime             : 0 ms (Atomic switch)\n======================================================="
+    },
+    {
+      "id": "recipe-flow",
+      "category": "tasks-recipes",
+      "title": "Run Recipe Flow",
+      "command": "aimiddleware recipe run generic_e2e --non-interactive",
+      "summary": "Executes reusable end-to-end multimodal recipes (DataC bucket -> chunking -> DataS telemetry -> Knowledge Graph -> auto-saved Project DAG).",
+      "screenshot": "/screenshots/cli-recipe-flow.png",
+      "durationMs": 7391,
+      "exitCode": 0,
+      "output": "\u2705 Mock instance mock-813916 is now RUNNING at 127.0.0.1 (direct_vpc)\n{\n  \"status\": \"completed\",\n  \"recipe\": \"generic_e2e\",\n  \"models_found\": 9,\n  \"project_id\": \"proj_a3bcd16ab4\",\n  \"project_file\": \"~/ai-middleware\\\\projects\\\\proj_a3bcd16ab4\\\\project.json\",\n  \"task_id\": \"bucket-pipe-1bbee51f\",\n  ...\n}\n\n# NetworkX Pipeline DAG (bucket-pipe-1bbee51f):\n{\n  \"task_id\": \"bucket-pipe-1bbee51f\",\n  \"name\": \"Generic Bucket Intelligence Pipeline\",\n  \"is_dag\": true,\n  \"execution_mode\": \"sequential\",\n  \"topological_order\": [\n    \"Generic Bucket Intelligence Pipeline\"\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"Generic Bucket Intelligence Pipeline\",\n      \"model\": \"TinyLlama/TinyLlama-1.1B-Chat-v1.0\",\n      \"order\": 0\n    }\n  ],\n  \"edges\": [],\n  \"ascii_graph\": \"Pipeline DAG: Generic Bucket Intelligence Pipeline [SEQUENTIAL]\\n  \\u25cf [Generic Bucket Intelligence Pipeline] (1:1 Model: TinyLlama/TinyLlama-1.1B-Chat-v1.0)\"\n}"
+    },
+    {
+      "id": "hub-chat",
+      "category": "mcp-hub",
+      "title": "Skills & Hub Tools",
+      "command": "aimiddleware skills list && aimiddleware mcp tools --server aimiddleware-science-eng",
+      "summary": "API-driven Intelligence Hub parity: browse 83 domain Agentic Skills and connected MCP tools directly from CLI before starting `aimiddleware chat`.",
+      "screenshot": "/screenshots/cli-hub-chat.png",
+      "durationMs": 3469,
+      "exitCode": 0,
+      "output": "Agentic Skills Registry (83/83):\n====================================================================\n  [ready]     vercel/agent-browser \u2014 Agent Browser (browser-automation, featured)\n              Automates browser interactions for web testing, form filling, screenshots, and data extraction.\n  [ready]     anthropic/frontend-design \u2014 Frontend Design (development, featured)\n              Generates distinctive, production-grade frontend interfaces that avoid generic AI aesthetics.\n  [ready]     mattpocock/grill-me \u2014 grill-me (research, communication, project-management)\n              Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each bra\n  [ready]     higgsfield-ai/higgsfield-product-photoshoot \u2014 higgsfield-product-photoshoot (creative, marketing, design)\n              Generate brand-quality product images through Higgsfield product-photoshoot prompt enhancement on GPT Image 2.\n  ... (83 total agentic skills synced with Intelligence Hub)\n\nDiscovered MCP Tools (7):\n========================================================================\n  * aimiddleware-science-eng.evaluate_math_expr(expression, variables)\n    Safely evaluate a mathematical expression with optional scalar variables.\n  * aimiddleware-science-eng.convert_units(value, from_unit, to_unit)\n    Convert engineering, physics, and data units.\n  * aimiddleware-science-eng.solve_linear_system(matrix_a, vector_b)\n    Solve linear system Ax = b with determinant, condition number, and eigenvalues.\n  * aimiddleware-science-eng.signal_fft_analysis(samples, sample_rate_hz, top_k)\n    Perform Hann-windowed real FFT spectral analysis on a 1D telemetry/sensor signal.\n  * aimiddleware-science-eng.orbital_kinematics(altitude_km, central_body)\n    Compute circular orbital velocity, escape velocity, period, and gravity at altitude.\n  * aimiddleware-science-eng.molecular_formula_mass(formula)\n    Compute molar mass (g/mol) and elemental mass percentages for a chemical formula.\n  * aimiddleware-science-eng.descriptive_statistics(values, x_values)\n    Compute descriptive statistics and optional OLS linear regression."
+    },
+    {
+      "id": "mcp-science",
+      "category": "mcp-hub",
+      "title": "Scientific MCP Compute",
+      "command": "aimiddleware mcp call aimiddleware-science-eng orbital_kinematics --args '{\"altitude_km\": 400, \"central_body\": \"earth\"}'",
+      "summary": "Air-gapped Scientific MCP compute executing verified ISS-altitude LEO orbital mechanics directly from Vidur (:8000) without external API keys.",
+      "screenshot": "/screenshots/cli-mcp-science.png",
+      "durationMs": 1703,
+      "exitCode": 0,
+      "output": "{\n  \"result\": {\n    \"central_body\": \"earth\",\n    \"altitude_km\": 400.0,\n    \"orbital_radius_km\": 6771.0,\n    \"circular_velocity_km_s\": 7.6726,\n    \"escape_velocity_km_s\": 10.85069,\n    \"orbital_period_min\": 92.4143,\n    \"specific_orbital_energy_mj_kg\": -29.43439,\n    \"local_gravity_m_s2\": 8.69425\n  }\n}"
+    },
+    {
+      "id": "network-firewall",
+      "category": "setup-security",
+      "title": "Air-Gap & Firewall",
+      "command": "aimiddleware network status",
+      "summary": "Manage `model-download-only` (blocks inbound while allowing Hugging Face & Ollama) vs `air-gapped` lockout synchronized with native OS firewalls.",
+      "screenshot": "/screenshots/cli-network-firewall.png",
+      "durationMs": 703,
+      "exitCode": 0,
+      "output": "{\n  \"network_policy\": {\n    \"mode\": \"model-download-only\",\n    \"blockInboundNonLoopback\": true,\n    \"allowModelDownloads\": true,\n    \"allowedDomains\": [\n      \"huggingface.co\",\n      \"*.huggingface.co\",\n      \"hf.co\",\n      \"*.hf.co\",\n      \"cdn-lfs.huggingface.co\",\n      \"cdn-lfs-us-1.huggingface.co\",\n      \"cdn-lfs-eu-1.huggingface.co\",\n      \"ollama.com\",\n      \"*.ollama.com\",\n      \"registry.ollama.ai\",\n      \"*.ollama.ai\"\n    ],\n    \"customAllowedDomains\": [],\n    \"updatedAt\": null\n  },\n  \"os_firewall\": {\n    \"os\": \"windows\",\n    \"is_admin\": false,\n    \"active_rules\": [],\n    \"os_firewall_enforced\": false\n  }\n}"
+    }
+  ]
+}

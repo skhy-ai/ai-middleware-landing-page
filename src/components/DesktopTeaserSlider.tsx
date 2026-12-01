@@ -54,7 +54,11 @@ const SLIDES = [
 
 export function DesktopTeaserSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = SLIDES[activeIndex];
+  const current = SLIDES[activeIndex] ?? SLIDES[0];
+
+  if (!current) {
+    return null;
+  }
 
   const prev = () => setActiveIndex((i) => (i - 1 + SLIDES.length) % SLIDES.length);
   const next = () => setActiveIndex((i) => (i + 1) % SLIDES.length);

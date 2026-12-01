@@ -284,11 +284,13 @@ export function HotSwapShowcaseSection() {
       {/* Real-World Case Study Teaser: SKHY Threat Awareness Manager */}
       <div className="mt-6 rounded-xl border border-sky-500/30 bg-sky-950/15 dark:bg-sky-950/30 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-4">
-          <img
-            src={SKHY_TAM_CASE_STUDY.sensors[0].imageUrl}
-            alt="SKHY-A7 Acoustic Sentinel"
-            className="h-16 w-20 rounded-lg border border-border object-contain bg-slate-950 p-1 shrink-0"
-          />
+          {SKHY_TAM_CASE_STUDY.sensors[0] && (
+            <img
+              src={SKHY_TAM_CASE_STUDY.sensors[0].imageUrl}
+              alt="SKHY-A7 Acoustic Sentinel"
+              className="h-16 w-20 rounded-lg border border-border object-contain bg-slate-950 p-1 shrink-0"
+            />
+          )}
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
               <ShieldAlert className="h-3.5 w-3.5" />

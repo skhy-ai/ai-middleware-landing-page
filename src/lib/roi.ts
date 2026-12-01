@@ -22,7 +22,11 @@ export interface RoiCalculationResult {
 
 /** Computes 2026 ROI projections matching Vidur/AI Gateway SavingsTracker benchmarks. */
 export function calculateRoi(input: RoiCalculationInput): RoiCalculationResult {
-  const benchmark = ROI_BENCHMARKS.find((b) => b.id === input.tierId) ?? ROI_BENCHMARKS[1];
+  const benchmark =
+    ROI_BENCHMARKS.find((b) => b.id === input.tierId) ?? ROI_BENCHMARKS[1] ?? ROI_BENCHMARKS[0];
+  if (!benchmark) {
+    throw new Error("No ROI tier benchmarks configured.");
+  }
 
   const clampedHours = Math.max(1, Math.min(24, input.hoursPerDay));
   const clampedDays = Math.max(1, Math.min(31, input.daysPerMonth));

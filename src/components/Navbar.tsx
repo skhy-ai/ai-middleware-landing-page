@@ -4,10 +4,11 @@ import { useState } from "react";
 
 const NAV_LINKS = [
   { label: "Hot-Swap", href: "/#hot-swap" },
+  { label: "CLI Demo", href: "/#cli-demo" },
+  { label: "Installers", href: "/#installers" },
   { label: "Need", href: "/#need" },
   { label: "Features", href: "/#features" },
   { label: "Architecture", href: "/#architecture" },
-  { label: "Installers", href: "/#installers" },
 ] as const;
 
 export function Navbar() {
