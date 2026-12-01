@@ -36,12 +36,18 @@ export function Navbar() {
             </a>
           ))}
           <Link
+            to="/case-studies/skhy-tam"
+            className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
+          >
+            Case Study
+          </Link>
+          <Link
             to="/tutorials"
             className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
           >
             Tutorials
           </Link>
-        </div>
+          </div>
 
         <div className="hidden md:flex items-center gap-3">
           <a
@@ -81,6 +87,13 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <Link
+            to="/case-studies/skhy-tam"
+            onClick={() => setMobileOpen(false)}
+            className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
+          >
+            Case Studies
+          </Link>
           <Link
             to="/tutorials"
             onClick={() => setMobileOpen(false)}

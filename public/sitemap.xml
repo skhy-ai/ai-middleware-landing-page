@@ -1,69 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  AI Middleware Public Sitemap & AI Crawler Discovery Manifest
-  Primary Domain: https://aimiddleware.io/
-  Launch Target: Dev 7, 2026 (2026-12-07)
-  Architecture: Vidur Execution, DataC Hygiene, DataS Telemetry, aimiddleware LangGraph DAG
-  Keywords: AI middleware, multi-agent orchestration, Vidur, DataC, DataS, LangGraph DAG, ROS2 telemetry, edge AI, self-hosted LLM, 22 domain task pipelines, autonomous agents, Mil-Spec physics, Git LFS downloads, Dev 7 2026
+  AI Middleware XML Sitemap & Answer Engine Discovery Manifest
+  Canonical Domain: https://aimiddleware.io/
+  Operator: SKAND TECHNOLOGIES SDN BHD (Reg: 202601038169 / 1700264-U)
+  Core Capabilities: Task Contract Hot-Swapping, AI Gateway (Vidur), FreeToken MoE,
+    DataC Acquisition, DataS Telemetry, Offline Scientific MCP, Cross-OS Air-Gapped Firewalls
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
-  <!-- Homepage / Main Hub -->
+
+  <!-- Homepage: Sovereign Control Plane, Model Host-Swap Showcase, ROI Calculator & Tier Installers -->
   <url>
     <loc>https://aimiddleware.io/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Launch Waitlist - Official Launch Dev 7, 2026 -->
+  <!-- Production Case Study: SKHY Threat Awareness Manager (Hot-Swapping Acoustic, RF & EO Task APIs) -->
   <url>
-    <loc>https://aimiddleware.io/#waitlist</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>https://aimiddleware.io/case-studies/skhy-tam</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://aimiddleware.io/images/skhy-tam/skhy-a7-sensor.png</image:loc>
+      <image:title>SKHY-A7 Compact 7-MEMS Acoustic Sentinel powered by AI Middleware</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aimiddleware.io/images/skhy-tam/skhy-a16-sensor.png</image:loc>
+      <image:title>SKHY-A16 Heavy 16-MEMS Acoustic Array for long-range border warning</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aimiddleware.io/images/skhy-tam/skhy-mobisense-mast.png</image:loc>
+      <image:title>SKHY-MOBISENSE Hybrid Acoustic and Wideband RF Sentinel</image:title>
+    </image:image>
   </url>
 
-  <!-- Four Decoupled Products Architecture -->
+  <!-- Interactive Operator Tutorials (Install, DataC, DataS, Recipes, Chat & Offline Scientific Vidur MCP) -->
   <url>
-    <loc>https://aimiddleware.io/#products</loc>
-    <lastmod>2026-11-24</lastmod>
+    <loc>https://aimiddleware.io/tutorials</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Platform Features & 22-Domain Task Pipelines -->
-  <url>
-    <loc>https://aimiddleware.io/#features</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Git LFS Binary Downloads & Desktop Studio Cockpit -->
-  <url>
-    <loc>https://aimiddleware.io/#download</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Multi-Cloud & Bare Metal Deployment (AWS, Azure, GCP, GPU Clouds) -->
-  <url>
-    <loc>https://aimiddleware.io/#deploy</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.90</priority>
   </url>
 
   <!-- Defense & Industrial Partner Prospectus -->
   <url>
     <loc>https://aimiddleware.io/partner</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+
+  <!-- AEO Machine-Readable Knowledge Manifest for LLMs & Answer Engines -->
+  <url>
+    <loc>https://aimiddleware.io/llms.txt</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
   </url>
 
 </urlset>

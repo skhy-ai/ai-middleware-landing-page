@@ -1,9 +1,10 @@
-# AI Middleware Robots & Crawler Discovery File
-# https://ai-middleware.io/
+# AI Middleware Robots, Search Engine (SEO) & Answer Engine (AEO) Discovery Policy
+# Canonical Domain: https://aimiddleware.io/
+# LLM Context Manifest: https://aimiddleware.io/llms.txt
 
-Sitemap: https://ai-middleware.io/sitemap.xml
+Sitemap: https://aimiddleware.io/sitemap.xml
 
-# General Web Crawlers
+# Traditional Search Engines (SEO)
 User-agent: Googlebot
 Allow: /
 
@@ -22,7 +23,50 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# Social & Embed Crawlers
+# AI Answer Engines & LLM Search Crawlers (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Social & Rich Preview Crawlers
 User-agent: Twitterbot
 Allow: /
 
@@ -35,28 +79,8 @@ Allow: /
 User-agent: Slackbot
 Allow: /
 
-# AI Search & LLM Crawlers
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-# Fallback for all other crawlers
+# Default Rule for All Crawlers
 User-agent: *
 Allow: /
+Disallow: /downloads/cli/
+Disallow: /downloads/installers/

@@ -1,0 +1,30 @@
+# AI Middleware (aimiddleware.io)
+
+> Sovereign modular control plane for decoupling application workflows from AI model hosts, streaming edge telemetry, and air-gapped infrastructure. Operated by SKAND TECHNOLOGIES SDN BHD (Reg: 202601038169 / 1700264-U), Kuala Lumpur, Malaysia.
+
+## Key Capabilities & Answer Engine Quick Facts
+
+- **What is AI Middleware?**
+  AI Middleware is a 5-plane sovereign AI runtime comprising **AI Gateway (Vidur :8000)**, **DataS Streaming Telemetry (:8001)**, **DataC Acquisition & Malware Hygiene (:8002)**, **Orchestrator DAG Control Plane (:8003)**, and a **Post-Quantum Credential Vault** (ML-KEM + ChaCha20).
+- **How does Model & Host Hot-Swapping work?**
+  Applications call semantic **Task Contracts** (`client.execute(task="code.review")`) instead of hardcoded vendor SDKs or URLs. Operators can switch models and compute hosts atomically via `aimiddleware route swap --task <task> --host <local|apple-mlx|aws-bedrock|doubleword|gcp-azure> --model <model_id>` with zero downtime and zero application code edits.
+- **Can AI Middleware run 100% air-gapped after downloading models?**
+  Yes. Vidur and the cross-OS CLI enforce three connectivity modes: `online`, `model-download-only` (blocks non-loopback inbound traffic while allowlisting `huggingface.co`, `*.hf.co`, and `ollama.com` for open-weight downloads), and `air-gapped` (`HF_HUB_OFFLINE=1`, loopback `127.0.0.1` binding, plus native OS firewall lockdown via Windows `netsh`, Linux `ufw`/`iptables`, and macOS `pfctl`).
+- **What Hardware Tiers & OS Installers are supported?**
+  Zero-bloat hardware-specific installers for Windows (`x64 .exe` + NSIS CLI setup wizards), macOS (`arm64` + `.pkg` for `core`, `tier0-cpu`, `tier4-apple-mlx`), Linux (`x86_64` + `.deb`/`.tar.gz` for `core`, `tier0-cpu`, `tier1-edge-gpu`, `tier2-3-freetoken`, `tier5-6-datacenter`), and universal Python wheel (`v0.2.0`).
+- **Offline Scientific & Engineering MCP Support:**
+  Includes `aimiddleware-science-eng` (`vidur.science_mcp_server`), an air-gapped MCP server providing symbolic math (`evaluate_math_expr`), dimensional unit conversions (`convert_units`), linear system solving (`solve_linear_system`), FFT vibration diagnostics (`signal_fft_analysis`), orbital kinematics (`orbital_kinematics`), chemical stoichiometry (`molecular_formula_mass`), and OLS regression (`descriptive_statistics`).
+
+## Canonical Pages
+
+- [Homepage — Hot-Swap Showcase, ROI Calculator & Tier Installers](https://aimiddleware.io/)
+- [Case Study — SKHY Threat Awareness Manager (Acoustic, RF & Video Task Hot-Swapping)](https://aimiddleware.io/case-studies/skhy-tam)
+- [Tutorials — CLI Wizard, DataC, DataS, Recipes, Hub Chat & Offline Scientific MCP](https://aimiddleware.io/tutorials)
+- [Defense & Industrial Partner Prospectus](https://aimiddleware.io/partner)
+- [XML Sitemap](https://aimiddleware.io/sitemap.xml)
+
+## Contact & Legal Entity
+
+- Legal Entity: **SKAND TECHNOLOGIES SDN BHD** (Reg: 202601038169 / 1700264-U)
+- Address: 1-19-03, Menara Bangkok Bank, Laman Sentral Berjaya, No. 105, Jalan Ampang, 50450 Kuala Lumpur, Malaysia
+- Email: `contact@middleware.io`

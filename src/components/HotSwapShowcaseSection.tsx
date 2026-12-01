@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   RefreshCw,
@@ -9,10 +10,12 @@ import {
   Copy,
   Lock,
   ArrowRightLeft,
+  ArrowRight,
   Server,
   Laptop,
+  ShieldAlert,
 } from "lucide-react";
-import { HOT_SWAP_TARGETS, type HotSwapTarget } from "@/data/middleware-data";
+import { HOT_SWAP_TARGETS, SKHY_TAM_CASE_STUDY, type HotSwapTarget } from "@/data/middleware-data";
 
 type TaskKey = "code.review" | "clinical.summarize" | "data.extract";
 
@@ -276,6 +279,33 @@ export function HotSwapShowcaseSection() {
             </code>
           </div>
         </div>
+      </div>
+
+      {/* Real-World Case Study Teaser: SKHY Threat Awareness Manager */}
+      <div className="mt-6 rounded-xl border border-sky-500/30 bg-sky-950/15 dark:bg-sky-950/30 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-4">
+          <img
+            src={SKHY_TAM_CASE_STUDY.sensors[0].imageUrl}
+            alt="SKHY-A7 Acoustic Sentinel"
+            className="h-16 w-20 rounded-lg border border-border object-contain bg-slate-950 p-1 shrink-0"
+          />
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              <ShieldAlert className="h-3.5 w-3.5" />
+              <span>Real-World Case Study · SKHY Threat Awareness Manager</span>
+            </div>
+            <p className="text-xs sm:text-sm text-foreground font-semibold">
+              How SKHY hot-swaps acoustic (`SKHY-A7` / `A16`), RF (`MOBISENSE`), and optical threat APIs across air-gapped field boxes and VPC GPUs.
+            </p>
+          </div>
+        </div>
+        <Link
+          to="/case-studies/skhy-tam"
+          className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 shrink-0"
+        >
+          <span>View SKHY TAM Case Study</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
     </section>
   );

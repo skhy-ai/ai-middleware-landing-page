@@ -95,6 +95,29 @@ export interface TutorialModule {
   steps: TutorialStep[];
 }
 
+export interface SkhySensorAsset {
+  id: string;
+  name: string;
+  tagline: string;
+  category: string;
+  imageUrl: string;
+  fallbackUrl: string;
+  details: string;
+  rangeSpecs: { label: string; value: string }[];
+  routedTaskApi: string;
+}
+
+export interface SkhyTamDeploymentProfile {
+  id: string;
+  label: string;
+  host: string;
+  engine: string;
+  model: string;
+  networkPolicy: string;
+  latency: string;
+  cliCommand: string;
+}
+
 export const INDUSTRIES: IndustryMotivation[] = [
   {
     id: "healthcare",
@@ -994,3 +1017,133 @@ you> /traces
     ],
   },
 ];
+
+export const SKHY_TAM_CASE_STUDY = {
+  title: "SKHY Threat Awareness Manager (TAM)",
+  subtitle:
+    "Multi-Domain Acoustic, RF & Electro-Optical Sentinel Powered by AI Middleware Task Hot-Swapping",
+  sourcePortalUrl: "https://skhytam.netlify.app",
+  logoUrl: "/images/skhy-tam/skhy-logo.jpg",
+  youtubeEmbedUrl:
+    "https://www.youtube.com/embed/Y-7P_1HfrJE?autoplay=0&rel=0&modestbranding=1",
+  youtubeWatchUrl: "https://www.youtube.com/watch?v=Y-7P_1HfrJE",
+  summary:
+    "SKHY Systems' Threat Awareness Manager fuses continuous 7-MEMS/16-MEMS acoustic arrays, wideband RF direction-finding scanners, and EO/IR optical tracking inside land and maritime perimeter defense cockpits. Rather than hardcoding vendor inference SDKs into tactical C2 software, TAM points a single configurable `vidurEndpoint` (`http://localhost:8000`) and six domain task endpoints at AI Middleware—allowing operators to hot-swap edge GPU, CPU-only tactical laptops, and private defense cloud workers in zero downtime.",
+  taskContracts: [
+    {
+      task: "acoustic.anomaly",
+      endpoint: "https://api.skhy.io/v1/acoustic/anomaly",
+      description: "Real-time MEMS microphone array anomaly detection & drone signature trigger",
+    },
+    {
+      task: "acoustic.classify",
+      endpoint: "https://api.skhy.io/v1/acoustic/classify",
+      description: "Multi-class acoustic target taxonomy (UAV, Rotary-Wing, Jet)",
+    },
+    {
+      task: "rf.interference",
+      endpoint: "https://api.skhy.io/v1/rf/interference",
+      description: "2.4GHz / 5.8GHz spectrum jamming & C2 link anomaly detection",
+    },
+    {
+      task: "rf.classify",
+      endpoint: "https://api.skhy.io/v1/rf/classify",
+      description: "Wideband SIGINT emitter fingerprinting & DF bearing fusion",
+    },
+    {
+      task: "video.classify",
+      endpoint: "https://api.skhy.io/v1/video/classify",
+      description: "SKHY-VIS-1 optical slewing verification & payload confirmation",
+    },
+    {
+      task: "video.trajectory",
+      endpoint: "https://api.skhy.io/v1/video/trajectory",
+      description: "Kalman/spatial intercept trajectory estimation for countermeasures",
+    },
+  ],
+  sensors: [
+    {
+      id: "skhy-a7",
+      name: "SKHY-A7: Compact Sentinel",
+      tagline: "Standard 7-MEMS acoustic detection node with sound board & edge compute.",
+      category: "Acoustic Sentinel",
+      imageUrl: "/images/skhy-tam/skhy-a7-sensor.png",
+      fallbackUrl: "https://i.ibb.co/kgX9nYCP/7-MEMS-Acoustic-sensor-with-sound-board-and-edge-computer.png",
+      details:
+        "Versatile 7-MEMS microphone array designed for rapid mounting on unmanned boats, drones, or tactical patrol vehicles running AI Middleware Tier 0/Tier 1 locally.",
+      rangeSpecs: [
+        { label: "Small UAV", value: "2.5 km" },
+        { label: "Helicopter", value: "20 km" },
+        { label: "Jet Aircraft", value: "150 km" },
+      ],
+      routedTaskApi: "acoustic.anomaly + acoustic.classify",
+    },
+    {
+      id: "skhy-a16",
+      name: "SKHY-A16: Heavy Sentinel",
+      tagline: "High-sensitivity 18cm 16-MEMS extended aperture acoustic array.",
+      category: "Long-Range Acoustic",
+      imageUrl: "/images/skhy-tam/skhy-a16-sensor.png",
+      fallbackUrl: "https://i.ibb.co/ycG3jprJ/18cm-16-MEMS-sensor.png",
+      details:
+        "Extended 16-channel acoustic aperture engineered for high-value sovereign asset protection and border early warning with air-gapped STFT inference.",
+      rangeSpecs: [
+        { label: "Small UAV", value: "4.0 km" },
+        { label: "Helicopter", value: "35 km" },
+        { label: "Jet Aircraft", value: "250 km" },
+      ],
+      routedTaskApi: "acoustic.classify + video.trajectory",
+    },
+    {
+      id: "skhy-mobisense",
+      name: "SKHY-MOBISENSE: Hybrid Sentinel",
+      tagline: "Integrated acoustic array & wideband RF scanner on telescopic mast.",
+      category: "Acoustic + RF Hybrid",
+      imageUrl: "/images/skhy-tam/skhy-mobisense-mast.png",
+      fallbackUrl: "https://i.ibb.co/sdqMvbHs/acoustic-RF-sensor-with-metal-telescopic-mast.png",
+      details:
+        "Dual-spectrum guardian combining high-sensitivity acoustic arrays and full-band RF scanners inside a single mobile mast feeding DataS ring buffers.",
+      rangeSpecs: [
+        { label: "Small UAV", value: "5.0 km" },
+        { label: "Helicopter", value: "45 km" },
+        { label: "Jet Aircraft", value: "300 km" },
+      ],
+      routedTaskApi: "rf.interference + rf.classify + acoustic.anomaly",
+    },
+  ] satisfies SkhySensorAsset[],
+  deploymentProfiles: [
+    {
+      id: "tactical-airgap",
+      label: "Field Node · Air-Gapped Edge",
+      host: "Local Tactical Box / MOBISENSE Mast (Tier 1)",
+      engine: "FreeToken / OpenVINO Local Runtime",
+      model: "ced-small + Qwen3.6-35B-A3B-NVFP4",
+      networkPolicy: "air-gapped (Loopback 127.0.0.1 + OS Firewall Locked)",
+      latency: "~18ms local acoustic trigger",
+      cliCommand:
+        "aimiddleware route swap --task acoustic.classify --host local --model ced-small && aimiddleware network mode --set air-gapped",
+    },
+    {
+      id: "command-vpc",
+      label: "Command Center · Private VPC Cluster",
+      host: "Sovereign Defense VPC (H100 / Bedrock / vLLM)",
+      engine: "vLLM / SGLang High-Throughput Cluster",
+      model: "meta-llama/Llama-3.3-70B-Instruct + vision-fusion",
+      networkPolicy: "Tailscale Zero-Trust Mesh (Private VPC Allowlist)",
+      latency: "~45ms multi-sensor trajectory fusion",
+      cliCommand:
+        "aimiddleware route swap --task video.trajectory --host gcp-azure --model meta-llama/Llama-3.3-70B-Instruct",
+    },
+    {
+      id: "laptop-recon",
+      label: "Rapid Recon · CPU-Only Field Kit",
+      host: "Ruggedized Laptop (No dGPU · Tier 0B)",
+      engine: "llama.cpp + OpenVINO INT4",
+      model: "google/gemma-4-12b-it-int4",
+      networkPolicy: "model-download-only -> air-gapped pre-deployment",
+      latency: "~52ms quantized threat brief",
+      cliCommand:
+        "aimiddleware route swap --task rf.classify --host local --model google/gemma-4-12b-it-int4",
+    },
+  ] satisfies SkhyTamDeploymentProfile[],
+};

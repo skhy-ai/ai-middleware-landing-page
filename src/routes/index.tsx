@@ -46,10 +46,44 @@ export const Route = createFileRoute("/")({
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           author: {
             "@type": "Organization",
-            name: "AI Middleware / SKHY Systems",
-            email: "babu@skhy.systems",
+            name: "SKAND TECHNOLOGIES SDN BHD (AI Middleware)",
+            email: "contact@middleware.io",
             url: "https://aimiddleware.io",
+            identifier: "202601038169 (1700264-U)",
           },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "How do you hot-swap AI models without changing application code in AI Middleware?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Applications invoke stable Task Contracts such as client.execute(task='code.review') or clinical.summarize rather than hardcoded vendor URLs. Operators can switch hosting targets and models (Local FreeToken MoE, Apple Silicon MLX, AWS Bedrock, or vLLM) atomically using `aimiddleware route swap` with zero downtime.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can Vidur run 100% air-gapped after downloading Hugging Face or Ollama models?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. AI Middleware separates connectivity into `online`, `model-download-only` (blocks inbound non-loopback traffic while allowing Hugging Face and Ollama model downloads), and `air-gapped` (`HF_HUB_OFFLINE=1` plus Windows Defender, macOS pf, or Linux UFW firewall enforcement).",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "What operating systems and hardware tiers do AI Middleware installers support?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "AI Middleware ships dedicated CLI installers for Windows (Core, Tier 0 CPU, Tier 1 Edge GPU, Tier 2/3 FreeToken MoE, Tier 5/6 Datacenter), macOS Apple Silicon (Core, Tier 0 CPU, Tier 4 MLX), and Linux (x86_64 binaries, .deb, and .tar.gz).",
+              },
+            },
+          ],
         }),
       },
     ],

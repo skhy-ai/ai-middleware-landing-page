@@ -24,7 +24,29 @@ export const Route = createFileRoute("/tutorials")({
       {
         name: "description",
         content:
-          "Interactive step-by-step tutorials for AI Middleware CLI onboarding, DataC (Data Collection), DataS (Data Streaming), reusable recipes, NetworkX task pipelines, AI Gateway, and Desktop Studio.",
+          "Interactive step-by-step tutorials for AI Middleware CLI onboarding, DataC (Data Collection), DataS (Data Streaming), reusable recipes, NetworkX task pipelines, AI Gateway, and Offline Scientific MCP.",
+      },
+      { property: "og:title", content: "Interactive Tutorials & Offline Scientific MCP Guides — AI Middleware" },
+      {
+        property: "og:description",
+        content:
+          "Learn CLI hardware-tier setup, Post-Quantum Vault, DataC/DataS pipelines, and offline scientific computing via MCP chat.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://aimiddleware.io/tutorials" },
+    ],
+    links: [{ rel: "canonical", href: "https://aimiddleware.io/tutorials" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "AI Middleware Operator Guides: Sovereign Pipelines & Offline Scientific MCP Chat",
+          description:
+            "7 interactive tutorials covering hardware-tier onboarding, DataC hygiene, DataS streaming, NetworkX pipelines, route hot-swapping, and air-gapped Scientific MCP.",
+          url: "https://aimiddleware.io/tutorials",
+        }),
       },
     ],
   }),
@@ -42,7 +64,7 @@ const CATEGORIES: Array<"All" | TutorialModule["category"]> = [
 
 function TutorialsPage() {
   const [category, setCategory] = useState<"All" | TutorialModule["category"]>("All");
-  const [activeId, setActiveId] = useState<string>(TUTORIAL_MODULES[0].id);
+  const [activeId, setActiveId] = useState<string>(TUTORIAL_MODULES[0]?.id ?? "");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
   const [visibleOutputs, setVisibleOutputs] = useState<Record<string, boolean>>({});
@@ -68,6 +90,10 @@ function TutorialsPage() {
     [completedSteps],
   );
   const progressPct = totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0;
+
+  if (!activeModule) {
+    return null;
+  }
 
   const handleCopy = async (key: string, command: string) => {
     try {
@@ -140,8 +166,9 @@ function TutorialsPage() {
                       cat === "All"
                         ? TUTORIAL_MODULES
                         : TUTORIAL_MODULES.filter((m) => m.category === cat);
-                    if (nextList.length > 0 && !nextList.some((m) => m.id === activeId)) {
-                      setActiveId(nextList[0].id);
+                    const firstNext = nextList[0];
+                    if (firstNext && !nextList.some((m) => m.id === activeId)) {
+                      setActiveId(firstNext.id);
                     }
                   }}
                   aria-pressed={selected}

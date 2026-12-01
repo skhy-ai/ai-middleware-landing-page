@@ -50,7 +50,7 @@ export const roleOptions = [
   "Something else",
 ] as const;
 
-export const WAITLIST_RECIPIENT_EMAIL = "babu@skhy.systems";
+export const WAITLIST_RECIPIENT_EMAIL = "contact@middleware.io";
 export const LAUNCH_DATE_LABEL = "Dev 7, 2026";
 
 export type WhatsAppContact = {
@@ -89,7 +89,7 @@ export const WHATSAPP_CONTACTS: readonly WhatsAppContact[] = [
   },
 ] as const;
 
-/** Builds a pre-filled mailto link directing waitlist submissions to babu@skhy.systems */
+/** Builds a pre-filled mailto link directing waitlist submissions to contact@middleware.io */
 export function buildWaitlistMailtoUrl(values: InterestFormValues): string {
   const subject = encodeURIComponent(`AI Middleware Waitlist - Dev 7 2026 (${values.email})`);
   const body = encodeURIComponent(

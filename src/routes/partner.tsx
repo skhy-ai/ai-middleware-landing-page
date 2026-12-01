@@ -652,10 +652,10 @@ export function PartnerProspectusPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-muted-foreground">Lead Architect:</span>
                     <a
-                      href="mailto:babu@skhy.systems"
+                      href="mailto:contact@middleware.io"
                       className="text-primary hover:underline font-bold"
                     >
-                      babu@skhy.systems
+                      contact@middleware.io
                     </a>
                   </div>
                   <div className="flex flex-col gap-1 pt-1">

@@ -39,6 +39,13 @@ export function Footer() {
                 {WAITLIST_RECIPIENT_EMAIL}
               </a>
             </div>
+            <div className="pt-3 text-xs text-muted-foreground space-y-0.5 leading-relaxed">
+              <p className="font-semibold text-foreground">SKAND TECHNOLOGIES SDN BHD</p>
+              <p>1-19-03, Menara Bangkok Bank, Laman Sentral Berjaya</p>
+              <p>No. 105, Jalan Ampang</p>
+              <p>50450 Kuala Lumpur, Malaysia</p>
+              <p className="font-mono text-[11px] pt-0.5">Reg: 202601038169 (1700264-U)</p>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -119,7 +126,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
-          <p>© 2026 AI Middleware / SKHY Systems. Licensed under AGPL-3.0.</p>
+          <p>© 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD (202601038169 / 1700264-U). Licensed under AGPL-3.0.</p>
           <p className="font-mono">v0.2.0 · Launching Dec 7, 2026</p>
         </div>
       </div>

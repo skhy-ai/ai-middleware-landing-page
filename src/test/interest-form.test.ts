@@ -11,7 +11,7 @@ import {
 
 describe("Express interest and waitlist form rules", () => {
   it("defines the correct waitlist recipient and launch date", () => {
-    expect(WAITLIST_RECIPIENT_EMAIL).toBe("babu@skhy.systems");
+    expect(WAITLIST_RECIPIENT_EMAIL).toBe("contact@middleware.io");
     expect(LAUNCH_DATE_LABEL).toBe("Dev 7, 2026");
   });
 
@@ -27,7 +27,7 @@ describe("Express interest and waitlist form rules", () => {
     }
   });
 
-  it("builds a pre-filled mailto URL targeting babu@skhy.systems with Dev 7 2026 in subject", () => {
+  it("builds a pre-filled mailto URL targeting contact@middleware.io with Dev 7 2026 in subject", () => {
     const url = buildWaitlistMailtoUrl({
       email: "engineer@company.com",
       name: "Alex Vance",
@@ -35,7 +35,7 @@ describe("Express interest and waitlist form rules", () => {
       useCase: "Orchestrate 22 task pipelines with Vidur",
     });
 
-    expect(url).toContain("mailto:babu@skhy.systems");
+    expect(url).toContain("mailto:contact@middleware.io");
     expect(url).toContain("Dev%207%202026");
     expect(url).toContain("engineer%40company.com");
     expect(url).toContain("Alex%20Vance");
