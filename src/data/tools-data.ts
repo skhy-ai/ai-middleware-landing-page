@@ -1,0 +1,138 @@
+export type SkillToolCategory = "CLI & Ops" | "Media & Demo" | "Scientific & Domain";
+
+export interface SkillToolItem {
+  slug: string;
+  name: string;
+  category: SkillToolCategory;
+  description: string;
+  tags: string[];
+  repoUrl: string;
+  skillPathUrl: string;
+  installCommand: string;
+}
+
+export const SKILLS_REPO_URL = "https://github.com/skhy-ai/ai-middleware-skills";
+
+export const SKILL_TOOLS: SkillToolItem[] = [
+  {
+    slug: "demo-video-creator",
+    name: "Demo Video Creator",
+    category: "Media & Demo",
+    description:
+      "Interactive demo video creator for CLI, Electron, and Web apps. Scans repos, runs live DOM analysis, captures real CLI logs, and records scrolling .webm demos with DOM error reports.",
+    tags: ["playwright", "video", "cli", "dom-audit"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/demo-video-creator`,
+    installCommand: "aimiddleware skills install demo-video-creator",
+  },
+  {
+    slug: "aimiddleware-setup-and-tiers",
+    name: "AI Middleware Setup & Tiers",
+    category: "CLI & Ops",
+    description:
+      "Detect local hardware tiers, toggle CPU-only OpenVINO auto-conversion, inspect Vidur/DataS/DataC/Orchestrator health, and configure hyperscaler CLIs.",
+    tags: ["cli", "hardware-tier", "openvino", "telemetry"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/aimiddleware-setup-and-tiers`,
+    installCommand: "aimiddleware skills install aimiddleware-setup-and-tiers",
+  },
+  {
+    slug: "aimiddleware-network-firewall",
+    name: "AI Middleware Network & Firewall",
+    category: "CLI & Ops",
+    description:
+      "Switch Vidur connectivity modes (air-gapped, model-download-only, online) and manage OS-native firewall rules across AI Middleware ports.",
+    tags: ["cli", "air-gapped", "firewall", "security"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/aimiddleware-network-firewall`,
+    installCommand: "aimiddleware skills install aimiddleware-network-firewall",
+  },
+  {
+    slug: "aimiddleware-vault-and-keys",
+    name: "AI Middleware Vault & Keys",
+    category: "CLI & Ops",
+    description:
+      "Seal, unlock, lock, and inspect the Hybrid Post-Quantum Vault and local provider credentials securely from the terminal.",
+    tags: ["cli", "post-quantum", "vault", "credentials"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/aimiddleware-vault-and-keys`,
+    installCommand: "aimiddleware skills install aimiddleware-vault-and-keys",
+  },
+  {
+    slug: "aimiddleware-recipes-and-data",
+    name: "AI Middleware Recipes & Data Planes",
+    category: "CLI & Ops",
+    description:
+      "Discover and run reusable DataC/DataS recipes, inspect NetworkX task pipeline DAGs, and manage custom tasks via aimiddleware.",
+    tags: ["cli", "recipes", "networkx", "datac-datas"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/aimiddleware-recipes-and-data`,
+    installCommand: "aimiddleware skills install aimiddleware-recipes-and-data",
+  },
+  {
+    slug: "aimiddleware-hub-chat-mcp",
+    name: "AI Middleware Hub Chat & MCP",
+    category: "CLI & Ops",
+    description:
+      "Run Intelligence Hub chat sessions, attach agentic skills, manage MCP tool servers, and install skills directly from skhy-ai/ai-middleware-skills.",
+    tags: ["cli", "chat", "mcp", "skills"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/aimiddleware-hub-chat-mcp`,
+    installCommand: "aimiddleware skills install aimiddleware-hub-chat-mcp",
+  },
+  {
+    slug: "scientific-drug-discovery",
+    name: "Scientific Drug Discovery (QSAR)",
+    category: "Scientific & Domain",
+    description:
+      "Molecular QSAR modeling, SMILES validation, Lipinski/ADMET descriptor screening, and candidate ranking via AI Middleware.",
+    tags: ["scientific", "qsar", "rdkit", "admet"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/scientific-drug-discovery`,
+    installCommand: "aimiddleware skills install scientific-drug-discovery",
+  },
+  {
+    slug: "scientific-deep-research",
+    name: "Scientific Deep Research",
+    category: "Scientific & Domain",
+    description:
+      "Autonomous multi-source scientific literature synthesis, citation verification, and structured hypothesis generation.",
+    tags: ["scientific", "literature", "citations", "research"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/scientific-deep-research`,
+    installCommand: "aimiddleware skills install scientific-deep-research",
+  },
+  {
+    slug: "scientific-orbital-mechanics",
+    name: "Scientific Orbital Mechanics",
+    category: "Scientific & Domain",
+    description:
+      "Astrodynamics, orbital trajectory propagation, Hohmann transfer delta-v budgeting, and satellite pass analysis.",
+    tags: ["scientific", "aerospace", "poliastro", "orbits"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/scientific-orbital-mechanics`,
+    installCommand: "aimiddleware skills install scientific-orbital-mechanics",
+  },
+  {
+    slug: "scientific-aerodynamics-cfd",
+    name: "Scientific Aerodynamics & CFD",
+    category: "Scientific & Domain",
+    description:
+      "Aerodynamic lift/drag polar sweeps, compressible flow regime checks, and SU2 solver optimization workflows.",
+    tags: ["scientific", "cfd", "su2", "aerodynamics"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/scientific-aerodynamics-cfd`,
+    installCommand: "aimiddleware skills install scientific-aerodynamics-cfd",
+  },
+  {
+    slug: "spatial-sensor-fusion",
+    name: "Spatial Vision & Sensor Fusion",
+    category: "Scientific & Domain",
+    description:
+      "Edge computer vision (YOLO) and multi-sensor physical fusion (RF, acoustic, radar, EO/IR) for real-time threat awareness.",
+    tags: ["spatial", "sensor-fusion", "yolo", "sapient"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/spatial-sensor-fusion`,
+    installCommand: "aimiddleware skills install spatial-sensor-fusion",
+  },
+];

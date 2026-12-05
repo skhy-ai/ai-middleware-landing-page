@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TutorialsRouteImport } from './routes/tutorials'
 import { Route as CaseStudiesSkhyTamRouteImport } from './routes/case-studies.skhy-tam'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const PartnerRoute = PartnerRouteImport.update({
   id: '/partner',
   path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TutorialsRoute = TutorialsRouteImport.update({
@@ -38,12 +44,14 @@ const CaseStudiesSkhyTamRoute = CaseStudiesSkhyTamRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
   '/case-studies/skhy-tam': typeof CaseStudiesSkhyTamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
   '/case-studies/skhy-tam': typeof CaseStudiesSkhyTamRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
   '/case-studies/skhy-tam': typeof CaseStudiesSkhyTamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/partner' | '/tutorials' | '/case-studies/skhy-tam'
+  fullPaths:
+    '/' | '/partner' | '/tools' | '/tutorials' | '/case-studies/skhy-tam'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/partner' | '/tutorials' | '/case-studies/skhy-tam'
-  id: '__root__' | '/' | '/partner' | '/tutorials' | '/case-studies/skhy-tam'
+  to: '/' | '/partner' | '/tools' | '/tutorials' | '/case-studies/skhy-tam'
+  id:
+    | '__root__'
+    | '/'
+    | '/partner'
+    | '/tools'
+    | '/tutorials'
+    | '/case-studies/skhy-tam'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PartnerRoute: typeof PartnerRoute
+  ToolsRoute: typeof ToolsRoute
   TutorialsRoute: typeof TutorialsRoute
   CaseStudiesSkhyTamRoute: typeof CaseStudiesSkhyTamRoute
 }
@@ -83,6 +100,13 @@ declare module '@tanstack/react-router' {
       path: '/partner'
       fullPath: '/partner'
       preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tutorials': {
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PartnerRoute: PartnerRoute,
+  ToolsRoute: ToolsRoute,
   TutorialsRoute: TutorialsRoute,
   CaseStudiesSkhyTamRoute: CaseStudiesSkhyTamRoute,
 }

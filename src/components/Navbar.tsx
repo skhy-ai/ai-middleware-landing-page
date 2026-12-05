@@ -48,7 +48,13 @@ export function Navbar() {
           >
             Tutorials
           </Link>
-          </div>
+          <Link
+            to="/tools"
+            className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
+          >
+            Tools
+          </Link>
+        </div>
 
         <div className="hidden md:flex items-center gap-3">
           <a
@@ -101,6 +107,13 @@ export function Navbar() {
             className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
           >
             Tutorials
+          </Link>
+          <Link
+            to="/tools"
+            onClick={() => setMobileOpen(false)}
+            className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
+          >
+            Tools
           </Link>
           <div className="pt-2 flex gap-2">
             <a

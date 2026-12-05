@@ -194,14 +194,22 @@ export function InstallersSection() {
                         : "border-border bg-background hover:bg-muted/50"
                     }`}
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary shrink-0">
-                        <TierIcon className="h-3.5 w-3.5" />
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-foreground">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary shrink-0">
+                          <TierIcon className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="truncate">{tier.name}</span>
+                      </div>
+                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                        {tier.sizingBadge}
                       </span>
-                      <span>{tier.name}</span>
                     </div>
-                    <p className="mt-1.5 text-[11px] text-muted-foreground line-clamp-2">
+                    <p className="mt-1.5 text-[11px] text-muted-foreground line-clamp-1">
                       {tier.hardwareTarget}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[10px] text-primary/90 line-clamp-1">
+                      {tier.engines}
                     </p>
                   </button>
                 );
@@ -212,7 +220,7 @@ export function InstallersSection() {
           {/* Active Tier Download Actions */}
           <div className="rounded-xl border border-primary/25 bg-secondary/40 p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
                   <OsIcon osKey={selectedOs} className="h-4 w-4" />
                   <span>
@@ -220,6 +228,17 @@ export function InstallersSection() {
                   </span>
                 </h3>
                 <p className="text-xs text-muted-foreground">{activeTier.engines}</p>
+                <div className="flex flex-wrap gap-1.5 pt-0.5 font-mono text-[10px] text-muted-foreground">
+                  <span className="rounded border border-border bg-background px-2 py-0.5">
+                    Firewall: model-download-only (1919, 8000–8003, 8088)
+                  </span>
+                  <span className="rounded border border-border bg-background px-2 py-0.5">
+                    Cloud CLIs:{" "}
+                    {activeTier.cloudCliDefault === "optional"
+                      ? "opt-in (aws/gcp/azure/do)"
+                      : `${activeTier.cloudCliDefault} (pre-selected)`}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -227,13 +246,13 @@ export function InstallersSection() {
               {selectedOs === "windows" ? (
                 <>
                   <a
-                    href={activeTier.windowsExe}
+                    href={activeTier.windowsWizard}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    <span>Download Standalone .exe</span>
+                    <span>Download Setup Wizard (.exe)</span>
                     <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
