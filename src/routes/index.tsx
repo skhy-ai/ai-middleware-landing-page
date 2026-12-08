@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download, ShieldCheck, Cpu, BookOpen } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { ProblemSolutionSection } from "@/components/ProblemSolutionSection";
 import { HotSwapShowcaseSection } from "@/components/HotSwapShowcaseSection";
 import { CliDemoSection } from "@/components/CliDemoSection";
 import { NeedSection } from "@/components/NeedSection";
@@ -160,6 +161,7 @@ function Index() {
           </div>
         </section>
 
+        <ProblemSolutionSection />
         <HotSwapShowcaseSection />
         <CliDemoSection />
         <InstallersSection />
