@@ -83,7 +83,7 @@ export function ProblemSolutionSection() {
         </Link>
       </div>
 
-      <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-card">
+      <ul className="mt-6 divide-y divide-border rounded-none border border-border bg-card">
         {PROBLEM_SOLUTIONS.map((item) => {
           const Icon = item.icon;
           return (
@@ -92,7 +92,7 @@ export function ProblemSolutionSection() {
               className="grid gap-3 p-4 sm:p-5 md:grid-cols-[11rem_1fr_auto_1fr_auto] md:items-center md:gap-4"
             >
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-noneg bg-primary/10 text-primary">
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="font-mono text-xs font-semibold text-foreground">

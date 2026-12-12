@@ -41,7 +41,7 @@ export function NeedSection() {
 
       {/* 3 Core Control Pillars */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <div className="overflow-hidden rounded-xl border border-border bg-secondary/50 flex flex-col">
+        <div className="overflow-hidden rounded-none border border-border bg-secondary/50 flex flex-col">
           <img
             src="/images/need-data-hygiene.jpg"
             alt="Zero-Egress Data Hygiene and Post-Quantum Vault isolation"
@@ -59,7 +59,7 @@ export function NeedSection() {
             </p>
           </div>
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-secondary/50 flex flex-col">
+        <div className="overflow-hidden rounded-none border border-border bg-secondary/50 flex flex-col">
           <img
             src="/images/need-sovereign-routing.jpg"
             alt="Sovereign Inference Routing across local GPUs, Apple MLX, CPU, and private VPC"
@@ -77,7 +77,7 @@ export function NeedSection() {
             </p>
           </div>
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-secondary/50 flex flex-col">
+        <div className="overflow-hidden rounded-none border border-border bg-secondary/50 flex flex-col">
           <img
             src="/images/need-hitl-audit.jpg"
             alt="Deterministic Long-Horizon DAG Audit and Human-In-The-Loop approvals"
@@ -105,7 +105,7 @@ export function NeedSection() {
           return (
             <article
               key={ind.id}
-              className={`flex flex-col justify-between rounded-xl border p-6 transition-colors ${
+              className={`flex flex-col justify-between rounded-none border p-6 transition-colors ${
                 isHealthcare
                   ? "border-primary/40 bg-accent/40 shadow-xs"
                   : "border-border bg-card hover:border-primary/30"
@@ -113,10 +113,10 @@ export function NeedSection() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-noneg bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  <span className="rounded-none border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                     {ind.recipeId}
                   </span>
                 </div>
@@ -140,7 +140,7 @@ export function NeedSection() {
                   {ind.domains.map((d) => (
                     <span
                       key={d}
-                      className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground"
+                      className="rounded-none bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground"
                     >
                       {d}
                     </span>

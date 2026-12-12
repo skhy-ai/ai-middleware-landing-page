@@ -104,7 +104,7 @@ export function InstallersSection() {
             <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
               Performance-Optimized OS &amp; Tier Installers
             </h2>
-            <span className="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            <span className="inline-flex items-center rounded-none border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
               Standalone CLI · Beta
             </span>
           </div>
@@ -112,21 +112,21 @@ export function InstallersSection() {
             Engineered for peak throughput across{" "}
             <strong className="font-semibold text-foreground">Windows, Linux, and macOS</strong>.
             Each installer links directly to{" "}
-            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none">
               downloads/cli
             </code>{" "}
             and{" "}
-            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none">
               downloads/dist
             </code>{" "}
             and bundles only the native acceleration your hardware needs—OpenVINO, FreeToken MoE,
             Apple MLX, or vLLM—with zero dependency bloat.
           </p>
           <div className="flex flex-wrap gap-2 pt-1 text-xs font-mono text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-border bg-card px-2.5 py-1">
               <Gauge className="h-3.5 w-3.5 text-primary" /> OS-Native Acceleration
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-border bg-card px-2.5 py-1">
               <Zap className="h-3.5 w-3.5 text-primary" /> Zero-Bloat Tier Bundles
             </span>
           </div>
@@ -135,7 +135,7 @@ export function InstallersSection() {
         <a
           href={WHEEL_DOWNLOAD_URL}
           download
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
+          className="inline-flex items-center gap-2 rounded-noneg border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
         >
           <Package className="h-4 w-4 text-primary" />
           <span>Download Wheel (.whl · v0.2.0)</span>
@@ -144,7 +144,7 @@ export function InstallersSection() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         {/* Left: OS + Tier Selector */}
-        <div className="lg:col-span-7 space-y-6 rounded-xl border border-border bg-card p-6">
+        <div className="lg:col-span-7 space-y-6 rounded-none border border-border bg-card p-6">
           <div>
             <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
               1. Select Operating System
@@ -156,7 +156,7 @@ export function InstallersSection() {
                   type="button"
                   onClick={() => handleSelectOs(osKey)}
                   aria-pressed={selectedOs === osKey}
-                  className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-noneg border px-3 py-2.5 text-xs font-semibold transition-colors ${
                     selectedOs === osKey
                       ? "border-primary bg-accent text-accent-foreground"
                       : "border-border bg-background text-muted-foreground hover:text-foreground"
@@ -188,7 +188,7 @@ export function InstallersSection() {
                     type="button"
                     onClick={() => setSelectedTierId(tier.id)}
                     aria-pressed={active}
-                    className={`text-left rounded-lg border p-3 transition-colors ${
+                    className={`text-left rounded-noneg border p-3 transition-colors ${
                       active
                         ? "border-primary bg-accent/60 ring-1 ring-primary"
                         : "border-border bg-background hover:bg-muted/50"
@@ -196,12 +196,12 @@ export function InstallersSection() {
                   >
                     <div className="flex items-center justify-between gap-2 text-xs font-semibold text-foreground">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary shrink-0">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-none bg-primary/10 text-primary shrink-0">
                           <TierIcon className="h-3.5 w-3.5" />
                         </span>
                         <span className="truncate">{tier.name}</span>
                       </div>
-                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+                      <span className="shrink-0 rounded-none bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                         {tier.sizingBadge}
                       </span>
                     </div>
@@ -218,7 +218,7 @@ export function InstallersSection() {
           </div>
 
           {/* Active Tier Download Actions */}
-          <div className="rounded-xl border border-primary/25 bg-secondary/40 p-4 space-y-4">
+          <div className="rounded-none border border-primary/25 bg-secondary/40 p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-1">
                 <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2">
@@ -229,10 +229,10 @@ export function InstallersSection() {
                 </h3>
                 <p className="text-xs text-muted-foreground">{activeTier.engines}</p>
                 <div className="flex flex-wrap gap-1.5 pt-0.5 font-mono text-[10px] text-muted-foreground">
-                  <span className="rounded border border-border bg-background px-2 py-0.5">
+                  <span className="rounded-none border border-border bg-background px-2 py-0.5">
                     Firewall: model-download-only (1919, 8000–8003, 8088)
                   </span>
-                  <span className="rounded border border-border bg-background px-2 py-0.5">
+                  <span className="rounded-none border border-border bg-background px-2 py-0.5">
                     Cloud CLIs:{" "}
                     {activeTier.cloudCliDefault === "optional"
                       ? "opt-in (aws/gcp/azure/do)"
@@ -249,18 +249,18 @@ export function InstallersSection() {
                     href={activeTier.windowsWizard}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Setup Wizard (.exe)</span>
-                    <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                    <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
                   </a>
                   <a
                     href={activeTier.windowsBat}
                     download
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Tier .bat Installer</span>
@@ -272,11 +272,11 @@ export function InstallersSection() {
                     href={activeTier.macosPkg}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download macOS Installer (.pkg)</span>
-                    <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                    <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
                   </a>
@@ -284,7 +284,7 @@ export function InstallersSection() {
                     href={activeTier.macosBin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Standalone Binary (arm64)</span>
@@ -292,7 +292,7 @@ export function InstallersSection() {
                   <a
                     href={activeTier.unixSh}
                     download
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Fallback .sh Script</span>
@@ -304,11 +304,11 @@ export function InstallersSection() {
                     href={activeTier.linuxBin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Standalone Binary (x86_64)</span>
-                    <span className="rounded bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                    <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
                   </a>
@@ -316,7 +316,7 @@ export function InstallersSection() {
                     href={activeTier.linuxDeb}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Package (.deb)</span>
@@ -325,7 +325,7 @@ export function InstallersSection() {
                     href={activeTier.linuxTar}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Archive (.tar.gz)</span>
@@ -333,7 +333,7 @@ export function InstallersSection() {
                   <a
                     href={activeTier.unixSh}
                     download
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Fallback .sh Script</span>
@@ -342,7 +342,7 @@ export function InstallersSection() {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100">
+            <div className="flex items-center justify-between gap-2 rounded-noneg bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100">
               <code className="truncate">
                 python setup_installer.py --cli-only {activeTier.cliFlag}
               </code>
@@ -352,7 +352,7 @@ export function InstallersSection() {
                   copyCommand(`python setup_installer.py --cli-only ${activeTier.cliFlag}`)
                 }
                 aria-label="Copy installer command"
-                className="shrink-0 rounded p-1 text-slate-400 hover:text-white"
+                className="shrink-0 rounded-none p-1 text-slate-400 hover:text-white"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -366,9 +366,9 @@ export function InstallersSection() {
         </div>
 
         {/* Right: Compact Tutorials Preview Card */}
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-border bg-card p-6 space-y-6">
+        <div className="lg:col-span-5 flex flex-col justify-between rounded-none border border-border bg-card p-6 space-y-6">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+            <div className="inline-flex items-center gap-2 rounded-none bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
               <BookOpen className="h-3.5 w-3.5" />
               <span>Step-by-Step Tutorials</span>
             </div>
@@ -384,7 +384,7 @@ export function InstallersSection() {
               {TUTORIAL_MODULES.map((mod) => (
                 <li
                   key={mod.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-border bg-secondary/40 px-3.5 py-2"
+                  className="flex items-center justify-between gap-2 rounded-noneg border border-border bg-secondary/40 px-3.5 py-2"
                 >
                   <div className="truncate">
                     <span className="font-mono font-bold text-primary mr-2">{mod.number}</span>
@@ -400,7 +400,7 @@ export function InstallersSection() {
 
           <Link
             to="/tutorials"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-noneg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
           >
             <span>Open Interactive Tutorials</span>
             <ArrowRight className="h-4 w-4" />

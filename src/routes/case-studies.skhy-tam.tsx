@@ -103,7 +103,7 @@ function SkhyTamCaseStudyPage() {
               href={SKHY_TAM_CASE_STUDY.sourcePortalUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground hover:bg-muted"
             >
               <span>Launch skhytam.netlify.app</span>
               <ExternalLink className="h-3.5 w-3.5 text-primary" />
@@ -112,7 +112,7 @@ function SkhyTamCaseStudyPage() {
 
           <div className="grid gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">
+              <div className="inline-flex items-center gap-2.5 rounded-none border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">
                 <ShieldAlert className="h-4 w-4" />
                 <span>PRODUCTION CASE STUDY · DEFENSE &amp; PERIMETER C2</span>
               </div>
@@ -124,7 +124,7 @@ function SkhyTamCaseStudyPage() {
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
-                  className="h-12 w-12 rounded-lg border border-border object-cover shadow-sm shrink-0"
+                  className="h-12 w-12 rounded-noneg border border-border object-cover shadow-sm shrink-0"
                 />
                 <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
                   {SKHY_TAM_CASE_STUDY.title}
@@ -140,7 +140,7 @@ function SkhyTamCaseStudyPage() {
               </p>
 
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="rounded-lg border border-border bg-card p-3">
+                <div className="rounded-noneg border border-border bg-card p-3">
                   <span className="font-mono text-[10px] uppercase text-muted-foreground block">
                     Detection Domains
                   </span>
@@ -148,7 +148,7 @@ function SkhyTamCaseStudyPage() {
                     Acoustic + RF + EO
                   </span>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-3">
+                <div className="rounded-noneg border border-border bg-card p-3">
                   <span className="font-mono text-[10px] uppercase text-muted-foreground block">
                     Hot-Swap Downtime
                   </span>
@@ -156,7 +156,7 @@ function SkhyTamCaseStudyPage() {
                     0 ms (Atomic)
                   </span>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-3">
+                <div className="rounded-noneg border border-border bg-card p-3">
                   <span className="font-mono text-[10px] uppercase text-muted-foreground block">
                     Field Isolation
                   </span>
@@ -169,7 +169,7 @@ function SkhyTamCaseStudyPage() {
 
             {/* Embedded SKHY SIGNAL Introduction YouTube Video */}
             <div className="lg:col-span-6 space-y-2">
-              <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-slate-950 shadow-lg">
+              <div className="aspect-video w-full overflow-hidden rounded-none border border-border bg-slate-950 shadow-lg">
                 <iframe
                   className="h-full w-full"
                   src={SKHY_TAM_CASE_STUDY.youtubeEmbedUrl}
@@ -195,7 +195,7 @@ function SkhyTamCaseStudyPage() {
         </section>
 
         {/* Section 2: Interactive Host-Swap Inside Threat Awareness Manager */}
-        <section className="rounded-2xl border border-primary/25 bg-card p-6 sm:p-8 space-y-6">
+        <section className="rounded-none border border-primary/25 bg-card p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
@@ -207,10 +207,10 @@ function SkhyTamCaseStudyPage() {
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Inside SKHY Threat Awareness Manager, the C2 UI configures a single{" "}
-                <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+                <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none">
                   vidurEndpoint
                 </code>{" "}
-                (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">http://localhost:8000</code>). Switch deployment profiles below to inspect how TAM shifts models without touching a line of Leaflet map or sensor fusion code.
+                (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none">http://localhost:8000</code>). Switch deployment profiles below to inspect how TAM shifts models without touching a line of Leaflet map or sensor fusion code.
               </p>
             </div>
           </div>
@@ -223,7 +223,7 @@ function SkhyTamCaseStudyPage() {
                   key={prof.id}
                   type="button"
                   onClick={() => setSelectedProfileId(prof.id)}
-                  className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
+                  className={`rounded-noneg border px-4 py-2 text-xs font-semibold transition-colors ${
                     active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -237,7 +237,7 @@ function SkhyTamCaseStudyPage() {
 
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Frozen Task Endpoints Table */}
-            <div className="lg:col-span-6 rounded-xl border border-slate-800 bg-slate-950 p-5 text-slate-100 space-y-3">
+            <div className="lg:col-span-6 rounded-none border border-slate-800 bg-slate-950 p-5 text-slate-100 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <span className="font-mono text-xs font-bold text-emerald-400 flex items-center gap-1.5">
                   <Lock className="h-3.5 w-3.5" /> Frozen TAM Task APIs (Unchanged)
@@ -248,7 +248,7 @@ function SkhyTamCaseStudyPage() {
                 {SKHY_TAM_CASE_STUDY.taskContracts.map((tc) => (
                   <div
                     key={tc.task}
-                    className="rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-2 flex flex-col gap-0.5"
+                    className="rounded-noneg bg-slate-900/90 border border-slate-800 px-3 py-2 flex flex-col gap-0.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-emerald-400 font-semibold">{tc.task}</span>
@@ -261,7 +261,7 @@ function SkhyTamCaseStudyPage() {
             </div>
 
             {/* Active Target Telemetry + CLI Swap */}
-            <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-border bg-secondary/40 p-5 space-y-4">
+            <div className="lg:col-span-6 flex flex-col justify-between rounded-none border border-border bg-secondary/40 p-5 space-y-4">
               <div className="space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between border-b border-border pb-2">
                   <span className="font-bold text-primary uppercase">Active Runtime Target</span>
@@ -293,7 +293,7 @@ function SkhyTamCaseStudyPage() {
                 </div>
               </div>
 
-              <div className="rounded-lg bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
+              <div className="rounded-noneg bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span className="flex items-center gap-1.5">
                     <Terminal className="h-3 w-3 text-primary" /> Execute in Field Terminal
@@ -323,7 +323,7 @@ function SkhyTamCaseStudyPage() {
             {SKHY_TAM_CASE_STUDY.sensors.map((sensor) => (
               <article
                 key={sensor.id}
-                className="flex flex-col rounded-xl border border-border bg-card overflow-hidden shadow-sm"
+                className="flex flex-col rounded-none border border-border bg-card overflow-hidden shadow-sm"
               >
                 <div className="aspect-[4/3] bg-slate-950 overflow-hidden flex items-center justify-center p-3">
                   <img
@@ -339,7 +339,7 @@ function SkhyTamCaseStudyPage() {
                 </div>
                 <div className="flex-1 p-5 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent-foreground">
+                    <span className="inline-flex items-center gap-1 rounded-none bg-accent px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent-foreground">
                       <Cpu className="h-3 w-3 text-primary" /> {sensor.category}
                     </span>
                     <h3 className="font-display text-lg font-bold text-foreground">{sensor.name}</h3>
@@ -349,7 +349,7 @@ function SkhyTamCaseStudyPage() {
                   <div className="space-y-2 pt-3 border-t border-border">
                     <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
                       {sensor.rangeSpecs.map((spec) => (
-                        <div key={spec.label} className="rounded bg-secondary/60 px-2 py-1">
+                        <div key={spec.label} className="rounded-none bg-secondary/60 px-2 py-1">
                           <span className="block text-[9px] text-muted-foreground uppercase">
                             {spec.label}
                           </span>
@@ -368,7 +368,7 @@ function SkhyTamCaseStudyPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="rounded-xl border border-border bg-secondary/40 p-6 flex flex-wrap items-center justify-between gap-4">
+        <section className="rounded-none border border-border bg-secondary/40 p-6 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="font-display text-xl font-bold">
               Deploy the same Hot-Swap Control Plane in your stack
@@ -380,13 +380,13 @@ function SkhyTamCaseStudyPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/tutorials"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-noneg border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               <span>Interactive Tutorials</span>
             </Link>
             <a
               href="/#installers"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
             >
               <span>Get Tiered Installers</span>
               <ArrowRight className="h-3.5 w-3.5" />

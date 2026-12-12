@@ -80,7 +80,7 @@ function ToolsPage() {
 
       <main className="flex-1 mx-auto w-full max-w-6xl px-6 py-14 space-y-10">
         <section className="space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
+          <div className="inline-flex items-center gap-2 rounded-none border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Wrench className="h-3.5 w-3.5" />
             <span>skhy-ai/ai-middleware-skills · {SKILL_TOOLS.length} skills</span>
           </div>
@@ -93,16 +93,16 @@ function ToolsPage() {
               <p className="text-sm sm:text-base text-muted-foreground">
                 All {SKILL_TOOLS.length} separately published skills built by SKHY — AI Middleware
                 CLI operator skills, the 10-skill{" "}
-                <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
+                <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   arch-graph-suite
                 </code>{" "}
                 (graph-first planning, code review &amp; E2E bridge),{" "}
-                <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
+                <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   demo-video-creator
                 </code>
                 , web/security/eval packs, and scientific/domain skills. Install any tool straight
                 from the repo using{" "}
-                <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
+                <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   aimiddleware skills install &lt;skill-name&gt;
                 </code>
                 .
@@ -114,14 +114,14 @@ function ToolsPage() {
                 href={SKILLS_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+                className="inline-flex items-center gap-2 rounded-noneg border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
               >
                 <span>View Skills Repo</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <a
                 href="/#installers"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <span>Install AI Middleware CLI</span>
               </a>
@@ -140,7 +140,7 @@ function ToolsPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat)}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "bg-primary text-primary-foreground"
                       : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -160,13 +160,13 @@ function ToolsPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search skills, tags, CLI..."
               aria-label="Search skills"
-              className="w-full rounded-lg border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+              className="w-full rounded-noneg border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
           </div>
         </section>
 
         {filteredTools.length === 0 ? (
-          <div className="rounded-xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+          <div className="rounded-none border border-border bg-card p-10 text-center text-sm text-muted-foreground">
             No skills match your current filter. Try clearing the search or switching categories.
           </div>
         ) : (
@@ -176,11 +176,11 @@ function ToolsPage() {
               return (
                 <article
                   key={tool.slug}
-                  className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-primary/50"
+                  className="flex flex-col justify-between rounded-none border border-border bg-card p-6 shadow-sm transition-colors hover:border-primary/50"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-md bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+                      <span className="rounded-none bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
                         {tool.category}
                       </span>
                       <a
@@ -208,7 +208,7 @@ function ToolsPage() {
                       {tool.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded border border-border/80 bg-muted/50 px-2 py-0.5 text-[11px] font-mono text-muted-foreground"
+                          className="rounded-none border border-border/80 bg-muted/50 px-2 py-0.5 text-[11px] font-mono text-muted-foreground"
                         >
                           #{tag}
                         </span>
@@ -223,7 +223,7 @@ function ToolsPage() {
                         Install via AI Middleware CLI
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2">
+                    <div className="flex items-center justify-between gap-2 rounded-noneg border border-border bg-background px-3 py-2">
                       <code className="truncate text-[11px] font-mono text-foreground">
                         {tool.installCommand}
                       </code>
@@ -231,7 +231,7 @@ function ToolsPage() {
                         type="button"
                         onClick={() => handleCopy(tool.slug, tool.installCommand)}
                         aria-label={`Copy install command for ${tool.name}`}
-                        className="shrink-0 inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-[11px] font-semibold text-foreground transition-colors hover:bg-muted"
+                        className="shrink-0 inline-flex items-center gap-1 rounded-none border border-border px-2 py-1 text-[11px] font-semibold text-foreground transition-colors hover:bg-muted"
                       >
                         {isCopied ? (
                           <>

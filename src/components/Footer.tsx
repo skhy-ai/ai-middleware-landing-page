@@ -120,7 +120,7 @@ export function Footer() {
                     href={c.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-50/70 px-3 py-1.5 text-xs text-emerald-950 transition-colors hover:bg-emerald-100/80"
+                    className="inline-flex items-center gap-2 rounded-noneg border border-emerald-500/25 bg-emerald-50/70 px-3 py-1.5 text-xs text-emerald-950 transition-colors hover:bg-emerald-100/80"
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                     <span>{c.flag}</span>

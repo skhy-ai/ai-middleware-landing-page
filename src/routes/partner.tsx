@@ -73,14 +73,14 @@ export function PartnerProspectusPage() {
               <span className="text-primary">◆</span> AI Middleware
             </Link>
             <span className="text-muted-foreground text-xs font-mono hidden sm:inline">/</span>
-            <span className="rounded-full bg-primary/10 border border-primary/30 px-2.5 py-0.5 font-mono text-xs font-semibold text-primary">
+            <span className="rounded-none bg-primary/10 border border-primary/30 px-2.5 py-0.5 font-mono text-xs font-semibold text-primary">
               PARTNER PROSPECTUS
             </span>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
             {/* WhatsApp to connect */}
-            <div className="hidden md:flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50/80 px-3 py-1 text-xs text-emerald-950">
+            <div className="hidden md:flex items-center gap-2 rounded-none border border-emerald-500/30 bg-emerald-50/80 px-3 py-1 text-xs text-emerald-950">
               <WhatsAppIcon className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
               <span className="font-semibold text-emerald-800">WhatsApp:</span>
               {WHATSAPP_CONTACTS.map((c, i) => (
@@ -101,7 +101,7 @@ export function PartnerProspectusPage() {
 
             <button
               onClick={handlePrint}
-              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground shadow-sm hover:opacity-90 active:scale-95 transition-all"
+              className="flex items-center gap-2 rounded-noneg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground shadow-sm hover:opacity-90 active:scale-95 transition-all"
               title="Print or export as PDF (exact 2-page document)"
             >
               <Printer size={15} />
@@ -118,12 +118,12 @@ export function PartnerProspectusPage() {
            ========================================================================= */}
         <section
           id="page-1"
-          className="prospectus-page relative mb-12 rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-2xl overflow-hidden"
+          className="prospectus-page relative mb-12 rounded-none border border-border bg-card p-8 sm:p-12 shadow-2xl overflow-hidden"
         >
           {/* Subtle Top Watermark / Status Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-5 mb-8">
             <div className="flex items-center gap-2.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-block h-3 w-3 rounded-none bg-emerald-500 animate-pulse" />
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
                 SOVEREIGN DEFENSE & INDUSTRIAL AI MIDDLEWARE · EXECUTIVE PROSPECTUS
               </span>
@@ -137,7 +137,7 @@ export function PartnerProspectusPage() {
 
           {/* Hero Banner Header */}
           <div className="mb-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-medium text-primary mb-3">
+            <div className="inline-flex items-center gap-2 rounded-none border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-medium text-primary mb-3">
               <ShieldCheck size={14} /> Mission-Critical Edge Computing · Air-Gapped Autonomy ·
               Zero-Leakage DLP
             </div>
@@ -154,7 +154,7 @@ export function PartnerProspectusPage() {
 
           {/* Key Operational Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
-            <div className="rounded-xl border border-border bg-background/80 p-3.5">
+            <div className="rounded-none border border-border bg-background/80 p-3.5">
               <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-primary">
                 &lt; 3.0ms
               </span>
@@ -162,7 +162,7 @@ export function PartnerProspectusPage() {
                 Local Dispatch Overhead
               </span>
             </div>
-            <div className="rounded-xl border border-border bg-background/80 p-3.5">
+            <div className="rounded-none border border-border bg-background/80 p-3.5">
               <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400">
                 100%
               </span>
@@ -170,7 +170,7 @@ export function PartnerProspectusPage() {
                 Air-Gapped Local Execution
               </span>
             </div>
-            <div className="rounded-xl border border-border bg-background/80 p-3.5">
+            <div className="rounded-none border border-border bg-background/80 p-3.5">
               <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-indigo-400">
                 22 Domains
               </span>
@@ -178,7 +178,7 @@ export function PartnerProspectusPage() {
                 6 Industrial Task Clusters
               </span>
             </div>
-            <div className="rounded-xl border border-border bg-background/80 p-3.5">
+            <div className="rounded-none border border-border bg-background/80 p-3.5">
               <span className="block font-mono text-2xl sm:text-3xl font-extrabold text-amber-400">
                 Zero Leak
               </span>
@@ -202,16 +202,16 @@ export function PartnerProspectusPage() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               {/* Vidur */}
-              <div className="rounded-xl border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-primary/40 transition-colors">
+              <div className="rounded-none border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-primary/40 transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+                      <div className="p-1.5 rounded-noneg bg-cyan-500/10 text-cyan-400">
                         <Cpu size={18} />
                       </div>
                       <h3 className="font-bold text-base">Vidur AI Gateway</h3>
                     </div>
-                    <span className="font-mono text-xs px-2 py-0.5 rounded border border-cyan-500/30 text-cyan-400 bg-cyan-500/5">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded-none border border-cyan-500/30 text-cyan-400 bg-cyan-500/5">
                       Port :8000
                     </span>
                   </div>
@@ -231,16 +231,16 @@ export function PartnerProspectusPage() {
               </div>
 
               {/* DataC */}
-              <div className="rounded-xl border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
+              <div className="rounded-none border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                      <div className="p-1.5 rounded-noneg bg-emerald-500/10 text-emerald-400">
                         <ShieldCheck size={18} />
                       </div>
                       <h3 className="font-bold text-base">DataC Acquisition & Hygiene</h3>
                     </div>
-                    <span className="font-mono text-xs px-2 py-0.5 rounded border border-emerald-500/30 text-emerald-400 bg-emerald-500/5">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded-none border border-emerald-500/30 text-emerald-400 bg-emerald-500/5">
                       Port :8002
                     </span>
                   </div>
@@ -260,16 +260,16 @@ export function PartnerProspectusPage() {
               </div>
 
               {/* DataS */}
-              <div className="rounded-xl border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-purple-500/40 transition-colors">
+              <div className="rounded-none border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-purple-500/40 transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-400">
+                      <div className="p-1.5 rounded-noneg bg-purple-500/10 text-purple-400">
                         <Radio size={18} />
                       </div>
                       <h3 className="font-bold text-base">DataS Streaming Telemetry</h3>
                     </div>
-                    <span className="font-mono text-xs px-2 py-0.5 rounded border border-purple-500/30 text-purple-400 bg-purple-500/5">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded-none border border-purple-500/30 text-purple-400 bg-purple-500/5">
                       Port :8001
                     </span>
                   </div>
@@ -289,16 +289,16 @@ export function PartnerProspectusPage() {
               </div>
 
               {/* Orchestrator */}
-              <div className="rounded-xl border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-amber-500/40 transition-colors">
+              <div className="rounded-none border border-border bg-background/70 p-5 flex flex-col justify-between hover:border-amber-500/40 transition-colors">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-400">
+                      <div className="p-1.5 rounded-noneg bg-amber-500/10 text-amber-400">
                         <Brain size={18} />
                       </div>
                       <h3 className="font-bold text-base">aimiddleware Orchestrator</h3>
                     </div>
-                    <span className="font-mono text-xs px-2 py-0.5 rounded border border-amber-500/30 text-amber-400 bg-amber-500/5">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded-none border border-amber-500/30 text-amber-400 bg-amber-500/5">
                       Port :8003
                     </span>
                   </div>
@@ -326,7 +326,7 @@ export function PartnerProspectusPage() {
               Mission-Specific Tactical Capabilities
             </h2>
             <div className="grid sm:grid-cols-3 gap-3.5">
-              <div className="p-3.5 rounded-xl border border-border bg-background/60">
+              <div className="p-3.5 rounded-none border border-border bg-background/60">
                 <span className="text-xs font-mono font-bold text-cyan-400 uppercase block mb-1">
                   01. RF & Acoustic Fusion
                 </span>
@@ -335,7 +335,7 @@ export function PartnerProspectusPage() {
                   signals to classify electronic warfare transients.
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl border border-border bg-background/60">
+              <div className="p-3.5 rounded-none border border-border bg-background/60">
                 <span className="text-xs font-mono font-bold text-emerald-400 uppercase block mb-1">
                   02. Autonomous Vision Tracking
                 </span>
@@ -344,7 +344,7 @@ export function PartnerProspectusPage() {
                   multi-camera spatial handoff with sub-5ms latency.
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl border border-border bg-background/60">
+              <div className="p-3.5 rounded-none border border-border bg-background/60">
                 <span className="text-xs font-mono font-bold text-purple-400 uppercase block mb-1">
                   03. CFD Physics & Aerodynamics
                 </span>
@@ -357,7 +357,7 @@ export function PartnerProspectusPage() {
           </div>
 
           {/* NemoClaw Sovereign Guardrails Callout */}
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="rounded-none border border-emerald-500/30 bg-emerald-500/5 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <Lock className="text-emerald-400 mt-0.5 shrink-0" size={18} />
               <div>
@@ -371,7 +371,7 @@ export function PartnerProspectusPage() {
                 </p>
               </div>
             </div>
-            <span className="shrink-0 font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="shrink-0 font-mono text-[11px] font-bold px-2.5 py-1 rounded-none bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               ZERO-LEAK VERIFIED
             </span>
           </div>
@@ -393,12 +393,12 @@ export function PartnerProspectusPage() {
            ========================================================================= */}
         <section
           id="page-2"
-          className="prospectus-page relative rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-2xl overflow-hidden"
+          className="prospectus-page relative rounded-none border border-border bg-card p-8 sm:p-12 shadow-2xl overflow-hidden"
         >
           {/* Subtle Top Watermark / Status Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 pb-5 mb-8">
             <div className="flex items-center gap-2.5">
-              <span className="inline-block h-3 w-3 rounded-full bg-cyan-400" />
+              <span className="inline-block h-3 w-3 rounded-none bg-cyan-400" />
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
                 ECOSYSTEM ENGAGEMENT & COMMERCIAL CO-DEVELOPMENT · PARTNER BLUEPRINT
               </span>
@@ -412,7 +412,7 @@ export function PartnerProspectusPage() {
 
           {/* Section Header */}
           <div className="mb-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-medium text-primary mb-3">
+            <div className="inline-flex items-center gap-2 rounded-none border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-mono font-medium text-primary mb-3">
               <Sparkles size={14} /> Five Specialized Partnership Tracks · Joint Defense R&D ·
               Commercial Integration
             </div>
@@ -429,9 +429,9 @@ export function PartnerProspectusPage() {
           {/* 5 Specialized Tracks */}
           <div className="grid gap-3.5 mb-8">
             {/* Track 1 */}
-            <div className="rounded-xl border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/40 transition-colors">
+            <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-noneg bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
@@ -439,7 +439,7 @@ export function PartnerProspectusPage() {
                     <h3 className="font-bold text-base">
                       Track 1: Tactical System Integrators & Defense Primes
                     </h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-none bg-blue-500/10 text-blue-400 border border-blue-500/20">
                       Prime Contractors
                     </span>
                   </div>
@@ -453,7 +453,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Defense%20Integrator%20Track"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors whitespace-nowrap"
                 >
                   Inquire Prime Track
                 </a>
@@ -461,9 +461,9 @@ export function PartnerProspectusPage() {
             </div>
 
             {/* Track 2 */}
-            <div className="rounded-xl border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-cyan-500/40 transition-colors">
+            <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-cyan-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-noneg bg-cyan-500/10 text-cyan-400 shrink-0 mt-0.5">
                   <Cpu size={20} />
                 </div>
                 <div>
@@ -471,7 +471,7 @@ export function PartnerProspectusPage() {
                     <h3 className="font-bold text-base">
                       Track 2: OEM Silicon & Edge Hardware Manufacturers
                     </h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-none bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                       Hardware Vendors
                     </span>
                   </div>
@@ -485,7 +485,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Hardware%20OEM%20Certification"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors whitespace-nowrap"
                 >
                   Certify Hardware
                 </a>
@@ -493,9 +493,9 @@ export function PartnerProspectusPage() {
             </div>
 
             {/* Track 3 */}
-            <div className="rounded-xl border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-emerald-500/40 transition-colors">
+            <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-emerald-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-noneg bg-emerald-500/10 text-emerald-400 shrink-0 mt-0.5">
                   <Server size={20} />
                 </div>
                 <div>
@@ -503,7 +503,7 @@ export function PartnerProspectusPage() {
                     <h3 className="font-bold text-base">
                       Track 3: Cloud Compute & GPU Infrastructure Providers
                     </h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-none bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       Compute Hosts
                     </span>
                   </div>
@@ -517,7 +517,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Compute%20Provider%20Integration"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
                 >
                   Connect GPU Cloud
                 </a>
@@ -525,9 +525,9 @@ export function PartnerProspectusPage() {
             </div>
 
             {/* Track 4 */}
-            <div className="rounded-xl border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-purple-500/40 transition-colors">
+            <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-purple-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-lg bg-purple-500/10 text-purple-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-noneg bg-purple-500/10 text-purple-400 shrink-0 mt-0.5">
                   <Workflow size={20} />
                 </div>
                 <div>
@@ -535,7 +535,7 @@ export function PartnerProspectusPage() {
                     <h3 className="font-bold text-base">
                       Track 4: Agentic Skill & MCP Tool Developers
                     </h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-none bg-purple-500/10 text-purple-400 border border-purple-500/20">
                       Ecosystem Builders
                     </span>
                   </div>
@@ -551,7 +551,7 @@ export function PartnerProspectusPage() {
                   href="https://github.com/ai-middleware"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/30 hover:bg-purple-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-purple-500/10 text-purple-400 border border-purple-500/30 hover:bg-purple-500/20 transition-colors whitespace-nowrap"
                 >
                   Explore Task SDK
                 </a>
@@ -559,9 +559,9 @@ export function PartnerProspectusPage() {
             </div>
 
             {/* Track 5 */}
-            <div className="rounded-xl border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-amber-500/40 transition-colors">
+            <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-amber-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-noneg bg-amber-500/10 text-amber-400 shrink-0 mt-0.5">
                   <Globe size={20} />
                 </div>
                 <div>
@@ -569,7 +569,7 @@ export function PartnerProspectusPage() {
                     <h3 className="font-bold text-base">
                       Track 5: Enterprise Resellers & Certified Solution Providers
                     </h3>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-none bg-amber-500/10 text-amber-400 border border-amber-500/20">
                       VARs & MSPs
                     </span>
                   </div>
@@ -583,7 +583,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Enterprise%20Reseller%20Program"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
                 >
                   Join Reseller Network
                 </a>
@@ -593,7 +593,7 @@ export function PartnerProspectusPage() {
 
           {/* Onboarding Lifecycle & Direct Integration Channels */}
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
-            <div className="rounded-xl border border-border bg-background/60 p-5">
+            <div className="rounded-none border border-border bg-background/60 p-5">
               <h3 className="font-bold text-sm mb-3 flex items-center gap-2 text-foreground">
                 <CheckCircle2 size={16} className="text-emerald-400" /> Four-Stage Partner
                 Onboarding
@@ -630,7 +630,7 @@ export function PartnerProspectusPage() {
               </ol>
             </div>
 
-            <div className="rounded-xl border border-border bg-background/60 p-5 flex flex-col justify-between">
+            <div className="rounded-none border border-border bg-background/60 p-5 flex flex-col justify-between">
               <div>
                 <h3 className="font-bold text-sm mb-2 flex items-center gap-2 text-foreground">
                   <Mail size={16} className="text-primary" /> Direct Partner Engagement Channels
@@ -687,7 +687,7 @@ export function PartnerProspectusPage() {
                 <span className="text-muted-foreground font-mono">Ready to initiate a pilot?</span>
                 <a
                   href="mailto:partners@ai-middleware.io?subject=New%20Partner%20Inquiry%20-%20AI%20Middleware"
-                  className="rounded-lg bg-primary px-3 py-1.5 font-bold text-primary-foreground text-xs hover:opacity-90 transition-opacity"
+                  className="rounded-noneg bg-primary px-3 py-1.5 font-bold text-primary-foreground text-xs hover:opacity-90 transition-opacity"
                 >
                   Contact Partner Team
                 </a>

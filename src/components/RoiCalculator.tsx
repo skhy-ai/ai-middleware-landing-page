@@ -52,12 +52,12 @@ export function RoiCalculator() {
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Grounded in AI Gateway&apos;s December 2026{" "}
-            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">SavingsTracker</code>{" "}
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none">SavingsTracker</code>{" "}
             benchmarks. Compare standard multi-GPU cloud rentals against FreeToken hybrid CPU-GPU
             co-execution and local sovereign hardware.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 font-mono text-xs font-medium text-emerald-800 self-start">
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-emerald-500/30 bg-emerald-50 px-3 py-1 font-mono text-xs font-medium text-emerald-800 self-start">
           <Calculator className="h-3.5 w-3.5" />
           Dec 2026 Pricing Model
         </span>
@@ -65,7 +65,7 @@ export function RoiCalculator() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         {/* Controls */}
-        <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 space-y-6">
+        <div className="lg:col-span-7 rounded-none border border-border bg-card p-6 space-y-6">
           <div>
             <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
               1. Model &amp; Workload Tier
@@ -79,7 +79,7 @@ export function RoiCalculator() {
                     type="button"
                     onClick={() => setTierId(tier.id)}
                     aria-pressed={selected}
-                    className={`text-left rounded-lg border p-3.5 transition-colors ${
+                    className={`text-left rounded-noneg border p-3.5 transition-colors ${
                       selected
                         ? "border-primary bg-accent/60 ring-1 ring-primary"
                         : "border-border bg-background hover:bg-muted/50"
@@ -113,7 +113,7 @@ export function RoiCalculator() {
                     type="button"
                     onClick={() => setExecutionMode(mode.id)}
                     aria-pressed={selected}
-                    className={`text-left rounded-lg border p-3 transition-colors ${
+                    className={`text-left rounded-noneg border p-3 transition-colors ${
                       selected
                         ? "border-primary bg-accent/60 ring-1 ring-primary"
                         : "border-border bg-background hover:bg-muted/50"
@@ -165,13 +165,13 @@ export function RoiCalculator() {
         </div>
 
         {/* Output Summary */}
-        <div className="lg:col-span-5 rounded-xl border border-primary/30 bg-gradient-to-b from-accent/50 to-card p-6 flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-5 rounded-none border border-primary/30 bg-gradient-to-b from-accent/50 to-card p-6 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                 Projected Net Savings
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
+              <span className="inline-flex items-center gap-1 rounded-none bg-emerald-600 px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
                 <TrendingDown className="h-3 w-3" />
                 {result.savingsPercent}% saved
               </span>
@@ -187,7 +187,7 @@ export function RoiCalculator() {
               </p>
             </div>
 
-            <div className="space-y-2.5 rounded-lg border border-border bg-background/90 p-4 text-xs">
+            <div className="space-y-2.5 rounded-noneg border border-border bg-background/90 p-4 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground flex items-center gap-1.5">
                   <Server className="h-3.5 w-3.5 text-muted-foreground" />
@@ -215,7 +215,7 @@ export function RoiCalculator() {
             </div>
           </div>
 
-          <div className="rounded-lg bg-muted/70 px-4 py-3 text-xs text-muted-foreground flex items-center justify-between gap-2">
+          <div className="rounded-noneg bg-muted/70 px-4 py-3 text-xs text-muted-foreground flex items-center justify-between gap-2">
             <span>Recommended Installer Bundle:</span>
             <code className="font-mono font-semibold text-foreground">
               {result.benchmark.recommendedTierBundle}

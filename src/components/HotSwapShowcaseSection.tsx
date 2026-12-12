@@ -65,7 +65,7 @@ export function HotSwapShowcaseSection() {
     <section id="hot-swap" className="mx-auto max-w-6xl px-6 py-20 border-t border-border scroll-mt-16">
       {/* Header */}
       <div className="max-w-3xl space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">
+        <div className="inline-flex items-center gap-2 rounded-none border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">
           <ArrowRightLeft className="h-3.5 w-3.5" />
           <span>TASK CONTRACT ABSTRACTION · ZERO CODE EDITS</span>
         </div>
@@ -74,7 +74,7 @@ export function HotSwapShowcaseSection() {
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
           Decouple your application workflows from model providers. Your apps call stable tasks (e.g.{" "}
-          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded text-foreground">
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none text-foreground">
             {selectedTask}
           </code>
           )—never vendor SDKs or hardcoded URLs. When you migrate from local GPU to AWS Bedrock or
@@ -92,7 +92,7 @@ export function HotSwapShowcaseSection() {
             key={t.id}
             type="button"
             onClick={() => setSelectedTask(t.id)}
-            className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+            className={`rounded-noneg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
               selectedTask === t.id
                 ? "border-primary bg-primary text-primary-foreground shadow-sm"
                 : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -106,16 +106,16 @@ export function HotSwapShowcaseSection() {
       {/* Interactive 2-Column Playground */}
       <div className="mt-6 grid gap-6 lg:grid-cols-12 items-stretch">
         {/* Left Column: Frozen Application Layer */}
-        <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-border bg-slate-950 p-6 text-slate-100 shadow-sm">
+        <div className="lg:col-span-6 flex flex-col justify-between rounded-none border border-border bg-slate-950 p-6 text-slate-100 shadow-sm">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="h-3 w-3 rounded-none bg-emerald-500 animate-pulse" />
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">
                   Your Application Code (Frozen)
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded bg-emerald-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 border border-emerald-800/50">
+              <span className="inline-flex items-center gap-1 rounded-none bg-emerald-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-300 border border-emerald-800/50">
                 <Lock className="h-3 w-3" /> Zero Vendor SDK Lock-In
               </span>
             </div>
@@ -126,7 +126,7 @@ export function HotSwapShowcaseSection() {
             </p>
 
             {/* Simulated Code Block */}
-            <div className="rounded-lg bg-slate-900 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto space-y-1">
+            <div className="rounded-noneg bg-slate-900 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto space-y-1">
               <div className="text-slate-500"># 1. Connect to local or VPC Gateway</div>
               <div>
                 <span className="text-sky-400">from</span> aimiddleware{" "}
@@ -161,11 +161,11 @@ export function HotSwapShowcaseSection() {
         </div>
 
         {/* Right Column: Live Hosting Target Hot-Swap */}
-        <div className="lg:col-span-6 flex flex-col justify-between rounded-xl border border-primary/30 bg-card p-6 shadow-sm space-y-6">
+        <div className="lg:col-span-6 flex flex-col justify-between rounded-none border border-primary/30 bg-card p-6 shadow-sm space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-noneg bg-primary/10 text-primary">
                   <RefreshCw className="h-4 w-4" />
                 </span>
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
@@ -188,7 +188,7 @@ export function HotSwapShowcaseSection() {
                     type="button"
                     onClick={() => setSelectedTargetId(target.id)}
                     aria-pressed={active}
-                    className={`text-left rounded-lg border p-2.5 transition-all ${
+                    className={`text-left rounded-noneg border p-2.5 transition-all ${
                       active
                         ? "border-primary bg-accent ring-1 ring-primary shadow-sm"
                         : "border-border bg-background hover:bg-muted/60"
@@ -211,7 +211,7 @@ export function HotSwapShowcaseSection() {
             </div>
 
             {/* Telemetry Strip */}
-            <div className="rounded-xl border border-border bg-secondary/50 p-4 space-y-3 font-mono text-xs">
+            <div className="rounded-none border border-border bg-secondary/50 p-4 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between border-b border-border/60 pb-2">
                 <span className="text-muted-foreground">ACTIVE TARGET:</span>
                 <span className="font-bold text-foreground flex items-center gap-1.5">
@@ -255,7 +255,7 @@ export function HotSwapShowcaseSection() {
           </div>
 
           {/* Copyable CLI Command */}
-          <div className="rounded-lg bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
+          <div className="rounded-noneg bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] text-slate-400">
               <span className="flex items-center gap-1.5">
                 <Terminal className="h-3 w-3 text-primary" /> CLI Hot-Swap One-Liner
@@ -282,13 +282,13 @@ export function HotSwapShowcaseSection() {
       </div>
 
       {/* Real-World Case Study Teaser: SKHY Threat Awareness Manager */}
-      <div className="mt-6 rounded-xl border border-sky-500/30 bg-sky-950/15 dark:bg-sky-950/30 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="mt-6 rounded-none border border-sky-500/30 bg-sky-950/15 dark:bg-sky-950/30 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-4">
           {SKHY_TAM_CASE_STUDY.sensors[0] && (
             <img
               src={SKHY_TAM_CASE_STUDY.sensors[0].imageUrl}
               alt="SKHY-A7 Acoustic Sentinel"
-              className="h-16 w-20 rounded-lg border border-border object-contain bg-slate-950 p-1 shrink-0"
+              className="h-16 w-20 rounded-noneg border border-border object-contain bg-slate-950 p-1 shrink-0"
             />
           )}
           <div className="space-y-1">
@@ -303,7 +303,7 @@ export function HotSwapShowcaseSection() {
         </div>
         <Link
           to="/case-studies/skhy-tam"
-          className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 shrink-0"
+          className="inline-flex items-center gap-2 rounded-noneg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 shrink-0"
         >
           <span>View SKHY TAM Case Study</span>
           <ArrowRight className="h-3.5 w-3.5" />

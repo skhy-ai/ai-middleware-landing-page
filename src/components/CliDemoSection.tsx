@@ -147,7 +147,7 @@ export function CliDemoSection() {
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
             Captured directly from real{" "}
-            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">aimiddleware</code>{" "}
+            <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded-none">aimiddleware</code>{" "}
             CLI executions—hardware-tier onboarding, model search &amp; sizing fit, local weight
             downloading, Quantum Vault sealing, custom tasks, recipes, MCP compute, and firewall
             governance.
@@ -156,7 +156,7 @@ export function CliDemoSection() {
 
         <a
           href="#installers"
-          className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 self-start shrink-0"
+          className="inline-flex items-center gap-2 rounded-noneg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 self-start shrink-0"
         >
           <span>Skip to Tiered Installers</span>
           <ArrowDown className="h-3.5 w-3.5" />
@@ -165,11 +165,11 @@ export function CliDemoSection() {
 
       {/* View Mode Tabs + Playback Controls */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-border bg-card p-1 gap-1">
+        <div className="inline-flex rounded-none border border-border bg-card p-1 gap-1">
           <button
             type="button"
             onClick={() => setActiveTab("playback")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "playback"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -181,7 +181,7 @@ export function CliDemoSection() {
           <button
             type="button"
             onClick={() => setActiveTab("snapshots")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "snapshots"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -193,7 +193,7 @@ export function CliDemoSection() {
           <button
             type="button"
             onClick={() => setActiveTab("video")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "video"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -209,7 +209,7 @@ export function CliDemoSection() {
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -217,7 +217,7 @@ export function CliDemoSection() {
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Replay</span>
@@ -225,7 +225,7 @@ export function CliDemoSection() {
             <button
               type="button"
               onClick={() => setSpeed((s) => (s === 1 ? 2 : 1))}
-              className="rounded-lg border border-border bg-card px-2.5 py-1.5 font-mono text-xs font-semibold text-primary hover:bg-muted"
+              className="rounded-noneg border border-border bg-card px-2.5 py-1.5 font-mono text-xs font-semibold text-primary hover:bg-muted"
             >
               {speed}x
             </button>
@@ -245,7 +245,7 @@ export function CliDemoSection() {
                   key={cat.id}
                   type="button"
                   onClick={() => selectCategory(cat.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-none px-3 py-1 text-xs font-semibold transition-colors ${
                     selected
                       ? "bg-foreground text-background"
                       : "border border-border bg-secondary/40 text-muted-foreground hover:text-foreground"
@@ -266,7 +266,7 @@ export function CliDemoSection() {
                   key={sc.id}
                   type="button"
                   onClick={() => selectScene(sc)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-noneg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "border-primary bg-accent text-accent-foreground ring-1 ring-primary"
                       : "border-border bg-card text-muted-foreground hover:text-foreground"
@@ -286,12 +286,12 @@ export function CliDemoSection() {
       {/* Stage Content */}
       <div className="mt-5">
         {activeTab === "playback" && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-950 shadow-lg overflow-hidden">
+          <div className="rounded-none border border-slate-800 bg-slate-950 shadow-lg overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-2.5">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="h-2.5 w-2.5 rounded-none bg-rose-500" />
+                <span className="h-2.5 w-2.5 rounded-none bg-amber-500" />
+                <span className="h-2.5 w-2.5 rounded-none bg-emerald-500" />
                 <span className="ml-2 font-mono text-xs text-slate-300 font-semibold">
                   aimiddleware CLI · {activeScene.title}
                 </span>
@@ -338,12 +338,12 @@ export function CliDemoSection() {
         )}
 
         {activeTab === "snapshots" && (
-          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+          <div className="rounded-none border border-border bg-card shadow-sm overflow-hidden">
             <div className="bg-slate-950 p-3 sm:p-5 flex justify-center">
               <img
                 src={activeScene.screenshot}
                 alt={`AI Middleware CLI snapshot: ${activeScene.title}`}
-                className="w-full max-w-5xl rounded-lg border border-slate-800 object-contain shadow-md"
+                className="w-full max-w-5xl rounded-noneg border border-slate-800 object-contain shadow-md"
               />
             </div>
             <div className="border-t border-border bg-secondary/40 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -354,7 +354,7 @@ export function CliDemoSection() {
               <a
                 href={activeScene.screenshot}
                 download
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
               >
                 <Download className="h-3.5 w-3.5 text-primary" />
                 <span>Download Snapshot PNG</span>
@@ -364,14 +364,14 @@ export function CliDemoSection() {
         )}
 
         {activeTab === "video" && (
-          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
+          <div className="rounded-none border border-border bg-card shadow-sm overflow-hidden">
             <div className="bg-slate-950 p-3 sm:p-4">
               <video
                 src="/recordings/aimiddleware-cli-demo.webm"
                 poster={ALL_SCENES[0]?.screenshot ?? "/screenshots/cli-onboarding-sizing.png"}
                 controls
                 playsInline
-                className="w-full rounded-lg border border-slate-800"
+                className="w-full rounded-noneg border border-slate-800"
               >
                 Your browser does not support embedded WebM recordings.
               </video>
@@ -388,7 +388,7 @@ export function CliDemoSection() {
               <a
                 href="/recordings/aimiddleware-cli-demo.webm"
                 download
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
               >
                 <Download className="h-3.5 w-3.5 text-primary" />
                 <span>Download Recording (.webm)</span>

@@ -144,7 +144,7 @@ function TutorialsPage() {
 
           <a
             href="/#installers"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download Installers</span>
@@ -172,7 +172,7 @@ function TutorialsPage() {
                     }
                   }}
                   aria-pressed={selected}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-none px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     selected
                       ? "bg-primary text-primary-foreground"
                       : "border border-border bg-card text-muted-foreground hover:text-foreground"
@@ -185,7 +185,7 @@ function TutorialsPage() {
           </div>
 
           <div className="flex items-center gap-3 min-w-[220px]">
-            <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
+            <div className="flex-1 h-2 rounded-none bg-muted overflow-hidden">
               <div
                 className="h-full bg-primary transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
@@ -211,7 +211,7 @@ function TutorialsPage() {
                   type="button"
                   onClick={() => setActiveId(mod.id)}
                   aria-current={selected ? "step" : undefined}
-                  className={`w-full text-left rounded-xl border p-4 transition-colors ${
+                  className={`w-full text-left rounded-none border p-4 transition-colors ${
                     selected
                       ? "border-primary bg-accent/60 ring-1 ring-primary"
                       : "border-border bg-card hover:bg-muted/50"
@@ -243,7 +243,7 @@ function TutorialsPage() {
           {/* Active Tutorial Steps */}
           <section
             aria-label={activeModule.title}
-            className="lg:col-span-8 rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-8"
+            className="lg:col-span-8 rounded-none border border-border bg-card p-6 sm:p-8 space-y-8"
           >
             <div className="space-y-2 border-b border-border pb-6">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-primary">
@@ -277,7 +277,7 @@ function TutorialsPage() {
                 return (
                   <div
                     key={key}
-                    className={`rounded-xl border p-5 space-y-3 transition-colors ${
+                    className={`rounded-none border p-5 space-y-3 transition-colors ${
                       isDone
                         ? "border-emerald-500/40 bg-emerald-50/30"
                         : "border-border bg-background"
@@ -291,7 +291,7 @@ function TutorialsPage() {
                         type="button"
                         onClick={() => toggleStepDone(key)}
                         aria-pressed={isDone}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold shrink-0 transition-colors ${
+                        className={`inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-[11px] font-semibold shrink-0 transition-colors ${
                           isDone
                             ? "bg-emerald-600 text-white"
                             : "border border-border bg-card text-muted-foreground hover:text-foreground"
@@ -310,7 +310,7 @@ function TutorialsPage() {
 
                     {step.command && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-950 px-4 py-3 font-mono text-xs text-slate-100">
+                        <div className="flex items-center justify-between gap-2 rounded-noneg bg-slate-950 px-4 py-3 font-mono text-xs text-slate-100">
                           <div className="flex items-center gap-2.5 overflow-x-auto">
                             <Terminal className="h-3.5 w-3.5 text-sky-400 shrink-0" />
                             <code>{step.command}</code>
@@ -321,7 +321,7 @@ function TutorialsPage() {
                                 type="button"
                                 onClick={() => toggleOutput(key)}
                                 aria-expanded={showOutput}
-                                className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] font-medium text-sky-300 hover:bg-slate-700"
+                                className="inline-flex items-center gap-1 rounded-none bg-slate-800 px-2 py-1 text-[11px] font-medium text-sky-300 hover:bg-slate-700"
                               >
                                 <Play className="h-3 w-3" />
                                 <span>{showOutput ? "Hide Output" : "Run Preview"}</span>
@@ -331,7 +331,7 @@ function TutorialsPage() {
                               type="button"
                               onClick={() => handleCopy(key, step.command!)}
                               aria-label={`Copy command for ${step.heading}`}
-                              className="rounded p-1 text-slate-400 hover:text-white"
+                              className="rounded-none p-1 text-slate-400 hover:text-white"
                             >
                               {copiedKey === key ? (
                                 <Check className="h-4 w-4 text-emerald-400" />
@@ -343,7 +343,7 @@ function TutorialsPage() {
                         </div>
 
                         {showOutput && step.expectedOutput && (
-                          <pre className="rounded-lg border border-slate-800 bg-slate-900/95 px-4 py-3 font-mono text-[11px] text-emerald-300 overflow-x-auto leading-relaxed">
+                          <pre className="rounded-noneg border border-slate-800 bg-slate-900/95 px-4 py-3 font-mono text-[11px] text-emerald-300 overflow-x-auto leading-relaxed">
                             {step.expectedOutput}
                           </pre>
                         )}
@@ -351,7 +351,7 @@ function TutorialsPage() {
                     )}
 
                     {step.tip && (
-                      <div className="flex items-start gap-2 rounded-lg bg-accent/60 px-3.5 py-2.5 text-xs text-accent-foreground">
+                      <div className="flex items-start gap-2 rounded-noneg bg-accent/60 px-3.5 py-2.5 text-xs text-accent-foreground">
                         <Lightbulb className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                         <span>{step.tip}</span>
                       </div>
@@ -367,7 +367,7 @@ function TutorialsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveId(prevModule.id)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                  className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>
@@ -382,7 +382,7 @@ function TutorialsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveId(nextModule.id)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                 >
                   <span>
                     Next {nextModule.number}: {nextModule.title}

@@ -85,14 +85,14 @@ export function FeaturesSection() {
       {/* Visual Deep Dive: Recipes Flow + NetworkX DAG */}
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {/* Left: Recipes Visual Flow + Footprint Graph */}
-        <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between space-y-5">
+        <div className="rounded-none border border-border bg-card p-6 flex flex-col justify-between space-y-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                 <Layers className="h-4 w-4" />
                 <span>Reusable Recipes</span>
               </div>
-              <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+              <span className="rounded-none bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
                 11 Built-In · 12 Stages
               </span>
             </div>
@@ -108,10 +108,10 @@ export function FeaturesSection() {
                 return (
                   <div
                     key={stage.step}
-                    className="relative rounded-lg border border-border bg-secondary/50 p-3 flex flex-col gap-1.5"
+                    className="relative rounded-noneg border border-border bg-secondary/50 p-3 flex flex-col gap-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-none bg-primary/10 text-primary">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <span className="font-mono text-[10px] text-muted-foreground">
@@ -124,7 +124,7 @@ export function FeaturesSection() {
                     <div className="text-[11px] text-muted-foreground">{stage.sub}</div>
                     {idx < RECIPE_STAGES.length - 1 && (
                       <ArrowRight
-                        className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-primary/60 z-10 bg-card rounded-full"
+                        className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-primary/60 z-10 bg-card rounded-none"
                         aria-hidden="true"
                       />
                     )}
@@ -134,7 +134,7 @@ export function FeaturesSection() {
             </div>
 
             {/* Hardware Cost / Footprint Comparison Graph */}
-            <div className="rounded-lg border border-border bg-secondary/30 p-4 space-y-2.5">
+            <div className="rounded-noneg border border-border bg-secondary/30 p-4 space-y-2.5">
               <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                 <span>COMPUTE FOOTPRINT &amp; COST</span>
                 <span className="text-primary font-semibold">Up to 88% Lower</span>
@@ -148,9 +148,9 @@ export function FeaturesSection() {
                         {bar.metric}
                       </span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
+                    <div className="h-2 w-full rounded-none bg-muted overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`h-full rounded-none ${
                           bar.pct < 50 ? "bg-primary" : "bg-muted-foreground/40"
                         }`}
                         style={{ width: `${bar.pct}%` }}
@@ -162,20 +162,20 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          <div className="rounded-lg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
+          <div className="rounded-noneg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
             <code>aimiddleware recipe run scientific_discovery</code>
           </div>
         </div>
 
         {/* Right: NetworkX Task Pipeline SVG Graph */}
-        <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between space-y-5">
+        <div className="rounded-none border border-border bg-card p-6 flex flex-col justify-between space-y-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                 <GitBranch className="h-4 w-4" />
                 <span>NetworkX Task Pipelines</span>
               </div>
-              <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+              <span className="rounded-none bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
                 DAG + VRAM Guard
               </span>
             </div>
@@ -183,7 +183,7 @@ export function FeaturesSection() {
             <h3 className="font-display text-xl font-bold">Dependency-Ordered Multi-Model DAG</h3>
 
             {/* Visual SVG DAG Graph */}
-            <div className="rounded-lg border border-border bg-secondary/30 p-3">
+            <div className="rounded-noneg border border-border bg-secondary/30 p-3">
               <svg
                 viewBox="0 0 520 185"
                 className="w-full h-auto"
@@ -411,18 +411,18 @@ export function FeaturesSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-secondary/70 px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-none bg-secondary/70 px-2.5 py-1">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
                 Auto-switches to sequential when VRAM is tight
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-secondary/70 px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-none bg-secondary/70 px-2.5 py-1">
                 <Lock className="h-3.5 w-3.5 text-primary" />
                 Full CLI &amp; Desktop UI DAG parity
               </span>
             </div>
           </div>
 
-          <div className="rounded-lg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
+          <div className="rounded-noneg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
             <code>aimiddleware pipeline-graph clinical_rag</code>
           </div>
         </div>
@@ -430,13 +430,13 @@ export function FeaturesSection() {
 
       {/* DataC (Data Collection) vs. DataS (Data Streaming) Explainer */}
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-6 space-y-3">
+        <div className="rounded-none border border-border bg-card p-6 space-y-3">
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
               <ShieldCheck className="h-4 w-4" />
               <span>DataC — Data Collection &amp; Hygiene</span>
             </div>
-            <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+            <span className="rounded-none bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
               Port 8002 · datac-engine
             </span>
           </div>
@@ -449,13 +449,13 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-6 space-y-3">
+        <div className="rounded-none border border-border bg-card p-6 space-y-3">
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
               <Radio className="h-4 w-4" />
               <span>DataS — Data Streaming &amp; Telemetry</span>
             </div>
-            <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
+            <span className="rounded-none bg-muted px-2.5 py-0.5 font-mono text-[11px] text-foreground">
               Port 8001 · datas-stream
             </span>
           </div>
@@ -476,11 +476,11 @@ export function FeaturesSection() {
           return (
             <div
               key={item.tag}
-              className="rounded-xl border border-border bg-card p-5 flex flex-col justify-between space-y-3"
+              className="rounded-none border border-border bg-card p-5 flex flex-col justify-between space-y-3"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-primary/10 text-primary">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="font-mono text-xs text-muted-foreground">{item.tag}</span>
@@ -496,7 +496,7 @@ export function FeaturesSection() {
                 {item.pills.map((pill) => (
                   <span
                     key={pill}
-                    className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[10px] text-foreground"
+                    className="rounded-none bg-secondary px-2 py-0.5 font-mono text-[10px] text-foreground"
                   >
                     {pill}
                   </span>

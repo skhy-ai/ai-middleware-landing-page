@@ -112,7 +112,7 @@ function Index() {
           <div className="pointer-events-none absolute inset-0 grid-bg" aria-hidden="true" />
           <div className="relative mx-auto max-w-6xl px-6 py-20 sm:py-28">
             <div className="max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent/80 px-3.5 py-1 font-mono text-xs font-medium text-accent-foreground">
+              <div className="inline-flex items-center gap-2 rounded-none border border-primary/30 bg-accent/80 px-3.5 py-1 font-mono text-xs font-medium text-accent-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                 <span>SOVEREIGN DATA &amp; INFERENCE · v0.2.0</span>
               </div>
@@ -135,14 +135,14 @@ function Index() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#installers"
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-noneg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download Tiered Installers</span>
                 </a>
                 <Link
                   to="/tutorials"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                  className="inline-flex items-center gap-2 rounded-noneg border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
                 >
                   <BookOpen className="h-4 w-4 text-primary" />
                   <span>Read Tutorials</span>
