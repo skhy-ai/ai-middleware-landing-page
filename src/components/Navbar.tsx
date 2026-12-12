@@ -1,18 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
 
-const NAV_LINKS = [
-  { label: "Hot-Swap", href: "/#hot-swap" },
+// Menu bar structure (single source for desktop + mobile):
+//   Platform (dropdown) — homepage sections, in page order
+//   Tutorials · Tools · Case Study (direct routes)
+//   Get Installers (the one primary CTA; also the #installers anchor's entry point)
+const PLATFORM_LINKS = [
+  { label: "Hot-Swap Showcase", href: "/#hot-swap" },
   { label: "CLI Demo", href: "/#cli-demo" },
-  { label: "Installers", href: "/#installers" },
-  { label: "Need", href: "/#need" },
-  { label: "Features", href: "/#features" },
+  { label: "ROI Calculator", href: "/#roi" },
+  { label: "Features & Recipes", href: "/#features" },
   { label: "Architecture", href: "/#architecture" },
+  { label: "Desktop Studio", href: "/#desktop-teaser" },
+] as const;
+
+const ROUTE_LINKS = [
+  { label: "Tutorials", to: "/tutorials" },
+  { label: "Tools", to: "/tools" },
+  { label: "Case Study", to: "/case-studies/skhy-tam" },
 ] as const;
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
@@ -31,38 +42,62 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-7 text-sm font-medium text-muted-foreground">
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors hover:text-foreground">
+          {/* Platform dropdown: homepage sections grouped under one menu */}
+          <div className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={platformOpen}
+              onClick={() => setPlatformOpen((prev) => !prev)}
+              className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+            >
+              <span>Platform</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${platformOpen ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+            {platformOpen && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Close Platform menu"
+                  className="fixed inset-0 z-10 cursor-default"
+                  onClick={() => setPlatformOpen(false)}
+                />
+                <div
+                  role="menu"
+                  aria-label="Platform sections"
+                  className="absolute right-0 z-20 mt-3 w-56 rounded-xl border border-border bg-popover p-1.5 shadow-lg"
+                >
+                  {PLATFORM_LINKS.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      onClick={() => setPlatformOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          {ROUTE_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
+            >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <Link
-            to="/case-studies/skhy-tam"
-            className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
-          >
-            Case Study
-          </Link>
-          <Link
-            to="/tutorials"
-            className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
-          >
-            Tutorials
-          </Link>
-          <Link
-            to="/tools"
-            className="transition-colors hover:text-foreground [&.active]:text-primary [&.active]:font-semibold"
-          >
-            Tools
-          </Link>
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <a
-            href="/#roi"
-            className="rounded-lg border border-border px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
-          >
-            ROI Calculator
-          </a>
           <a
             href="/#installers"
             className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
@@ -84,7 +119,10 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="md:hidden border-t border-border bg-background px-6 py-4 space-y-3">
-          {NAV_LINKS.map((item) => (
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Platform
+          </p>
+          {PLATFORM_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -94,39 +132,23 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
-          <Link
-            to="/case-studies/skhy-tam"
-            onClick={() => setMobileOpen(false)}
-            className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
-          >
-            Case Studies
-          </Link>
-          <Link
-            to="/tutorials"
-            onClick={() => setMobileOpen(false)}
-            className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
-          >
-            Tutorials
-          </Link>
-          <Link
-            to="/tools"
-            onClick={() => setMobileOpen(false)}
-            className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
-          >
-            Tools
-          </Link>
-          <div className="pt-2 flex gap-2">
-            <a
-              href="/#roi"
-              onClick={() => setMobileOpen(false)}
-              className="flex-1 text-center rounded-lg border border-border px-3 py-2 text-xs font-semibold text-foreground"
-            >
-              ROI Calculator
-            </a>
+          <div className="border-t border-border/70 pt-3 space-y-3">
+            {ROUTE_LINKS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className="block py-1.5 text-sm font-medium text-foreground hover:text-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <div className="pt-2">
             <a
               href="/#installers"
               onClick={() => setMobileOpen(false)}
-              className="flex-1 text-center rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground"
+              className="block text-center rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               Get Installers
             </a>
