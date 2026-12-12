@@ -8,6 +8,13 @@ name: Transfer Installers from ai-middleware Release
 # cannot read the private core repo).
 
 on:
+  # Push trigger (installer branch only, workflow-file changes only) lets this
+  # run before the workflow exists on the default branch, where
+  # workflow_dispatch would otherwise be required. Asset commits pushed by
+  # this workflow do not match the path filter, so it cannot loop.
+  push:
+    branches: [installers/rebuild-2026-12-13]
+    paths: [".github/workflows/transfer-installers.yml"]
   workflow_dispatch:
     inputs:
       release_tag:
