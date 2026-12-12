@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
-import { WAITLIST_RECIPIENT_EMAIL, WHATSAPP_CONTACTS } from "@/lib/interest";
+import { WHATSAPP_CONTACTS } from "@/lib/interest";
+
+// Footer contact address (distinct from the waitlist form recipient in lib/interest).
+const FOOTER_CONTACT_EMAIL = "contact@aimiddlemare.io";
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -33,10 +36,10 @@ export function Footer() {
             <div className="pt-1 flex items-center gap-2 text-sm">
               <Mail className="h-4 w-4 text-primary shrink-0" />
               <a
-                href={`mailto:${WAITLIST_RECIPIENT_EMAIL}`}
+                href={`mailto:${FOOTER_CONTACT_EMAIL}`}
                 className="font-mono text-foreground hover:text-primary hover:underline"
               >
-                {WAITLIST_RECIPIENT_EMAIL}
+                {FOOTER_CONTACT_EMAIL}
               </a>
             </div>
             <div className="pt-3 text-xs text-muted-foreground space-y-0.5 leading-relaxed">

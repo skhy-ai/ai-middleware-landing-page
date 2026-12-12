@@ -4,7 +4,6 @@ import {
   ShieldAlert,
   ArrowLeft,
   ArrowRight,
-  Radio,
   Cpu,
   Terminal,
   Copy,
@@ -320,16 +319,6 @@ function SkhyTamCaseStudyPage() {
 
         {/* Section 3: Sensor Edge Hardware Photostream & Task Bindings */}
         <section className="space-y-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-              <Radio className="h-3.5 w-3.5" />
-              <span>Multi-Domain Sensor Hardware</span>
-            </div>
-            <h2 className="font-display text-3xl font-bold">
-              Edge Acoustic &amp; Hybrid RF Sentinels Managed via AI Middleware
-            </h2>
-          </div>
-
           <div className="grid gap-6 md:grid-cols-3">
             {SKHY_TAM_CASE_STUDY.sensors.map((sensor) => (
               <article
