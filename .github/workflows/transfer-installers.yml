@@ -1,4 +1,5 @@
 name: Transfer Installers from ai-middleware Release
+# Sweep trigger: pushing a change to this file on the installer branch runs a transfer.
 
 # Downloads rebuilt installer assets from the (private) skhy-ai/ai-middleware
 # GitHub Release and commits them into this (public) landing-page repo under
