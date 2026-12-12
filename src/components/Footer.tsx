@@ -3,7 +3,7 @@ import { Mail } from "lucide-react";
 import { WHATSAPP_CONTACTS } from "@/lib/interest";
 
 // Footer contact address (distinct from the waitlist form recipient in lib/interest).
-const FOOTER_CONTACT_EMAIL = "contact@aimiddlemare.io";
+const FOOTER_CONTACT_EMAIL = "contact@aimiddleware.io";
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
