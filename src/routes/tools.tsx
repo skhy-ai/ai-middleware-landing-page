@@ -12,13 +12,13 @@ export const Route = createFileRoute("/tools")({
       {
         name: "description",
         content:
-          "Install SKHY-authored agentic skills including demo-video-creator, AI Middleware CLI skills, and scientific/domain packs directly via `aimiddleware skills install`.",
+          "Browse and install all 30 SKHY-authored agentic skills — AI Middleware CLI ops, the 10-skill arch-graph-suite, web/security/eval, docs, and scientific/domain packs — via `aimiddleware skills install`.",
       },
       { property: "og:title", content: "Tools & Agentic Skills — AI Middleware" },
       {
         property: "og:description",
         content:
-          "Browse and install AI Middleware CLI, media/demo, and scientific skills from skhy-ai/ai-middleware-skills.",
+          "Browse and install 30 agentic skills (CLI & Ops, Web & Growth, Security, AI & Eval, Docs, Scientific) from skhy-ai/ai-middleware-skills.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aimiddleware.io/tools" },
@@ -31,6 +31,10 @@ export const Route = createFileRoute("/tools")({
 const CATEGORIES: Array<"All" | SkillToolCategory> = [
   "All",
   "CLI & Ops",
+  "Web & Growth",
+  "Security & Ops",
+  "AI & Eval",
+  "Docs & Pitch",
   "Media & Demo",
   "Scientific & Domain",
 ];
@@ -78,7 +82,7 @@ function ToolsPage() {
         <section className="space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Wrench className="h-3.5 w-3.5" />
-            <span>skhy-ai/ai-middleware-skills</span>
+            <span>skhy-ai/ai-middleware-skills · {SKILL_TOOLS.length} skills</span>
           </div>
 
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -87,12 +91,17 @@ function ToolsPage() {
                 Tools &amp; Agentic Skills
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground">
-                Separately published skills built by SKHY — including{" "}
+                All {SKILL_TOOLS.length} separately published skills built by SKHY — AI Middleware
+                CLI operator skills, the 10-skill{" "}
+                <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
+                  arch-graph-suite
+                </code>{" "}
+                (graph-first planning, code review &amp; E2E bridge),{" "}
                 <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   demo-video-creator
                 </code>
-                , AI Middleware CLI operator skills, and scientific/domain packs. Install any tool
-                straight from the repo using{" "}
+                , web/security/eval packs, and scientific/domain skills. Install any tool straight
+                from the repo using{" "}
                 <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   aimiddleware skills install &lt;skill-name&gt;
                 </code>

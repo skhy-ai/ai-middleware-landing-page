@@ -365,9 +365,9 @@ export const ARCHITECTURE_PLANES: ArchitecturePlane[] = [
     packagePath: "packages/datac & packages/datas",
     cliCommand: "datac-engine / datas-stream",
     summary:
-      "DataC handles data collection from folders/S3/web/PDFs, quarantines threats, and runs 5 context-window chunkers; DataS handles real-time data streaming via a circular ring buffer and wakes sleeping pipelines; Knowledge Graph builds ontology hypergraphs.",
+      "DataC handles multi-source acquisition from folders/S3/web/RSS & OPML catalogs/PDFs, quarantines threats, runs feature engineering, and 5 context-window chunkers; DataS handles real-time data streaming via a circular ring buffer and wakes sleeping pipelines; Knowledge Graph builds ontology hypergraphs.",
     highlights: [
-      "DataC (Data Collection): Folder/S3 bucket ingestion, malware quarantine & multi-modal chunkers",
+      "DataC (Data Collection): Folder/S3/RSS/OPML multi-source ingestion, malware quarantine, feature engineering & multi-modal chunkers",
       "DataS (Data Streaming): Circular telemetry ring buffer, live SSE egress & webhook wakeups",
       "Knowledge Graph: LLM ontology generation + local SQLite/JSON-LD storage",
     ],
@@ -677,7 +677,7 @@ Select option [0-12]:`,
     duration: "6 min",
     prerequisites: "Module 01 completed",
     summary:
-      "Collect documents from local folders, S3 buckets, web URLs, and PDFs through DataC's heuristic malware quarantine and 5 context-window chunkers.",
+      "Collect documents from local folders, S3 buckets, web URLs, RSS feeds & OPML catalogs, and PDFs through DataC's heuristic malware quarantine, feature engineering, and 5 context-window chunkers.",
     steps: [
       {
         heading: "1. List DataC buckets & inspect chunking strategies",

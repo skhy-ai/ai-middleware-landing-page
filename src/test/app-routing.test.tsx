@@ -24,6 +24,15 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
+  it("matches the tools route for /tools", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/tools");
+
+    expect(matches.at(-1)?.routeId).toBe("/tools");
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
   it("matches the tutorials route for /tutorials", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

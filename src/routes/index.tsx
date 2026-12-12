@@ -79,6 +79,14 @@ export const Route = createFileRoute("/")({
             },
             {
               "@type": "Question",
+              name: "How many agentic skills are available for AI Middleware and how do I install one?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "The skhy-ai/ai-middleware-skills repository publishes 30 installable agentic skills — AI Middleware CLI operator skills, the 10-skill arch-graph-suite (graph-first planning, code review, E2E scaffolding, demo video creator), web/security/eval packs, and scientific/domain skills. Install any skill with `aimiddleware skills install <skill-name>`; browse the full catalog with copy-ready commands at aimiddleware.io/tools.",
+              },
+            },
+            {
+              "@type": "Question",
               name: "What operating systems and hardware tiers do AI Middleware installers support?",
               acceptedAnswer: {
                 "@type": "Answer",
@@ -154,6 +162,7 @@ function Index() {
                   Tier 0A–Tier 6 Hardware Bundles
                 </span>
                 <span>11 Auto-Discovered Recipes</span>
+                <span>30 Agentic Skills</span>
                 <span>NetworkX Pipeline DAGs</span>
                 <span>Post-Quantum Vault</span>
               </div>

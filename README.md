@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/badge/release-v0.2.0-0ea5e9?style=for-the-badge&logo=github)](https://github.com/skhy-ai/ai-middleware-landing-page)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-7c3aed?style=for-the-badge)](./LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-10b981?style=for-the-badge&logo=linux)](./public/downloads/)
-[![MCP Gateway](https://img.shields.io/badge/MCP-26%2B%20Servers%20%26%20Skills-f59e0b?style=for-the-badge)](./#tutorials--hands-on-guides)
+[![Agentic Skills](https://img.shields.io/badge/Agentic%20Skills-30%20installable-f59e0b?style=for-the-badge)](https://github.com/skhy-ai/ai-middleware-skills)
 [![Offline Scientific Vidur](https://img.shields.io/badge/Scientific%20Vidur-Air--Gapped%20Ready-06b6d4?style=for-the-badge)](./#tutorial-invoking-mcp-from-chat-offline-scientific-vidur)
 [![Web Stack](https://img.shields.io/badge/Web%20Portal-TanStack%20Start%20%2B%20React%2019-3b82f6?style=for-the-badge&logo=react)](./package.json)
 
@@ -18,7 +18,7 @@
 ---
 
 > [!NOTE]
-> **Desktop Studio Cockpit** launches **Dec 15, 2026** (waitlist open on the landing page). All CLI and Desktop Studio features share the exact same Vidur HTTP API (`:8000`–`:8003`) for unified persistent chat sessions, Agentic Skills, and MCP tool execution.
+> **Desktop Studio Cockpit** launches **Dec 15, 2026** (waitlist open on the landing page). All CLI and Desktop Studio features share the exact same Vidur HTTP API (`:8000`–`:8003`) for unified persistent chat sessions, Agentic Skills, and MCP tool execution. The [`/tools`](./src/routes/tools.tsx) page catalogs all **30 installable agentic skills** from [`skhy-ai/ai-middleware-skills`](https://github.com/skhy-ai/ai-middleware-skills) (regenerate with `node scripts/gen-tools-data.cjs`).
 
 ---
 

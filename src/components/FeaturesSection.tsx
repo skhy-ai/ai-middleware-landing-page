@@ -41,8 +41,8 @@ const CORE_CAPABILITIES = [
     title: "DataC · Data Collection",
     subtitle: "Ingestion & Hygiene · :8002",
     summary:
-      "Collects folders, S3 buckets, web & PDFs with malware quarantine and 5 context-window chunkers.",
-    pills: ["S3 / PDF / Web", "Quarantine", "5 Chunkers"],
+      "Collects folders, S3 buckets, RSS/OPML feeds, web & PDFs with malware quarantine, feature engineering, and 5 context-window chunkers.",
+    pills: ["S3 / RSS / PDF / Web", "Quarantine", "5 Chunkers"],
   },
   {
     tag: "03",

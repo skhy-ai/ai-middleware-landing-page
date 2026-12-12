@@ -14,7 +14,7 @@
   <!-- Homepage: Sovereign Control Plane, Model Host-Swap Showcase, ROI Calculator & Tier Installers -->
   <url>
     <loc>https://aimiddleware.io/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -22,7 +22,7 @@
   <!-- Production Case Study: SKHY Threat Awareness Manager (Hot-Swapping Acoustic, RF & EO Task APIs) -->
   <url>
     <loc>https://aimiddleware.io/case-studies/skhy-tam</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -42,7 +42,7 @@
   <!-- Interactive Operator Tutorials (Install, DataC, DataS, Recipes, Chat & Offline Scientific Vidur MCP) -->
   <url>
     <loc>https://aimiddleware.io/tutorials</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -50,15 +50,23 @@
   <!-- Defense & Industrial Partner Prospectus -->
   <url>
     <loc>https://aimiddleware.io/partner</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+
+  <!-- Agentic Skills Catalog: 30 installable skills from skhy-ai/ai-middleware-skills -->
+  <url>
+    <loc>https://aimiddleware.io/tools</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
 
   <!-- AEO Machine-Readable Knowledge Manifest for LLMs & Answer Engines -->
   <url>
     <loc>https://aimiddleware.io/llms.txt</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>

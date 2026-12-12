@@ -15,7 +15,8 @@ const SLIDES = [
   {
     id: "dashboard",
     title: "Telemetry Dashboard",
-    caption: "Live VRAM utilization, cumulative 2026 ROI savings, and sovereign plane status.",
+    caption:
+      "Microservices topology health for planes :8000–:8003, live VRAM utilization, and cumulative 2026 ROI savings.",
     src: "/screenshots/desktop-dashboard.png",
     icon: LayoutDashboard,
   },

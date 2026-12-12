@@ -12,7 +12,7 @@ import {
 describe("Express interest and waitlist form rules", () => {
   it("defines the correct waitlist recipient and launch date", () => {
     expect(WAITLIST_RECIPIENT_EMAIL).toBe("contact@middleware.io");
-    expect(LAUNCH_DATE_LABEL).toBe("Dev 7, 2026");
+    expect(LAUNCH_DATE_LABEL).toBe("Dec 7, 2026");
   });
 
   it("configures official WhatsApp connect contact numbers for India, Malaysia, and US", () => {
@@ -27,7 +27,7 @@ describe("Express interest and waitlist form rules", () => {
     }
   });
 
-  it("builds a pre-filled mailto URL targeting contact@middleware.io with Dev 7 2026 in subject", () => {
+  it("builds a pre-filled mailto URL targeting contact@middleware.io with Dec 7 2026 in subject", () => {
     const url = buildWaitlistMailtoUrl({
       email: "engineer@company.com",
       name: "Alex Vance",
@@ -36,7 +36,7 @@ describe("Express interest and waitlist form rules", () => {
     });
 
     expect(url).toContain("mailto:contact@middleware.io");
-    expect(url).toContain("Dev%207%202026");
+    expect(url).toContain("Dec%207%202026");
     expect(url).toContain("engineer%40company.com");
     expect(url).toContain("Alex%20Vance");
   });

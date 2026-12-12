@@ -51,7 +51,7 @@ export const roleOptions = [
 ] as const;
 
 export const WAITLIST_RECIPIENT_EMAIL = "contact@middleware.io";
-export const LAUNCH_DATE_LABEL = "Dev 7, 2026";
+export const LAUNCH_DATE_LABEL = "Dec 7, 2026";
 
 export type WhatsAppContact = {
   country: string;
@@ -91,9 +91,9 @@ export const WHATSAPP_CONTACTS: readonly WhatsAppContact[] = [
 
 /** Builds a pre-filled mailto link directing waitlist submissions to contact@middleware.io */
 export function buildWaitlistMailtoUrl(values: InterestFormValues): string {
-  const subject = encodeURIComponent(`AI Middleware Waitlist - Dev 7 2026 (${values.email})`);
+  const subject = encodeURIComponent(`AI Middleware Waitlist - Dec 7 2026 (${values.email})`);
   const body = encodeURIComponent(
-    `Hi Babu,\n\nI joined the waitlist for AI Middleware launch on Dev 7, 2026.\n\nMy Details:\n- Email: ${values.email}\n- Name: ${values.name || "N/A"}\n- Role: ${values.role || "N/A"}\n- What I want to build: ${values.useCase || "N/A"}\n\nLooking forward to the release!`,
+    `Hi Babu,\n\nI joined the waitlist for AI Middleware launch on Dec 7, 2026.\n\nMy Details:\n- Email: ${values.email}\n- Name: ${values.name || "N/A"}\n- Role: ${values.role || "N/A"}\n- What I want to build: ${values.useCase || "N/A"}\n\nLooking forward to the release!`,
   );
   return `mailto:${WAITLIST_RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
 }
