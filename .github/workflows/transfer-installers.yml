@@ -1,0 +1,144 @@
+name: Transfer Installers from ai-middleware Release
+
+# Downloads rebuilt installer assets from the (private) skhy-ai/ai-middleware
+# GitHub Release and commits them into this (public) landing-page repo under
+# public/downloads/, so the site serves them without authentication.
+# Requires the LANDING_TRANSFER_TOKEN secret: a token for an account with
+# read access to skhy-ai/ai-middleware (the landing repo's own GITHUB_TOKEN
+# cannot read the private core repo).
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag in skhy-ai/ai-middleware"
+        required: false
+        default: "v0.2.0"
+      branch:
+        description: "Landing branch to commit installers to"
+        required: false
+        default: "installers/rebuild-2026-12-13"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transfer-installers
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check transfer token secret
+        env:
+          LANDING_TRANSFER_TOKEN: ${{ secrets.LANDING_TRANSFER_TOKEN }}
+        run: |
+          if [ -z "$LANDING_TRANSFER_TOKEN" ]; then
+            echo "::error::LANDING_TRANSFER_TOKEN secret is not set in this repo."
+            exit 1
+          fi
+
+      - name: Check out landing branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          lfs: false
+
+      - name: Download release assets from ai-middleware
+        env:
+          GH_TOKEN: ${{ secrets.LANDING_TRANSFER_TOKEN }}
+        run: |
+          gh release download "${{ inputs.release_tag }}" \
+            --repo skhy-ai/ai-middleware \
+            --dir assets --clobber
+          ls -lh assets
+
+      - name: Copy assets into public/downloads and push per group
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
+
+          commit_group() {
+            local msg="$1"; shift
+            git add -f -- "$@"
+            if git diff --cached --quiet; then
+              echo "No changes for: $msg"
+              return 0
+            fi
+            git commit -m "$msg"
+            git push origin "HEAD:${{ inputs.branch }}"
+            echo "pushed: $msg"
+          }
+
+          # Python wheel
+          for f in assets/*.whl; do
+            cp "$f" public/downloads/dist/
+            commit_group "installers: transfer wheel $(basename "$f") from ${{ inputs.release_tag }}" "public/downloads/dist/$(basename "$f")"
+          done
+
+          # Windows core CLI binary (+ tier copies, matching existing site layout)
+          if [ -f assets/aimiddleware.exe ]; then
+            cp assets/aimiddleware.exe public/downloads/cli/aimiddleware.exe
+            cp assets/aimiddleware.exe public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu.exe
+            cp assets/aimiddleware.exe public/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe
+            cp assets/aimiddleware.exe public/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe
+            cp assets/aimiddleware.exe public/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe
+            cp assets/aimiddleware.exe public/downloads/cli/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe
+            commit_group "installers(windows): transfer core CLI binary ${{ inputs.release_tag }} + tier copies" \
+              public/downloads/cli/aimiddleware.exe \
+              public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu.exe \
+              public/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu.exe \
+              public/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken.exe \
+              public/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx.exe \
+              public/downloads/cli/tier5-6-datacenter/aimiddleware-tier5-6-datacenter.exe
+          fi
+
+          # Windows NSIS setup wizards
+          for f in assets/*-setup-x64-*.exe; do
+            mkdir -p public/downloads/installers/windows
+            cp "$f" public/downloads/installers/windows/
+            commit_group "installers(windows): transfer setup wizard $(basename "$f") from ${{ inputs.release_tag }}" "public/downloads/installers/windows/$(basename "$f")"
+          done
+
+          # Linux core binary (+ tier copies)
+          if [ -f assets/aimiddleware-linux-x86_64 ]; then
+            cp assets/aimiddleware-linux-x86_64 public/downloads/cli/aimiddleware-linux-x86_64
+            cp assets/aimiddleware-linux-x86_64 public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu-linux-x86_64
+            cp assets/aimiddleware-linux-x86_64 public/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu-linux-x86_64
+            cp assets/aimiddleware-linux-x86_64 public/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken-linux-x86_64
+            cp assets/aimiddleware-linux-x86_64 public/downloads/cli/tier5-6-datacenter/aimiddleware-tier5-6-datacenter-linux-x86_64
+            commit_group "installers(linux): transfer core binary ${{ inputs.release_tag }} + tier copies" \
+              public/downloads/cli/aimiddleware-linux-x86_64 \
+              public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu-linux-x86_64 \
+              public/downloads/cli/tier1-edge-gpu/aimiddleware-tier1-edge-gpu-linux-x86_64 \
+              public/downloads/cli/tier2-3-freetoken/aimiddleware-tier2-3-freetoken-linux-x86_64 \
+              public/downloads/cli/tier5-6-datacenter/aimiddleware-tier5-6-datacenter-linux-x86_64
+          fi
+
+          # Linux .deb / .tar.gz packages
+          for f in assets/aimiddleware-*-linux-*.deb assets/aimiddleware-*-linux-*.tar.gz; do
+            cp "$f" public/downloads/installers/linux/
+            commit_group "installers(linux): transfer $(basename "$f") from ${{ inputs.release_tag }}" "public/downloads/installers/linux/$(basename "$f")"
+          done
+
+          # macOS core binary (+ tier copies)
+          if [ -f assets/aimiddleware-macos-arm64 ]; then
+            cp assets/aimiddleware-macos-arm64 public/downloads/cli/aimiddleware-macos-arm64
+            cp assets/aimiddleware-macos-arm64 public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu-macos-arm64
+            cp assets/aimiddleware-macos-arm64 public/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx-macos-arm64
+            commit_group "installers(macos): transfer core binary ${{ inputs.release_tag }} + tier copies" \
+              public/downloads/cli/aimiddleware-macos-arm64 \
+              public/downloads/cli/tier0-cpu/aimiddleware-tier0-cpu-macos-arm64 \
+              public/downloads/cli/tier4-apple-mlx/aimiddleware-tier4-apple-mlx-macos-arm64
+          fi
+
+          # macOS .pkg installers
+          for f in assets/*.pkg; do
+            cp "$f" public/downloads/installers/macos/
+            commit_group "installers(macos): transfer $(basename "$f") from ${{ inputs.release_tag }}" "public/downloads/installers/macos/$(basename "$f")"
+          done
+
+          echo "Transfer complete."
