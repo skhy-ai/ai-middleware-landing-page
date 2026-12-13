@@ -76,7 +76,7 @@ export function Navbar() {
                       href={item.href}
                       role="menuitem"
                       onClick={() => setPlatformOpen(false)}
-                      className="block rounded-noneg px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+                      className="block rounded-none px-3 py-2 text-sm text-foreground transition-colors hover:bg-muted"
                     >
                       {item.label}
                     </a>
@@ -100,7 +100,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <a
             href="/#installers"
-            className="rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             Get Installers
           </a>
@@ -111,7 +111,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="md:hidden rounded-noneg border border-border p-2 text-foreground hover:bg-muted"
+          className="md:hidden rounded-none border border-border p-2 text-foreground hover:bg-muted"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -148,7 +148,7 @@ export function Navbar() {
             <a
               href="/#installers"
               onClick={() => setMobileOpen(false)}
-              className="block text-center rounded-noneg bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="block text-center rounded-none bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               Get Installers
             </a>

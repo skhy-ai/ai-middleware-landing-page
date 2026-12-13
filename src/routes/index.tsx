@@ -16,13 +16,19 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AI Middleware — Sovereign Control Plane, AI Gateway & Multi-Agent Pipelines" },
+      {
+        title:
+          "AI Middleware — Host Locally or in Your Private Cloud. Change Models Anytime. Zero Downtime.",
+      },
       {
         name: "description",
         content:
-          "Control your data and inference across 6 regulated industries including healthcare. Powered by AI Gateway (formerly Vidur), FreeToken MoE, DataC, DataS, and Knowledge Graph.",
+          "Host your model locally or in your private cloud environment. Change models anytime without changing model endpoints in your applications — zero downtime, zero-trust architecture across 6 regulated industries. Powered by AI Gateway (formerly Vidur), FreeToken MoE, DataC, and DataS.",
       },
-      { property: "og:title", content: "AI Middleware — Sovereign Data & Inference Control" },
+      {
+        property: "og:title",
+        content: "AI Middleware — Host Locally or in Your Private Cloud. Zero Downtime. Zero Trust.",
+      },
       {
         property: "og:description",
         content:
@@ -114,16 +120,17 @@ function Index() {
             <div className="max-w-3xl space-y-6">
               <div className="inline-flex items-center gap-2 rounded-none border border-primary/30 bg-accent/80 px-3.5 py-1 font-mono text-xs font-medium text-accent-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                <span>SOVEREIGN DATA &amp; INFERENCE · v0.2.0</span>
+                <span>ZERO TRUST · SOVEREIGN INFERENCE · v0.2.0</span>
               </div>
 
-              <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl">
-                Control Your Data &amp; AI Inference Across{" "}
-                <span className="text-primary">6 Industries</span>.
+              <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">
+                Host your model locally or in your private cloud environment.{" "}
+                <span className="text-primary">Change models anytime</span> without changing model
+                endpoints in your applications. Zero downtime. Zero trust architecture.
               </h1>
 
               <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                Sovereign, modular middleware powered by{" "}
+                Zero-trust architecture for sovereign AI — modular middleware powered by{" "}
                 <strong className="font-semibold text-foreground">AI Gateway</strong> (formerly
                 Vidur), <strong className="font-semibold text-foreground">FreeToken MoE</strong>,{" "}
                 <strong className="font-semibold text-foreground">DataC</strong> (Data Collection),{" "}
@@ -135,14 +142,14 @@ function Index() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#installers"
-                  className="inline-flex items-center gap-2 rounded-noneg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-none bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download Tiered Installers</span>
                 </a>
                 <Link
                   to="/tutorials"
-                  className="inline-flex items-center gap-2 rounded-noneg border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                  className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
                 >
                   <BookOpen className="h-4 w-4 text-primary" />
                   <span>Read Tutorials</span>

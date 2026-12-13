@@ -144,7 +144,7 @@ function TutorialsPage() {
 
           <a
             href="/#installers"
-            className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download Installers</span>
@@ -310,7 +310,7 @@ function TutorialsPage() {
 
                     {step.command && (
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2 rounded-noneg bg-slate-950 px-4 py-3 font-mono text-xs text-slate-100">
+                        <div className="flex items-center justify-between gap-2 rounded-none bg-slate-950 px-4 py-3 font-mono text-xs text-slate-100">
                           <div className="flex items-center gap-2.5 overflow-x-auto">
                             <Terminal className="h-3.5 w-3.5 text-sky-400 shrink-0" />
                             <code>{step.command}</code>
@@ -343,7 +343,7 @@ function TutorialsPage() {
                         </div>
 
                         {showOutput && step.expectedOutput && (
-                          <pre className="rounded-noneg border border-slate-800 bg-slate-900/95 px-4 py-3 font-mono text-[11px] text-emerald-300 overflow-x-auto leading-relaxed">
+                          <pre className="rounded-none border border-slate-800 bg-slate-900/95 px-4 py-3 font-mono text-[11px] text-emerald-300 overflow-x-auto leading-relaxed">
                             {step.expectedOutput}
                           </pre>
                         )}
@@ -351,7 +351,7 @@ function TutorialsPage() {
                     )}
 
                     {step.tip && (
-                      <div className="flex items-start gap-2 rounded-noneg bg-accent/60 px-3.5 py-2.5 text-xs text-accent-foreground">
+                      <div className="flex items-start gap-2 rounded-none bg-accent/60 px-3.5 py-2.5 text-xs text-accent-foreground">
                         <Lightbulb className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                         <span>{step.tip}</span>
                       </div>
@@ -367,7 +367,7 @@ function TutorialsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveId(prevModule.id)}
-                  className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                  className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>
@@ -382,7 +382,7 @@ function TutorialsPage() {
                 <button
                   type="button"
                   onClick={() => setActiveId(nextModule.id)}
-                  className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                 >
                   <span>
                     Next {nextModule.number}: {nextModule.title}

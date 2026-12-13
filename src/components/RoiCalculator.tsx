@@ -79,7 +79,7 @@ export function RoiCalculator() {
                     type="button"
                     onClick={() => setTierId(tier.id)}
                     aria-pressed={selected}
-                    className={`text-left rounded-noneg border p-3.5 transition-colors ${
+                    className={`text-left rounded-none border p-3.5 transition-colors ${
                       selected
                         ? "border-primary bg-accent/60 ring-1 ring-primary"
                         : "border-border bg-background hover:bg-muted/50"
@@ -113,7 +113,7 @@ export function RoiCalculator() {
                     type="button"
                     onClick={() => setExecutionMode(mode.id)}
                     aria-pressed={selected}
-                    className={`text-left rounded-noneg border p-3 transition-colors ${
+                    className={`text-left rounded-none border p-3 transition-colors ${
                       selected
                         ? "border-primary bg-accent/60 ring-1 ring-primary"
                         : "border-border bg-background hover:bg-muted/50"
@@ -187,7 +187,7 @@ export function RoiCalculator() {
               </p>
             </div>
 
-            <div className="space-y-2.5 rounded-noneg border border-border bg-background/90 p-4 text-xs">
+            <div className="space-y-2.5 rounded-none border border-border bg-background/90 p-4 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground flex items-center gap-1.5">
                   <Server className="h-3.5 w-3.5 text-muted-foreground" />
@@ -215,7 +215,7 @@ export function RoiCalculator() {
             </div>
           </div>
 
-          <div className="rounded-noneg bg-muted/70 px-4 py-3 text-xs text-muted-foreground flex items-center justify-between gap-2">
+          <div className="rounded-none bg-muted/70 px-4 py-3 text-xs text-muted-foreground flex items-center justify-between gap-2">
             <span>Recommended Installer Bundle:</span>
             <code className="font-mono font-semibold text-foreground">
               {result.benchmark.recommendedTierBundle}

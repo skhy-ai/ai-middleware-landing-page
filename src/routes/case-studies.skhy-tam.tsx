@@ -103,7 +103,7 @@ function SkhyTamCaseStudyPage() {
               href={SKHY_TAM_CASE_STUDY.sourcePortalUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-none border border-border bg-card px-3 py-1.5 font-mono text-xs font-semibold text-foreground hover:bg-muted"
             >
               <span>Launch skhytam.netlify.app</span>
               <ExternalLink className="h-3.5 w-3.5 text-primary" />
@@ -124,7 +124,7 @@ function SkhyTamCaseStudyPage() {
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
-                  className="h-12 w-12 rounded-noneg border border-border object-cover shadow-sm shrink-0"
+                  className="h-12 w-12 rounded-none border border-border object-cover shadow-sm shrink-0"
                 />
                 <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
                   {SKHY_TAM_CASE_STUDY.title}
@@ -140,7 +140,7 @@ function SkhyTamCaseStudyPage() {
               </p>
 
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="rounded-noneg border border-border bg-card p-3">
+                <div className="rounded-none border border-border bg-card p-3">
                   <span className="font-mono text-[10px] uppercase text-muted-foreground block">
                     Detection Domains
                   </span>
@@ -148,7 +148,7 @@ function SkhyTamCaseStudyPage() {
                     Acoustic + RF + EO
                   </span>
                 </div>
-                <div className="rounded-noneg border border-border bg-card p-3">
+                <div className="rounded-none border border-border bg-card p-3">
                   <span className="font-mono text-[10px] uppercase text-muted-foreground block">
                     Hot-Swap Downtime
                   </span>
@@ -156,7 +156,7 @@ function SkhyTamCaseStudyPage() {
                     0 ms (Atomic)
                   </span>
                 </div>
-                <div className="rounded-noneg border border-border bg-card p-3">
+                <div className="rounded-none border border-border bg-card p-3">
                   <span className="font-mono text-[10px] uppercase text-muted-foreground block">
                     Field Isolation
                   </span>
@@ -223,7 +223,7 @@ function SkhyTamCaseStudyPage() {
                   key={prof.id}
                   type="button"
                   onClick={() => setSelectedProfileId(prof.id)}
-                  className={`rounded-noneg border px-4 py-2 text-xs font-semibold transition-colors ${
+                  className={`rounded-none border px-4 py-2 text-xs font-semibold transition-colors ${
                     active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -248,7 +248,7 @@ function SkhyTamCaseStudyPage() {
                 {SKHY_TAM_CASE_STUDY.taskContracts.map((tc) => (
                   <div
                     key={tc.task}
-                    className="rounded-noneg bg-slate-900/90 border border-slate-800 px-3 py-2 flex flex-col gap-0.5"
+                    className="rounded-none bg-slate-900/90 border border-slate-800 px-3 py-2 flex flex-col gap-0.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-emerald-400 font-semibold">{tc.task}</span>
@@ -293,7 +293,7 @@ function SkhyTamCaseStudyPage() {
                 </div>
               </div>
 
-              <div className="rounded-noneg bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
+              <div className="rounded-none bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span className="flex items-center gap-1.5">
                     <Terminal className="h-3 w-3 text-primary" /> Execute in Field Terminal
@@ -380,13 +380,13 @@ function SkhyTamCaseStudyPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/tutorials"
-              className="inline-flex items-center gap-2 rounded-noneg border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               <span>Interactive Tutorials</span>
             </Link>
             <a
               href="/#installers"
-              className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
             >
               <span>Get Tiered Installers</span>
               <ArrowRight className="h-3.5 w-3.5" />

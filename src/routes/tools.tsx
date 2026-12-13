@@ -114,14 +114,14 @@ function ToolsPage() {
                 href={SKILLS_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-noneg border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+                className="inline-flex items-center gap-2 rounded-none border border-border px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
               >
                 <span>View Skills Repo</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <a
                 href="/#installers"
-                className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <span>Install AI Middleware CLI</span>
               </a>
@@ -140,7 +140,7 @@ function ToolsPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setCategory(cat)}
-                  className={`rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-none px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "bg-primary text-primary-foreground"
                       : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -160,7 +160,7 @@ function ToolsPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search skills, tags, CLI..."
               aria-label="Search skills"
-              className="w-full rounded-noneg border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+              className="w-full rounded-none border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
           </div>
         </section>
@@ -223,7 +223,7 @@ function ToolsPage() {
                         Install via AI Middleware CLI
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-2 rounded-noneg border border-border bg-background px-3 py-2">
+                    <div className="flex items-center justify-between gap-2 rounded-none border border-border bg-background px-3 py-2">
                       <code className="truncate text-[11px] font-mono text-foreground">
                         {tool.installCommand}
                       </code>

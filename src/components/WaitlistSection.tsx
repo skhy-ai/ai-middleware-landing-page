@@ -82,7 +82,7 @@ export function WaitlistSection() {
   }
 
   const fieldClass =
-    "w-full rounded-noneg border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+    "w-full rounded-none border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <section
@@ -135,7 +135,7 @@ export function WaitlistSection() {
                 {submittedData && (
                   <a
                     href={buildWaitlistMailtoUrl(submittedData)}
-                    className="inline-flex items-center justify-center gap-2 rounded-noneg border border-primary/40 bg-primary/10 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/20 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-none border border-primary/40 bg-primary/10 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/20 transition-colors"
                   >
                     <Mail size={15} /> Send Direct Note to {WAITLIST_RECIPIENT_EMAIL}
                   </a>
@@ -143,7 +143,7 @@ export function WaitlistSection() {
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="rounded-noneg border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
+                  className="rounded-none border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary transition-colors"
                 >
                   Submit Another Request
                 </button>
@@ -241,7 +241,7 @@ export function WaitlistSection() {
               </div>
 
               {status === "error" && (
-                <p className="rounded-noneg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                <p className="rounded-none border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
                   {failure}
                 </p>
               )}
@@ -249,7 +249,7 @@ export function WaitlistSection() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full rounded-noneg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="w-full rounded-none bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 {status === "sending"
                   ? `Sending to ${WAITLIST_RECIPIENT_EMAIL}…`

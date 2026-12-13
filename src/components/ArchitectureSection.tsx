@@ -215,7 +215,7 @@ export function ArchitectureSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-indigo-100 text-indigo-700">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-indigo-100 text-indigo-700">
                   <Layers className="h-4.5 w-4.5" />
                 </span>
                 <div>
@@ -236,7 +236,7 @@ export function ArchitectureSection() {
             </div>
 
             <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-              <div className="rounded-noneg border border-indigo-200/80 bg-white/85 p-3">
+              <div className="rounded-none border border-indigo-200/80 bg-white/85 p-3">
                 <div className="flex items-center justify-between gap-1 text-sm font-semibold text-foreground">
                   <span className="flex items-center gap-1.5">
                     <Workflow className="h-4 w-4 text-indigo-600" />
@@ -249,7 +249,7 @@ export function ArchitectureSection() {
                   NetworkX DiGraph &amp; LangGraph Yield-and-Sleep + HITL.
                 </p>
               </div>
-              <div className="rounded-noneg border border-indigo-200/80 bg-white/85 p-3">
+              <div className="rounded-none border border-indigo-200/80 bg-white/85 p-3">
                 <div className="flex items-center justify-between gap-1 text-sm font-semibold text-foreground">
                   <span className="flex items-center gap-1.5">
                     <Zap className="h-4 w-4 text-indigo-600" />
@@ -286,7 +286,7 @@ export function ArchitectureSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-emerald-100 text-emerald-700">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-emerald-100 text-emerald-700">
                   <Database className="h-4.5 w-4.5" />
                 </span>
                 <div>
@@ -302,7 +302,7 @@ export function ArchitectureSection() {
             </div>
 
             <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
-              <div className="rounded-noneg border border-emerald-200/80 bg-white/85 p-3">
+              <div className="rounded-none border border-emerald-200/80 bg-white/85 p-3">
                 <div className="flex items-center justify-between gap-1 text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="h-4 w-4 text-emerald-600" />
@@ -314,7 +314,7 @@ export function ArchitectureSection() {
                   Buckets/S3, Quarantine, 5 Chunkers, Vector DB
                 </p>
               </div>
-              <div className="rounded-noneg border border-emerald-200/80 bg-white/85 p-3">
+              <div className="rounded-none border border-emerald-200/80 bg-white/85 p-3">
                 <div className="flex items-center justify-between gap-1 text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <Radio className="h-4 w-4 text-emerald-600" />
@@ -326,7 +326,7 @@ export function ArchitectureSection() {
                   Ring Buffer, SSE, Webhook Wakeups
                 </p>
               </div>
-              <div className="rounded-noneg border border-emerald-200/80 bg-white/85 p-3">
+              <div className="rounded-none border border-emerald-200/80 bg-white/85 p-3">
                 <div className="flex items-center justify-between gap-1 text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <Network className="h-4 w-4 text-emerald-600" />
@@ -358,7 +358,7 @@ export function ArchitectureSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-sky-100 text-sky-700">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-sky-100 text-sky-700">
                   <RefreshCw className="h-4.5 w-4.5" />
                 </span>
                 <div>
@@ -378,7 +378,7 @@ export function ArchitectureSection() {
 
             {/* Interactive Hot-Swap Routing Selector */}
             <div
-              className="mt-3 rounded-noneg border border-sky-200/90 bg-white/90 p-3.5 space-y-2.5"
+              className="mt-3 rounded-none border border-sky-200/90 bg-white/90 p-3.5 space-y-2.5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -442,7 +442,7 @@ export function ArchitectureSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-amber-100 text-amber-800">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-amber-100 text-amber-800">
                   <Cpu className="h-4.5 w-4.5" />
                 </span>
                 <div>
@@ -458,7 +458,7 @@ export function ArchitectureSection() {
             </div>
 
             <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-              <div className="rounded-noneg border border-amber-200/80 bg-white/85 p-3 space-y-2">
+              <div className="rounded-none border border-amber-200/80 bg-white/85 p-3 space-y-2">
                 <div className="flex items-center justify-between text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <Server className="h-4 w-4 text-amber-700" />
@@ -483,7 +483,7 @@ export function ArchitectureSection() {
                 </div>
               </div>
 
-              <div className="rounded-noneg border border-amber-200/80 bg-white/85 p-3 space-y-2">
+              <div className="rounded-none border border-amber-200/80 bg-white/85 p-3 space-y-2">
                 <div className="flex items-center justify-between text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <DoublewordIcon />
@@ -533,7 +533,7 @@ export function ArchitectureSection() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-slate-200 text-slate-700">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-slate-200 text-slate-700">
                   <HardDrive className="h-4.5 w-4.5" />
                 </span>
                 <div>
@@ -550,7 +550,7 @@ export function ArchitectureSection() {
 
             <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {/* Local Hosting: OS + Machine Type Icons */}
-              <div className="rounded-noneg border border-slate-300/80 bg-white/85 p-3 space-y-2.5">
+              <div className="rounded-none border border-slate-300/80 bg-white/85 p-3 space-y-2.5">
                 <div className="flex items-center justify-between text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <HardDrive className="h-4 w-4 text-slate-700" />
@@ -587,7 +587,7 @@ export function ArchitectureSection() {
               </div>
 
               {/* Multi-Cloud + Tunnel */}
-              <div className="rounded-noneg border border-slate-300/80 bg-white/85 p-3 space-y-2.5">
+              <div className="rounded-none border border-slate-300/80 bg-white/85 p-3 space-y-2.5">
                 <div className="flex items-center justify-between text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
                     <Cloud className="h-4 w-4 text-slate-700" />
@@ -669,7 +669,7 @@ export function ArchitectureSection() {
           </div>
 
           {activePlane.comingSoon && activePlane.comingSoon.length > 0 ? (
-            <div className="space-y-2 rounded-noneg border border-amber-500/30 bg-amber-500/5 p-3">
+            <div className="space-y-2 rounded-none border border-amber-500/30 bg-amber-500/5 p-3">
               <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                 <Sparkles className="h-3.5 w-3.5" />
                 Coming Soon (From ROADMAP.md)

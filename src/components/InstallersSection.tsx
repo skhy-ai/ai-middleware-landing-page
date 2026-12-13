@@ -135,7 +135,7 @@ export function InstallersSection() {
         <a
           href={WHEEL_DOWNLOAD_URL}
           download
-          className="inline-flex items-center gap-2 rounded-noneg border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
+          className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
         >
           <Package className="h-4 w-4 text-primary" />
           <span>Download Wheel (.whl · v0.2.0)</span>
@@ -156,7 +156,7 @@ export function InstallersSection() {
                   type="button"
                   onClick={() => handleSelectOs(osKey)}
                   aria-pressed={selectedOs === osKey}
-                  className={`inline-flex items-center justify-center gap-2 rounded-noneg border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-2 rounded-none border px-3 py-2.5 text-xs font-semibold transition-colors ${
                     selectedOs === osKey
                       ? "border-primary bg-accent text-accent-foreground"
                       : "border-border bg-background text-muted-foreground hover:text-foreground"
@@ -188,7 +188,7 @@ export function InstallersSection() {
                     type="button"
                     onClick={() => setSelectedTierId(tier.id)}
                     aria-pressed={active}
-                    className={`text-left rounded-noneg border p-3 transition-colors ${
+                    className={`text-left rounded-none border p-3 transition-colors ${
                       active
                         ? "border-primary bg-accent/60 ring-1 ring-primary"
                         : "border-border bg-background hover:bg-muted/50"
@@ -249,7 +249,7 @@ export function InstallersSection() {
                     href={activeTier.windowsWizard}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Setup Wizard (.exe)</span>
@@ -260,7 +260,7 @@ export function InstallersSection() {
                   <a
                     href={activeTier.windowsBat}
                     download
-                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Tier .bat Installer</span>
@@ -272,7 +272,7 @@ export function InstallersSection() {
                     href={activeTier.macosPkg}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download macOS Installer (.pkg)</span>
@@ -284,7 +284,7 @@ export function InstallersSection() {
                     href={activeTier.macosBin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Standalone Binary (arm64)</span>
@@ -292,7 +292,7 @@ export function InstallersSection() {
                   <a
                     href={activeTier.unixSh}
                     download
-                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Fallback .sh Script</span>
@@ -304,7 +304,7 @@ export function InstallersSection() {
                     href={activeTier.linuxBin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Standalone Binary (x86_64)</span>
@@ -316,7 +316,7 @@ export function InstallersSection() {
                     href={activeTier.linuxDeb}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Package (.deb)</span>
@@ -325,7 +325,7 @@ export function InstallersSection() {
                     href={activeTier.linuxTar}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Archive (.tar.gz)</span>
@@ -333,7 +333,7 @@ export function InstallersSection() {
                   <a
                     href={activeTier.unixSh}
                     download
-                    className="inline-flex items-center gap-2 rounded-noneg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
+                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Fallback .sh Script</span>
@@ -342,7 +342,7 @@ export function InstallersSection() {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 rounded-noneg bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100">
+            <div className="flex items-center justify-between gap-2 rounded-none bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100">
               <code className="truncate">
                 python setup_installer.py --cli-only {activeTier.cliFlag}
               </code>
@@ -384,7 +384,7 @@ export function InstallersSection() {
               {TUTORIAL_MODULES.map((mod) => (
                 <li
                   key={mod.id}
-                  className="flex items-center justify-between gap-2 rounded-noneg border border-border bg-secondary/40 px-3.5 py-2"
+                  className="flex items-center justify-between gap-2 rounded-none border border-border bg-secondary/40 px-3.5 py-2"
                 >
                   <div className="truncate">
                     <span className="font-mono font-bold text-primary mr-2">{mod.number}</span>
@@ -400,7 +400,7 @@ export function InstallersSection() {
 
           <Link
             to="/tutorials"
-            className="inline-flex items-center justify-center gap-2 rounded-noneg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-none bg-foreground px-5 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90"
           >
             <span>Open Interactive Tutorials</span>
             <ArrowRight className="h-4 w-4" />

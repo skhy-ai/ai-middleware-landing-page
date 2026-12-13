@@ -85,7 +85,7 @@ export function DesktopTeaserSlider() {
 
         <a
           href="#waitlist"
-          className="inline-flex items-center gap-2 rounded-noneg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90 self-start"
+          className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90 self-start"
         >
           <Monitor className="h-4 w-4" />
           <span>Join Dec 15 Desktop Waitlist</span>

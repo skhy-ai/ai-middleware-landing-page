@@ -92,7 +92,7 @@ export function HotSwapShowcaseSection() {
             key={t.id}
             type="button"
             onClick={() => setSelectedTask(t.id)}
-            className={`rounded-noneg border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+            className={`rounded-none border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
               selectedTask === t.id
                 ? "border-primary bg-primary text-primary-foreground shadow-sm"
                 : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -126,7 +126,7 @@ export function HotSwapShowcaseSection() {
             </p>
 
             {/* Simulated Code Block */}
-            <div className="rounded-noneg bg-slate-900 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto space-y-1">
+            <div className="rounded-none bg-slate-900 border border-slate-800 p-4 font-mono text-xs text-slate-200 overflow-x-auto space-y-1">
               <div className="text-slate-500"># 1. Connect to local or VPC Gateway</div>
               <div>
                 <span className="text-sky-400">from</span> aimiddleware{" "}
@@ -165,7 +165,7 @@ export function HotSwapShowcaseSection() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-noneg bg-primary/10 text-primary">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-none bg-primary/10 text-primary">
                   <RefreshCw className="h-4 w-4" />
                 </span>
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary">
@@ -188,7 +188,7 @@ export function HotSwapShowcaseSection() {
                     type="button"
                     onClick={() => setSelectedTargetId(target.id)}
                     aria-pressed={active}
-                    className={`text-left rounded-noneg border p-2.5 transition-all ${
+                    className={`text-left rounded-none border p-2.5 transition-all ${
                       active
                         ? "border-primary bg-accent ring-1 ring-primary shadow-sm"
                         : "border-border bg-background hover:bg-muted/60"
@@ -255,7 +255,7 @@ export function HotSwapShowcaseSection() {
           </div>
 
           {/* Copyable CLI Command */}
-          <div className="rounded-noneg bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
+          <div className="rounded-none bg-slate-950 p-3 font-mono text-xs text-slate-100 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] text-slate-400">
               <span className="flex items-center gap-1.5">
                 <Terminal className="h-3 w-3 text-primary" /> CLI Hot-Swap One-Liner
@@ -288,7 +288,7 @@ export function HotSwapShowcaseSection() {
             <img
               src={SKHY_TAM_CASE_STUDY.sensors[0].imageUrl}
               alt="SKHY-A7 Acoustic Sentinel"
-              className="h-16 w-20 rounded-noneg border border-border object-contain bg-slate-950 p-1 shrink-0"
+              className="h-16 w-20 rounded-none border border-border object-contain bg-slate-950 p-1 shrink-0"
             />
           )}
           <div className="space-y-1">
@@ -303,7 +303,7 @@ export function HotSwapShowcaseSection() {
         </div>
         <Link
           to="/case-studies/skhy-tam"
-          className="inline-flex items-center gap-2 rounded-noneg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 shrink-0"
+          className="inline-flex items-center gap-2 rounded-none bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 shrink-0"
         >
           <span>View SKHY TAM Case Study</span>
           <ArrowRight className="h-3.5 w-3.5" />

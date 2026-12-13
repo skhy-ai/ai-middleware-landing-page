@@ -113,7 +113,7 @@ export function NeedSection() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-noneg bg-primary/10 text-primary">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-none bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <span className="rounded-none border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">

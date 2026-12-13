@@ -108,7 +108,7 @@ export function FeaturesSection() {
                 return (
                   <div
                     key={stage.step}
-                    className="relative rounded-noneg border border-border bg-secondary/50 p-3 flex flex-col gap-1.5"
+                    className="relative rounded-none border border-border bg-secondary/50 p-3 flex flex-col gap-1.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="inline-flex h-6 w-6 items-center justify-center rounded-none bg-primary/10 text-primary">
@@ -134,7 +134,7 @@ export function FeaturesSection() {
             </div>
 
             {/* Hardware Cost / Footprint Comparison Graph */}
-            <div className="rounded-noneg border border-border bg-secondary/30 p-4 space-y-2.5">
+            <div className="rounded-none border border-border bg-secondary/30 p-4 space-y-2.5">
               <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                 <span>COMPUTE FOOTPRINT &amp; COST</span>
                 <span className="text-primary font-semibold">Up to 88% Lower</span>
@@ -162,7 +162,7 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          <div className="rounded-noneg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
+          <div className="rounded-none bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
             <code>aimiddleware recipe run scientific_discovery</code>
           </div>
         </div>
@@ -183,7 +183,7 @@ export function FeaturesSection() {
             <h3 className="font-display text-xl font-bold">Dependency-Ordered Multi-Model DAG</h3>
 
             {/* Visual SVG DAG Graph */}
-            <div className="rounded-noneg border border-border bg-secondary/30 p-3">
+            <div className="rounded-none border border-border bg-secondary/30 p-3">
               <svg
                 viewBox="0 0 520 185"
                 className="w-full h-auto"
@@ -422,7 +422,7 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          <div className="rounded-noneg bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
+          <div className="rounded-none bg-slate-950 text-slate-100 p-3 font-mono text-xs overflow-x-auto">
             <code>aimiddleware pipeline-graph clinical_rag</code>
           </div>
         </div>
@@ -480,7 +480,7 @@ export function FeaturesSection() {
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-noneg bg-primary/10 text-primary">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-primary/10 text-primary">
                     <Icon className="h-4 w-4" />
                   </span>
                   <span className="font-mono text-xs text-muted-foreground">{item.tag}</span>

@@ -156,7 +156,7 @@ export function CliDemoSection() {
 
         <a
           href="#installers"
-          className="inline-flex items-center gap-2 rounded-noneg bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 self-start shrink-0"
+          className="inline-flex items-center gap-2 rounded-none bg-foreground px-4 py-2.5 text-xs font-semibold text-background hover:opacity-90 self-start shrink-0"
         >
           <span>Skip to Tiered Installers</span>
           <ArrowDown className="h-3.5 w-3.5" />
@@ -169,7 +169,7 @@ export function CliDemoSection() {
           <button
             type="button"
             onClick={() => setActiveTab("playback")}
-            className={`inline-flex items-center gap-1.5 rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-none px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "playback"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -181,7 +181,7 @@ export function CliDemoSection() {
           <button
             type="button"
             onClick={() => setActiveTab("snapshots")}
-            className={`inline-flex items-center gap-1.5 rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-none px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "snapshots"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -193,7 +193,7 @@ export function CliDemoSection() {
           <button
             type="button"
             onClick={() => setActiveTab("video")}
-            className={`inline-flex items-center gap-1.5 rounded-noneg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-none px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === "video"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -209,7 +209,7 @@ export function CliDemoSection() {
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
-              className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-none border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -217,7 +217,7 @@ export function CliDemoSection() {
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-none border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Replay</span>
@@ -225,7 +225,7 @@ export function CliDemoSection() {
             <button
               type="button"
               onClick={() => setSpeed((s) => (s === 1 ? 2 : 1))}
-              className="rounded-noneg border border-border bg-card px-2.5 py-1.5 font-mono text-xs font-semibold text-primary hover:bg-muted"
+              className="rounded-none border border-border bg-card px-2.5 py-1.5 font-mono text-xs font-semibold text-primary hover:bg-muted"
             >
               {speed}x
             </button>
@@ -266,7 +266,7 @@ export function CliDemoSection() {
                   key={sc.id}
                   type="button"
                   onClick={() => selectScene(sc)}
-                  className={`rounded-noneg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-none border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "border-primary bg-accent text-accent-foreground ring-1 ring-primary"
                       : "border-border bg-card text-muted-foreground hover:text-foreground"
@@ -343,7 +343,7 @@ export function CliDemoSection() {
               <img
                 src={activeScene.screenshot}
                 alt={`AI Middleware CLI snapshot: ${activeScene.title}`}
-                className="w-full max-w-5xl rounded-noneg border border-slate-800 object-contain shadow-md"
+                className="w-full max-w-5xl rounded-none border border-slate-800 object-contain shadow-md"
               />
             </div>
             <div className="border-t border-border bg-secondary/40 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -354,7 +354,7 @@ export function CliDemoSection() {
               <a
                 href={activeScene.screenshot}
                 download
-                className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
               >
                 <Download className="h-3.5 w-3.5 text-primary" />
                 <span>Download Snapshot PNG</span>
@@ -371,7 +371,7 @@ export function CliDemoSection() {
                 poster={ALL_SCENES[0]?.screenshot ?? "/screenshots/cli-onboarding-sizing.png"}
                 controls
                 playsInline
-                className="w-full rounded-noneg border border-slate-800"
+                className="w-full rounded-none border border-slate-800"
               >
                 Your browser does not support embedded WebM recordings.
               </video>
@@ -388,7 +388,7 @@ export function CliDemoSection() {
               <a
                 href="/recordings/aimiddleware-cli-demo.webm"
                 download
-                className="inline-flex items-center gap-1.5 rounded-noneg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
+                className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
               >
                 <Download className="h-3.5 w-3.5 text-primary" />
                 <span>Download Recording (.webm)</span>

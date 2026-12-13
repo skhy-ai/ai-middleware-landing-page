@@ -101,7 +101,7 @@ export function PartnerProspectusPage() {
 
             <button
               onClick={handlePrint}
-              className="flex items-center gap-2 rounded-noneg bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground shadow-sm hover:opacity-90 active:scale-95 transition-all"
+              className="flex items-center gap-2 rounded-none bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground shadow-sm hover:opacity-90 active:scale-95 transition-all"
               title="Print or export as PDF (exact 2-page document)"
             >
               <Printer size={15} />
@@ -206,7 +206,7 @@ export function PartnerProspectusPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-noneg bg-cyan-500/10 text-cyan-400">
+                      <div className="p-1.5 rounded-none bg-cyan-500/10 text-cyan-400">
                         <Cpu size={18} />
                       </div>
                       <h3 className="font-bold text-base">Vidur AI Gateway</h3>
@@ -235,7 +235,7 @@ export function PartnerProspectusPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-noneg bg-emerald-500/10 text-emerald-400">
+                      <div className="p-1.5 rounded-none bg-emerald-500/10 text-emerald-400">
                         <ShieldCheck size={18} />
                       </div>
                       <h3 className="font-bold text-base">DataC Acquisition & Hygiene</h3>
@@ -264,7 +264,7 @@ export function PartnerProspectusPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-noneg bg-purple-500/10 text-purple-400">
+                      <div className="p-1.5 rounded-none bg-purple-500/10 text-purple-400">
                         <Radio size={18} />
                       </div>
                       <h3 className="font-bold text-base">DataS Streaming Telemetry</h3>
@@ -293,7 +293,7 @@ export function PartnerProspectusPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-noneg bg-amber-500/10 text-amber-400">
+                      <div className="p-1.5 rounded-none bg-amber-500/10 text-amber-400">
                         <Brain size={18} />
                       </div>
                       <h3 className="font-bold text-base">aimiddleware Orchestrator</h3>
@@ -431,7 +431,7 @@ export function PartnerProspectusPage() {
             {/* Track 1 */}
             <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-noneg bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-none bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">
                   <ShieldCheck size={20} />
                 </div>
                 <div>
@@ -453,7 +453,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Defense%20Integrator%20Track"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-none bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors whitespace-nowrap"
                 >
                   Inquire Prime Track
                 </a>
@@ -463,7 +463,7 @@ export function PartnerProspectusPage() {
             {/* Track 2 */}
             <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-cyan-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-noneg bg-cyan-500/10 text-cyan-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-none bg-cyan-500/10 text-cyan-400 shrink-0 mt-0.5">
                   <Cpu size={20} />
                 </div>
                 <div>
@@ -485,7 +485,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Hardware%20OEM%20Certification"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-none bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors whitespace-nowrap"
                 >
                   Certify Hardware
                 </a>
@@ -495,7 +495,7 @@ export function PartnerProspectusPage() {
             {/* Track 3 */}
             <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-emerald-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-noneg bg-emerald-500/10 text-emerald-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-none bg-emerald-500/10 text-emerald-400 shrink-0 mt-0.5">
                   <Server size={20} />
                 </div>
                 <div>
@@ -517,7 +517,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Compute%20Provider%20Integration"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-none bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
                 >
                   Connect GPU Cloud
                 </a>
@@ -527,7 +527,7 @@ export function PartnerProspectusPage() {
             {/* Track 4 */}
             <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-purple-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-noneg bg-purple-500/10 text-purple-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-none bg-purple-500/10 text-purple-400 shrink-0 mt-0.5">
                   <Workflow size={20} />
                 </div>
                 <div>
@@ -551,7 +551,7 @@ export function PartnerProspectusPage() {
                   href="https://github.com/ai-middleware"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-purple-500/10 text-purple-400 border border-purple-500/30 hover:bg-purple-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-none bg-purple-500/10 text-purple-400 border border-purple-500/30 hover:bg-purple-500/20 transition-colors whitespace-nowrap"
                 >
                   Explore Task SDK
                 </a>
@@ -561,7 +561,7 @@ export function PartnerProspectusPage() {
             {/* Track 5 */}
             <div className="rounded-none border border-border bg-background/70 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-amber-500/40 transition-colors">
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-noneg bg-amber-500/10 text-amber-400 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-none bg-amber-500/10 text-amber-400 shrink-0 mt-0.5">
                   <Globe size={20} />
                 </div>
                 <div>
@@ -583,7 +583,7 @@ export function PartnerProspectusPage() {
               <div className="shrink-0 flex items-center gap-2 md:self-center">
                 <a
                   href="mailto:partners@ai-middleware.io?subject=Enterprise%20Reseller%20Program"
-                  className="text-xs font-semibold px-3 py-1.5 rounded-noneg bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-none bg-amber-500/10 text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
                 >
                   Join Reseller Network
                 </a>
@@ -687,7 +687,7 @@ export function PartnerProspectusPage() {
                 <span className="text-muted-foreground font-mono">Ready to initiate a pilot?</span>
                 <a
                   href="mailto:partners@ai-middleware.io?subject=New%20Partner%20Inquiry%20-%20AI%20Middleware"
-                  className="rounded-noneg bg-primary px-3 py-1.5 font-bold text-primary-foreground text-xs hover:opacity-90 transition-opacity"
+                  className="rounded-none bg-primary px-3 py-1.5 font-bold text-primary-foreground text-xs hover:opacity-90 transition-opacity"
                 >
                   Contact Partner Team
                 </a>
