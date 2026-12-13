@@ -44,7 +44,7 @@ export const Route = createFileRoute("/tutorials")({
           "@type": "HowTo",
           name: "AI Middleware Operator Guides: Sovereign Pipelines & Offline Scientific MCP Chat",
           description:
-            "7 interactive tutorials covering hardware-tier onboarding, DataC hygiene, DataS streaming, NetworkX pipelines, route hot-swapping, and air-gapped Scientific MCP.",
+            "8 interactive tutorials covering hardware-tier onboarding, the 5-hub CLI wizard, DataC hygiene, DataS streaming, NetworkX pipelines, route hot-swapping, CLI slash commands, and air-gapped Scientific MCP.",
           url: "https://aimiddleware.io/tutorials",
         }),
       },

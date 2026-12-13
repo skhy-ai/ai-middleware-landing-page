@@ -148,6 +148,7 @@ Explore interactive step-by-step walkthroughs on the web portal at **`/tutorials
 | **05** | AI Gateway, FreeToken MoE & Intelligence Hub CLI Chat | `Gateway & UI` | 6 min |
 | **06** | Full-Stack Launch (`:8000`–`:8003`) & Desktop Studio Cockpit | `Gateway & UI` | 5 min |
 | **07** | **Invoking MCP from Chat: Offline Scientific & Engineering Vidur** | `MCP & Scientific` | **8 min** |
+| **08** | **CLI Command Reference, Network Modes & Troubleshooting** (5-hub wizard map, chat slash commands, daemon/vault recovery) | `Gateway & UI` | **7 min** |
 
 ---
 

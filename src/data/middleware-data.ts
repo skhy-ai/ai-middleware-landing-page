@@ -591,7 +591,7 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
     number: "01",
     category: "Setup",
     title: "CLI Quickstart, Onboarding & Post-Quantum Vault",
-    duration: "5 min",
+    duration: "7 min",
     prerequisites: "Python 3.10–3.12 or standalone tier executable",
     summary:
       "Install the tiered aimiddleware CLI, configure LLM providers & cloud accounts, and seal credentials in the Hybrid Post-Quantum Vault.",
@@ -599,41 +599,36 @@ export const TUTORIAL_MODULES: TutorialModule[] = [
       {
         heading: "1. Install from public dist wheel or standalone executable",
         detail:
-          "Download the pre-built wheel or tier-specific executable from the Installers section. Running aimiddleware with no arguments opens the interactive command center.",
+          "Download the pre-built wheel or tier-specific executable from the Installers section. Running aimiddleware with no arguments opens the Interactive Command Center: five grouped hubs (quickstart/chat/recipes, models, tasks/vault, diagnostics, advanced setup). On an interactive terminal it auto-starts the background daemons (:8000–:8003) on launch; press [b] in any submenu to go back, [0] to exit.",
         command: "pip install ai_middleware-0.2.0-py3-none-any.whl && aimiddleware",
         expectedOutput: `=======================================================
   AI MIDDLEWARE - INTERACTIVE COMMAND CENTER
 =======================================================
-  [1] Install CLI to System PATH
-  [2] Onboarding & Hardware-Tier Wizard (Setup / Reconfigure)
-  [3] System Status, FreeToken Memory & Microservices Health
-  [4] Search, Download & Host Models (Provider + HF + Auto-Route)
-  [5] Interactive Chat (Active Models / Load Downloaded)
-  [6] Run an Orchestration Recipe (Model-Aligned)
-  [7] Create a New Recipe (Generator based on generic_e2e)
-  [8] Manage Tasks, Routing & Pipeline DAG (1:1 / 1:N)
-  [9] List & Replay Auto-Saved Projects
-  [10] Quantum Vault & Local Key Details
-  [11] Run a CLI Subcommand (or '--help')
-  [12] Stop / Restart Background Daemons
+  [1] Quickstart Model -> Chat & Recipes (Simplest Start)
+  [2] Models, Paths & Cache Cleanup (Search / Delete / HF Cache)
+  [3] Tasks, Routing, Projects & Quantum Vault
+  [4] Daemons, Status & Diagnostics (Health / Scan Missing APIs / Logs)
+  [5] Advanced Setup & Infrastructure (Onboard / Cloud / MCP / Firewall / CLI)
   [0] Exit
 -------------------------------------------------------
-Select option [0-12]:`,
+Select option [0-5]:`,
         tip: "On Windows, double-clicking aimiddleware.exe launches the same interactive menu without activating a virtualenv.",
       },
       {
         heading: "2. Run the interactive onboarding wizard",
         detail:
-          "Configure Anthropic, OpenAI, Gemini, Bedrock, Hugging Face, or Doubleword plus cloud targets and SQLite/PostgreSQL/Supabase storage.",
+          "The wizard first detects your hardware tier and prints why it recommends that bundle/engine (plus the recommended local chat model; CPU-only machines are offered OpenVINO conversion). You then pick a workload pattern (interactive vs async/batch — async recommends Doubleword), multi-select LLM services in Step 1/3 (comma-separated numbers, 'b' skips), cloud accounts in Step 2/3, and a database in Step 3/3. Credentials are sealed in the Hybrid Post-Quantum Vault and provider models are synced into the registry. Re-run any time via Hub [5] → [1] to reconfigure.",
         command: "aimiddleware onboard",
-        expectedOutput: `=======================================================
-  AI MIDDLEWARE - ONBOARDING & HARDWARE-TIER WIZARD
-=======================================================
-  [Hardware Tier] Tier 2 (16GB VRAM + 64GB RAM) -> FreeToken MoE
-  [LLM Providers] anthropic, doubleword, huggingface
-  [Database]      sqlite (local) / postgresql
+        expectedOutput: `[HARDWARE TIER] Tier 2 - 16GB VRAM + 64GB RAM workstation
+  Why:              Dedicated GPU + host RAM headroom for hybrid MoE inference
+  Primary Engine:   FreeToken MoE
+  Tier Bundle:      --bundle tier2-3-freetoken
+  Recommended Chat: Qwen/Qwen3.6-35B-A3B-NVFP4
+
+[Step 1/3] Select AI / LLM Services you use (comma-separated, e.g. 1,3 or 'b' to skip):
 ✓ Provider models registered into model_specs
-✓ Credentials encrypted in .ai_middleware.pqc.vault`,
+✓ Credentials encrypted in .ai_middleware.pqc.vault
+✓ Database configured (sqlite local / postgresql / supabase)`,
       },
       {
         heading: "3. Inspect hardware tier & seal credentials",
@@ -666,6 +661,18 @@ Select option [0-12]:`,
   "algorithm": "ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM",
   "vault_file": ".ai_middleware.pqc.vault"
 }`,
+      },
+      {
+        heading: "4. Tour the five hubs (where everything lives)",
+        detail:
+          "Every interactive flow is one of five hubs — learn this map once and you never hunt for a command again. Type [b] (or back / 0) at any submenu prompt to return to the previous menu, and Invalid option: ... simply re-asks. Hub [5] → [6] also offers a raw subcommand prompt (aimiddleware> ...) where any one-shot CLI command can be typed inside the wizard.",
+        command: "aimiddleware  # choose [1]-[5], then press b to go back",
+        expectedOutput: `[1] Quickstart: load local model & chat · interactive chat · run recipe · create recipe
+[2] Models: list registered · search/download/host · inspect paths & HF cache · delete model · test health
+[3] Tasks (list/add/edit/delete/DAG graph) · saved projects · Quantum Vault (lock/unlock/inspect/reveal/keys)
+[4] Diagnostics: system status & plane health · stop/restart daemons · scan missing APIs · CLI interaction logs
+[5] Advanced: onboarding wizard · cloud options · MCP & Skills gateway · network/firewall · install to PATH · raw subcommand`,
+        tip: "New to the CLI? Start at Hub [1] → [1] Quickstart (loads a local model and opens chat) — see Module 08 for the equivalent one-shot subcommands if you prefer scripting.",
       },
     ],
   },
@@ -925,6 +932,33 @@ ai> DataC isolates untrusted files in data/quarantine/ before chunking...`,
   "openvino_auto_convert": true
 }`,
       },
+      {
+        heading: "4. Drive chat with slash commands (full cheat sheet)",
+        detail:
+          "Inside interactive chat every action is a slash command — type /help any time to print this exact list. Sessions persist server-side (Vidur :8000) and are shared with Desktop Studio, so /load in the terminal and the same conversation in the UI stay in sync. Attach skills per session with /skill add, connect MCP servers with /mcp, and inspect the last turn's raw tool JSON with /traces.",
+        command: "aimiddleware chat  # then type: /help",
+        expectedOutput: `Intelligence Hub Slash Commands:
+  /sessions                 List persistent chat sessions
+  /new [title]              Create and switch to a new session
+  /load <id_or_index>       Load an existing session & print recent history
+  /rename <title>           Rename the active session
+  /delete <id>              Delete a session
+  /models                   List available models from /api/v2/models
+  /model <id_or_index>      Switch active model
+  /skills [query]           List/search Agentic Skills & active session skills
+  /skill add <slug>         Attach a skill to the active session
+  /skill remove <slug>      Detach a skill from the active session
+  /skill install <slug>     Install a skill into the registry
+  /mcp                      Show connected MCP servers & tools
+  /mcp catalog [query]      Browse MCP server directory
+  /mcp connect <id>         Connect a catalog MCP server
+  /mcp disconnect <name>    Disconnect an MCP server
+  /mcp tools                List discovered MCP tools
+  /mcp call <srv> <tool> [json]  Execute an MCP tool directly
+  /traces                   Show tool execution traces from last turn
+  /exit | b                 Return to menu`,
+        tip: "Your prompt is `you>` in CLI chat; Desktop Studio shows the same conversation with `ai>` replies. Unknown slash commands print a hint instead of crashing — `/help` is always the fastest recovery.",
+      },
     ],
   },
   {
@@ -1034,6 +1068,68 @@ you> /traces
         expectedOutput: `[UI] Operational Cockpit -> http://localhost:5173
 ✓ Intelligence Hub: Session synced with active skill chips & Live Telemetry MCP traces
 ✓ MCP Gateway: aimiddleware-science-eng [CONNECTED] (7 tools ready)`,
+      },
+    ],
+  },
+  {
+    id: "cli-reference-troubleshooting",
+    number: "08",
+    category: "Gateway & UI",
+    title: "CLI Command Reference, Network Modes & Troubleshooting",
+    duration: "7 min",
+    prerequisites: "Modules 01 & 05",
+    summary:
+      "The complete one-shot subcommand map behind the wizard hubs, how to switch connectivity/firewall modes safely, and how to recover when daemons, ports, or the vault misbehave.",
+    steps: [
+      {
+        heading: "1. One-shot subcommands (everything the wizard wraps)",
+        detail:
+          "Every wizard hub action is a thin wrapper around a scriptable subcommand — use these in scripts and CI. Run aimiddleware --help once to see the live list on your build; the groups below match the current CLI exactly.",
+        command: "aimiddleware --help",
+        expectedOutput: `status · tier-detect · vram-pool      System telemetry, hardware tier, VRAM pool
+serve · launch · install · onboard    Daemons, full-stack launch, PATH install, re-onboard
+models · pull · hosts · routing       Catalog/download, model pull, cloud hosts, route swaps
+tasks · pipeline · pipeline-graph     Task CRUD (1:1 / 1:N), DAG runs, NetworkX graph
+recipe · projects · missions          Recipes, saved projects, long-horizon missions
+datac · stream · knowledge            Buckets/quarantine/chunking, telemetry SSE, TrustGraph KG
+skills · mcp · chat                   Agentic skills, MCP gateway, Intelligence Hub chat
+ft · tg                               FreeToken MoE engine, TrustGraph tg-* suite
+vault · network · firewall · cloud-cli  PQC vault, connectivity modes, OS firewall, hyperscaler CLIs
+scan-apis · tiers · openvino          Missing-API scan, tier catalogue, CPU OpenVINO toggle`,
+        tip: "Inside the wizard, Hub [5] → [6] runs any subcommand at an `aimiddleware>` prompt — handy for trying flags interactively before scripting them.",
+      },
+      {
+        heading: "2. Switch network mode & OS firewall (air-gap controls)",
+        detail:
+          "Three connectivity modes: online (unrestricted), model-download-only (recommended while provisioning — Hugging Face/Ollama allowlisted, inbound non-loopback blocked), and air-gapped (full offline lockout via HF_HUB_OFFLINE=1 plus OS firewall: Windows Defender/netsh, Linux ufw/iptables, macOS pf). Use Hub [5] → [4] or the network/firewall subcommands; applying rules may trigger UAC/sudo elevation.",
+        command:
+          "aimiddleware network status && aimiddleware firewall apply",
+        expectedOutput: `{
+  "mode": "model-download-only",
+  "outbound_allowlist": ["huggingface.co", "*.hf.co", "ollama.com"],
+  "inbound": "loopback-only",
+  "firewall": "applied (Windows Defender / ufw / pf)"
+}
+✓ Firewall rules applied — air-gap posture enforced`,
+        tip: "Finish downloads first, then switch to air-gapped for field/lab runs. Reset with Hub [5] → [4] → [7] if a rule ever blocks a legitimate endpoint; add private registries as custom allowed domains instead of switching fully online.",
+      },
+      {
+        heading: "3. Recover daemons, ports & a locked vault",
+        detail:
+          "Daemons (:8000 Vidur, :8001 DataS, :8002 DataC, :8003 Orchestrator) auto-start on interactive launch and persist their active ports in .aimiddleware_daemons.json so CLI and Desktop Studio stay in sync across restarts. If a port is busy or a plane looks stale: check status, stop/restart from Hub [4], then re-check health. Vault reveals require an unlocked vault — unlock via Hub [3] → [3] → [3] Unlock Vault (or aimiddleware vault unlock) before inspecting/revealing keys.",
+        command: "aimiddleware status && aimiddleware tier-detect",
+        expectedOutput: `=======================================================
+  AI MIDDLEWARE COMMAND CENTER - SYSTEM TELEMETRY
+=======================================================
+  :8000  🟢 [ONLINE]   Vidur AI Execution Gateway
+  :8001  🟢 [ONLINE]   DataS Telemetry & Streaming Engine
+  :8002  🟢 [ONLINE]   DataC Acquisition & Hygiene Engine
+  :8003  🟢 [ONLINE]   aimiddleware Orchestrator Control Plane
+  [HARDWARE TIER] Tier 2 - 16GB VRAM + 64GB RAM workstation
+-------------------------------------------------------
+  [4] Diagnostics -> [1] for this status · [2] Stop / Restart Background Daemons
+  Set AIMIDDLEWARE_NO_AUTO_DAEMON=1 to suppress auto-start in scripts`,
+        tip: "Still stuck? Hub [4] → scan missing APIs lists unconfigured providers with the exact env var each needs, and CLI interaction logs capture every menu choice for support escalation.",
       },
     ],
   },
