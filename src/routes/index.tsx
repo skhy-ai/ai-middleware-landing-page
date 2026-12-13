@@ -17,17 +17,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title:
-          "AI Middleware — Host Locally or in Your Private Cloud. Change Models Anytime. Zero Downtime.",
+        title: "AI Middleware — Host Locally or in Your Private Cloud. Zero Downtime, Zero Trust.",
       },
       {
         name: "description",
         content:
-          "Host your model locally or in your private cloud environment. Change models anytime without changing model endpoints in your applications — zero downtime, zero-trust architecture across 6 regulated industries. Powered by AI Gateway (formerly Vidur), FreeToken MoE, DataC, and DataS.",
+          "Host locally or in your private cloud. Change models anytime with no endpoint changes in your apps — zero downtime, zero-trust architecture across 6 regulated industries.",
       },
       {
         property: "og:title",
-        content: "AI Middleware — Host Locally or in Your Private Cloud. Zero Downtime. Zero Trust.",
+        content: "AI Middleware — Host Locally or in Your Private Cloud. Zero Downtime, Zero Trust.",
       },
       {
         property: "og:description",
@@ -123,14 +122,14 @@ function Index() {
                 <span>ZERO TRUST · SOVEREIGN INFERENCE · v0.2.0</span>
               </div>
 
-              <h1 className="font-display text-4xl font-bold tracking-tight sm:text-6xl">
-                Host your model locally or in your private cloud environment.{" "}
-                <span className="text-primary">Change models anytime</span> without changing model
-                endpoints in your applications. Zero downtime. Zero trust architecture.
+              <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl">
+                Host locally or in your private cloud.
+                <span className="block text-primary">Change models anytime — zero downtime, zero trust.</span>
               </h1>
 
               <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                Zero-trust architecture for sovereign AI — modular middleware powered by{" "}
+                Zero-trust architecture for sovereign AI: swap models without touching application
+                endpoints. Modular middleware powered by{" "}
                 <strong className="font-semibold text-foreground">AI Gateway</strong> (formerly
                 Vidur), <strong className="font-semibold text-foreground">FreeToken MoE</strong>,{" "}
                 <strong className="font-semibold text-foreground">DataC</strong> (Data Collection),{" "}
