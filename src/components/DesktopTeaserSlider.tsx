@@ -73,7 +73,7 @@ export function DesktopTeaserSlider() {
         <div className="max-w-2xl space-y-2.5">
           <div className="inline-flex items-center gap-2 rounded-none border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>DESKTOP STUDIO TEASER · DEC 15, 2026</span>
+            <span>DESKTOP STUDIO TEASER · JAN 15, 2027</span>
           </div>
           <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Preview the AI Middleware Desktop Cockpit
@@ -88,7 +88,7 @@ export function DesktopTeaserSlider() {
           className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90 self-start"
         >
           <Monitor className="h-4 w-4" />
-          <span>Join Dec 15 Desktop Waitlist</span>
+          <span>Join Jan 15, 2027 Desktop Waitlist</span>
         </a>
       </div>
 

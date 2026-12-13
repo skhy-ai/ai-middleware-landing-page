@@ -18,7 +18,7 @@
 ---
 
 > [!NOTE]
-> **Desktop Studio Cockpit** launches **Dec 15, 2026** (waitlist open on the landing page). All CLI and Desktop Studio features share the exact same Vidur HTTP API (`:8000`–`:8003`) for unified persistent chat sessions, Agentic Skills, and MCP tool execution. The [`/tools`](./src/routes/tools.tsx) page catalogs all **30 installable agentic skills** from [`skhy-ai/ai-middleware-skills`](https://github.com/skhy-ai/ai-middleware-skills) (regenerate with `node scripts/gen-tools-data.cjs`).
+> **Desktop Studio Cockpit** launches **Jan 15, 2027** (waitlist open on the landing page). All CLI and Desktop Studio features share the exact same Vidur HTTP API (`:8000`–`:8003`) for unified persistent chat sessions, Agentic Skills, and MCP tool execution. The [`/tools`](./src/routes/tools.tsx) page catalogs all **30 installable agentic skills** from [`skhy-ai/ai-middleware-skills`](https://github.com/skhy-ai/ai-middleware-skills) (regenerate with `node scripts/gen-tools-data.cjs`).
 
 ---
 

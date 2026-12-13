@@ -5,7 +5,7 @@
 ## Key Capabilities & Answer Engine Quick Facts
 
 - **What is AI Middleware?**
-  AI Middleware is a 5-plane sovereign AI runtime comprising **AI Gateway (Vidur :8000)**, **DataS Streaming Telemetry (:8001)**, **DataC Acquisition & Malware Hygiene (:8002)**, **Orchestrator DAG Control Plane (:8003)**, and a **Post-Quantum Credential Vault** (ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM). v0.2.0 released Dec 7, 2026; Desktop Studio Cockpit launches Dec 15, 2026.
+  AI Middleware is a 5-plane sovereign AI runtime comprising **AI Gateway (Vidur :8000)**, **DataS Streaming Telemetry (:8001)**, **DataC Acquisition & Malware Hygiene (:8002)**, **Orchestrator DAG Control Plane (:8003)**, and a **Post-Quantum Credential Vault** (ML-KEM-768-Hybrid-SHA3 + X25519 + AES-256-GCM). v0.2.0 released Dec 7, 2026; Desktop Studio Cockpit launches Jan 15, 2027 (waitlist open).
 - **How does Model & Host Hot-Swapping work?**
   Applications call semantic **Task Contracts** (`client.execute(task="code.review")`) instead of hardcoded vendor SDKs or URLs. Operators can switch models and compute hosts atomically via `aimiddleware route swap --task <task> --host <local|apple-mlx|aws-bedrock|doubleword|gcp-azure> --model <model_id>` with zero downtime and zero application code edits.
 - **Can AI Middleware run 100% air-gapped after downloading models?**

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import {
   INSTALLER_TIERS,
+  isLatestInstallerAvailable,
   OS_SCRIPTS,
   OS_TIERS,
   TUTORIAL_MODULES,
@@ -57,6 +58,52 @@ const TIER_ICONS: Record<InstallerTier["id"], typeof Cpu> = {
   "tier5-6-datacenter": Server,
 };
 
+// Download button gated on latest-build availability: enabled only where a
+// rebuilt v0.2.0 installer exists; otherwise rendered disabled as "Rebuilding".
+function InstallerButton({
+  href,
+  available,
+  primary,
+  children,
+}: {
+  href: string;
+  available: boolean;
+  primary?: boolean;
+  children: React.ReactNode;
+}) {
+  const baseClass = `inline-flex items-center gap-2 rounded-none px-4 py-2 text-xs font-semibold transition-colors ${
+    primary
+      ? "bg-primary text-primary-foreground"
+      : "border border-border bg-background text-foreground"
+  }`;
+  if (!available) {
+    return (
+      <button
+        type="button"
+        disabled
+        aria-disabled="true"
+        title="Latest build in progress — download will enable when the rebuilt installer is published"
+        className={`${baseClass} opacity-50 cursor-not-allowed`}
+      >
+        {children}
+        <span className="rounded-none bg-muted px-1.5 py-0.5 font-mono text-[10px] uppercase">
+          Rebuilding
+        </span>
+      </button>
+    );
+  }
+  const isLocal = href.startsWith("/");
+  return (
+    <a
+      href={href}
+      {...(isLocal ? { download: true } : { target: "_blank", rel: "noreferrer" })}
+      className={`${baseClass} ${primary ? "hover:opacity-90" : "hover:bg-muted"}`}
+    >
+      {children}
+    </a>
+  );
+}
+
 export function InstallersSection() {
   const [selectedOs, setSelectedOs] = useState<OsKey>("windows");
   const [selectedTierId, setSelectedTierId] = useState<InstallerTier["id"]>("core");
@@ -65,6 +112,22 @@ export function InstallersSection() {
   const availableTiers = INSTALLER_TIERS.filter((t) => t.supportedOs.includes(selectedOs));
   const activeTier = availableTiers.find((t) => t.id === selectedTierId) ?? availableTiers[0];
   const osInfo = OS_SCRIPTS[selectedOs];
+  const latestAvailable = activeTier ? isLatestInstallerAvailable(activeTier.id, selectedOs) : false;
+  // Landing LFS media URLs (files live in this repo under public/downloads and
+  // are pruned from the web build output, so they are served via Git LFS media).
+  const isCore = activeTier?.id === "core";
+  const LFS_MEDIA =
+    "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads";
+  const localWindowsWizard = `${LFS_MEDIA}/installers/windows/aimiddleware-${activeTier?.id}-cli-setup-x64-0.2.0.exe`;
+  const localMacosPkg = `${LFS_MEDIA}/installers/macos/aimiddleware-${activeTier?.id}-macos-arm64-0.2.0.pkg`;
+  const localMacosBin = isCore
+    ? `${LFS_MEDIA}/cli/aimiddleware-macos-arm64`
+    : `${LFS_MEDIA}/cli/${activeTier?.id}/aimiddleware-${activeTier?.id}-macos-arm64`;
+  const localLinuxBin = isCore
+    ? `${LFS_MEDIA}/cli/aimiddleware-linux-x86_64`
+    : `${LFS_MEDIA}/cli/${activeTier?.id}/aimiddleware-${activeTier?.id}-linux-x86_64`;
+  const localLinuxDeb = `${LFS_MEDIA}/installers/linux/aimiddleware-${activeTier?.id}-linux-amd64-0.2.0.deb`;
+  const localLinuxTar = `${LFS_MEDIA}/installers/linux/aimiddleware-${activeTier?.id}-linux-x86_64-0.2.0.tar.gz`;
   if (!activeTier) {
     return null;
   }
@@ -211,6 +274,17 @@ export function InstallersSection() {
                     <p className="mt-0.5 font-mono text-[10px] text-primary/90 line-clamp-1">
                       {tier.engines}
                     </p>
+                    <p
+                      className={`mt-1 font-mono text-[10px] ${
+                        isLatestInstallerAvailable(tier.id, selectedOs)
+                          ? "text-emerald-600"
+                          : "text-amber-600"
+                      }`}
+                    >
+                      {isLatestInstallerAvailable(tier.id, selectedOs)
+                        ? "● Latest build available"
+                        : "○ Rebuilding latest build"}
+                    </p>
                   </button>
                 );
               })}
@@ -245,18 +319,13 @@ export function InstallersSection() {
             <div className="flex flex-wrap gap-2.5">
               {selectedOs === "windows" ? (
                 <>
-                  <a
-                    href={activeTier.windowsWizard}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
-                  >
+                  <InstallerButton href={localWindowsWizard} available={latestAvailable} primary>
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Setup Wizard (.exe)</span>
                     <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
-                  </a>
+                  </InstallerButton>
                   <a
                     href={activeTier.windowsBat}
                     download
@@ -268,27 +337,17 @@ export function InstallersSection() {
                 </>
               ) : selectedOs === "macos" ? (
                 <>
-                  <a
-                    href={activeTier.macosPkg}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
-                  >
+                  <InstallerButton href={localMacosPkg} available={latestAvailable} primary>
                     <Download className="h-3.5 w-3.5" />
                     <span>Download macOS Installer (.pkg)</span>
                     <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
-                  </a>
-                  <a
-                    href={activeTier.macosBin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
-                  >
+                  </InstallerButton>
+                  <InstallerButton href={localMacosBin} available={latestAvailable}>
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Standalone Binary (arm64)</span>
-                  </a>
+                  </InstallerButton>
                   <a
                     href={activeTier.unixSh}
                     download
@@ -300,36 +359,21 @@ export function InstallersSection() {
                 </>
               ) : (
                 <>
-                  <a
-                    href={activeTier.linuxBin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-none bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
-                  >
+                  <InstallerButton href={localLinuxBin} available={latestAvailable} primary>
                     <Download className="h-3.5 w-3.5" />
                     <span>Standalone Binary (x86_64)</span>
                     <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
-                  </a>
-                  <a
-                    href={activeTier.linuxDeb}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
-                  >
+                  </InstallerButton>
+                  <InstallerButton href={localLinuxDeb} available={latestAvailable}>
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Package (.deb)</span>
-                  </a>
-                  <a
-                    href={activeTier.linuxTar}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
-                  >
+                  </InstallerButton>
+                  <InstallerButton href={localLinuxTar} available={latestAvailable}>
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Archive (.tar.gz)</span>
-                  </a>
+                  </InstallerButton>
                   <a
                     href={activeTier.unixSh}
                     download

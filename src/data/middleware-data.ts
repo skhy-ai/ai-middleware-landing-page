@@ -439,6 +439,26 @@ const GITHUB_RELEASES_BASE =
 const GITHUB_LFS_CLI_BASE =
   "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads/cli";
 
+// Latest rebuilt v0.2.0 installer availability per tier/OS (post Actions rebuild
+// + landing transfer). Download buttons are enabled only where this is true;
+// Linux tier1/2-3/5-6 packages exceed the 2GB Release/LFS single-file limit and
+// are still being rebuilt as split parts, so they stay disabled until then.
+export const LATEST_INSTALLER_AVAILABILITY: Record<
+  InstallerTier["id"],
+  Record<OsKey, boolean>
+> = {
+  core: { windows: true, linux: true, macos: true },
+  "tier0-cpu": { windows: true, linux: true, macos: true },
+  "tier1-edge-gpu": { windows: true, linux: false, macos: false },
+  "tier2-3-freetoken": { windows: true, linux: false, macos: false },
+  "tier4-apple-mlx": { windows: false, linux: false, macos: true },
+  "tier5-6-datacenter": { windows: true, linux: false, macos: false },
+};
+
+export function isLatestInstallerAvailable(tierId: InstallerTier["id"], os: OsKey): boolean {
+  return LATEST_INSTALLER_AVAILABILITY[tierId][os];
+}
+
 export const OS_TIERS: Record<OsKey, InstallerTier["id"][]> = {
   windows: ["core", "tier0-cpu", "tier1-edge-gpu", "tier2-3-freetoken", "tier5-6-datacenter"],
   macos: ["core", "tier0-cpu", "tier4-apple-mlx"],
