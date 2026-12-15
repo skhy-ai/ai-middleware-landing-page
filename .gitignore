@@ -42,3 +42,6 @@ Thumbs.db
 
 # Wrangler
 .wrangler/
+
+# Netlify build output
+.netlify/

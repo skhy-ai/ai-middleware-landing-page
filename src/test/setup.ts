@@ -1,7 +1,5 @@
-import * as matchers from "@testing-library/jest-dom/matchers";
-import { expect } from "vitest";
-
-expect.extend(matchers);
+// Registers jest-dom matchers with Vitest's expect (and augments its types).
+import "@testing-library/jest-dom/vitest";
 
 Object.defineProperty(window, "scrollTo", {
   writable: true,
@@ -20,4 +18,17 @@ Object.defineProperty(window, "matchMedia", {
     removeEventListener: () => {},
     dispatchEvent: () => {},
   }),
+});
+
+// jsdom has no ResizeObserver; recharts' ResponsiveContainer needs one.
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+Object.defineProperty(globalThis, "ResizeObserver", {
+  writable: true,
+  configurable: true,
+  value: ResizeObserverStub,
 });

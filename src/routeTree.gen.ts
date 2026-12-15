@@ -11,9 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as StatsRouteImport } from './routes/stats'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TutorialsRouteImport } from './routes/tutorials'
 import { Route as CaseStudiesSkhyTamRouteImport } from './routes/case-studies.skhy-tam'
+import { Route as ApiAnalyticsDownloadsRouteImport } from './routes/api/analytics/downloads'
+import { Route as ApiAnalyticsSummaryRouteImport } from './routes/api/analytics/summary'
+import { Route as ApiAnalyticsVisitRouteImport } from './routes/api/analytics/visit'
+import { Route as ApiDownloadArtifactIdRouteImport } from './routes/api/download/$artifactId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const PartnerRoute = PartnerRouteImport.update({
   id: '/partner',
   path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsRoute = StatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToolsRoute = ToolsRouteImport.update({
@@ -40,50 +50,114 @@ const CaseStudiesSkhyTamRoute = CaseStudiesSkhyTamRouteImport.update({
   path: '/case-studies/skhy-tam',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAnalyticsDownloadsRoute = ApiAnalyticsDownloadsRouteImport.update({
+  id: '/api/analytics/downloads',
+  path: '/api/analytics/downloads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyticsSummaryRoute = ApiAnalyticsSummaryRouteImport.update({
+  id: '/api/analytics/summary',
+  path: '/api/analytics/summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyticsVisitRoute = ApiAnalyticsVisitRouteImport.update({
+  id: '/api/analytics/visit',
+  path: '/api/analytics/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDownloadArtifactIdRoute = ApiDownloadArtifactIdRouteImport.update({
+  id: '/api/download/$artifactId',
+  path: '/api/download/$artifactId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/stats': typeof StatsRoute
   '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
   '/case-studies/skhy-tam': typeof CaseStudiesSkhyTamRoute
+  '/api/analytics/downloads': typeof ApiAnalyticsDownloadsRoute
+  '/api/analytics/summary': typeof ApiAnalyticsSummaryRoute
+  '/api/analytics/visit': typeof ApiAnalyticsVisitRoute
+  '/api/download/$artifactId': typeof ApiDownloadArtifactIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/stats': typeof StatsRoute
   '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
   '/case-studies/skhy-tam': typeof CaseStudiesSkhyTamRoute
+  '/api/analytics/downloads': typeof ApiAnalyticsDownloadsRoute
+  '/api/analytics/summary': typeof ApiAnalyticsSummaryRoute
+  '/api/analytics/visit': typeof ApiAnalyticsVisitRoute
+  '/api/download/$artifactId': typeof ApiDownloadArtifactIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/stats': typeof StatsRoute
   '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
   '/case-studies/skhy-tam': typeof CaseStudiesSkhyTamRoute
+  '/api/analytics/downloads': typeof ApiAnalyticsDownloadsRoute
+  '/api/analytics/summary': typeof ApiAnalyticsSummaryRoute
+  '/api/analytics/visit': typeof ApiAnalyticsVisitRoute
+  '/api/download/$artifactId': typeof ApiDownloadArtifactIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/partner' | '/tools' | '/tutorials' | '/case-studies/skhy-tam'
+    | '/'
+    | '/partner'
+    | '/stats'
+    | '/tools'
+    | '/tutorials'
+    | '/case-studies/skhy-tam'
+    | '/api/analytics/downloads'
+    | '/api/analytics/summary'
+    | '/api/analytics/visit'
+    | '/api/download/$artifactId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/partner' | '/tools' | '/tutorials' | '/case-studies/skhy-tam'
+  to:
+    | '/'
+    | '/partner'
+    | '/stats'
+    | '/tools'
+    | '/tutorials'
+    | '/case-studies/skhy-tam'
+    | '/api/analytics/downloads'
+    | '/api/analytics/summary'
+    | '/api/analytics/visit'
+    | '/api/download/$artifactId'
   id:
     | '__root__'
     | '/'
     | '/partner'
+    | '/stats'
     | '/tools'
     | '/tutorials'
     | '/case-studies/skhy-tam'
+    | '/api/analytics/downloads'
+    | '/api/analytics/summary'
+    | '/api/analytics/visit'
+    | '/api/download/$artifactId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PartnerRoute: typeof PartnerRoute
+  StatsRoute: typeof StatsRoute
   ToolsRoute: typeof ToolsRoute
   TutorialsRoute: typeof TutorialsRoute
   CaseStudiesSkhyTamRoute: typeof CaseStudiesSkhyTamRoute
+  ApiAnalyticsDownloadsRoute: typeof ApiAnalyticsDownloadsRoute
+  ApiAnalyticsSummaryRoute: typeof ApiAnalyticsSummaryRoute
+  ApiAnalyticsVisitRoute: typeof ApiAnalyticsVisitRoute
+  ApiDownloadArtifactIdRoute: typeof ApiDownloadArtifactIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -100,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/partner'
       fullPath: '/partner'
       preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats': {
+      id: '/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tools': {
@@ -123,15 +204,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaseStudiesSkhyTamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/analytics/downloads': {
+      id: '/api/analytics/downloads'
+      path: '/api/analytics/downloads'
+      fullPath: '/api/analytics/downloads'
+      preLoaderRoute: typeof ApiAnalyticsDownloadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analytics/summary': {
+      id: '/api/analytics/summary'
+      path: '/api/analytics/summary'
+      fullPath: '/api/analytics/summary'
+      preLoaderRoute: typeof ApiAnalyticsSummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analytics/visit': {
+      id: '/api/analytics/visit'
+      path: '/api/analytics/visit'
+      fullPath: '/api/analytics/visit'
+      preLoaderRoute: typeof ApiAnalyticsVisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/download/$artifactId': {
+      id: '/api/download/$artifactId'
+      path: '/api/download/$artifactId'
+      fullPath: '/api/download/$artifactId'
+      preLoaderRoute: typeof ApiDownloadArtifactIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PartnerRoute: PartnerRoute,
+  StatsRoute: StatsRoute,
   ToolsRoute: ToolsRoute,
   TutorialsRoute: TutorialsRoute,
   CaseStudiesSkhyTamRoute: CaseStudiesSkhyTamRoute,
+  ApiAnalyticsDownloadsRoute: ApiAnalyticsDownloadsRoute,
+  ApiAnalyticsSummaryRoute: ApiAnalyticsSummaryRoute,
+  ApiAnalyticsVisitRoute: ApiAnalyticsVisitRoute,
+  ApiDownloadArtifactIdRoute: ApiDownloadArtifactIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
