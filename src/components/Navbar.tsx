@@ -19,6 +19,7 @@ const ROUTE_LINKS = [
   { label: "Tutorials", to: "/tutorials" },
   { label: "Tools", to: "/tools" },
   { label: "Case Study", to: "/case-studies/skhy-tam" },
+  { label: "Live Stats", to: "/stats" },
 ] as const;
 
 export function Navbar() {

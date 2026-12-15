@@ -97,6 +97,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/stats" className="hover:text-foreground transition-colors">
+                  Live Stats &amp; Downloads
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://github.com/skhy-ai/ai-middleware-landing-page/issues/new"
                   target="_blank"
@@ -134,7 +139,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
-          <p>© 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD (202601038169 / 1700264-U). Licensed under AGPL-3.0.</p>
+          <p>
+            © 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD (202601038169 / 1700264-U). Licensed
+            under AGPL-3.0.
+          </p>
           <p className="font-mono">v0.2.0 · Released Dec 7, 2026</p>
         </div>
       </div>

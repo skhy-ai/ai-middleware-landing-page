@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -125,7 +126,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
-      { rel: "alternate", type: "text/plain", href: "/llms.txt", title: "LLM & Answer Engine Context" },
+      {
+        rel: "alternate",
+        type: "text/plain",
+        href: "/llms.txt",
+        title: "LLM & Answer Engine Context",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -155,6 +161,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <AnalyticsTracker />
     </QueryClientProvider>
   );
 }

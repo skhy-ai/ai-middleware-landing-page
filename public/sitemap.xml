@@ -63,6 +63,14 @@
     <priority>0.90</priority>
   </url>
 
+  <!-- Public analytics: visitor locations map + per-installer download counters (updated every minute) -->
+  <url>
+    <loc>https://aimiddleware.io/stats</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.70</priority>
+  </url>
+
   <!-- AEO Machine-Readable Knowledge Manifest for LLMs & Answer Engines -->
   <url>
     <loc>https://aimiddleware.io/llms.txt</loc>

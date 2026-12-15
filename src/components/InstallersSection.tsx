@@ -22,10 +22,12 @@ import {
   OS_SCRIPTS,
   OS_TIERS,
   TUTORIAL_MODULES,
-  WHEEL_DOWNLOAD_URL,
   type InstallerTier,
   type OsKey,
 } from "@/data/middleware-data";
+import { getArtifactsForTierOs, trackedDownloadUrl } from "@/data/download-artifacts";
+import { useDownloadCounts } from "@/lib/analytics/client";
+import { formatCount } from "@/lib/format";
 
 function WindowsIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -58,17 +60,43 @@ const TIER_ICONS: Record<InstallerTier["id"], typeof Cpu> = {
   "tier5-6-datacenter": Server,
 };
 
+// Live download counter shown next to each action. `undefined` means the
+// analytics request has not resolved yet, so we render a dash instead of a
+// misleading zero.
+function DownloadCount({
+  count,
+  primary,
+}: {
+  count: number | undefined;
+  primary?: boolean | undefined;
+}) {
+  const tone = primary
+    ? "bg-primary-foreground/15 text-primary-foreground/80"
+    : "bg-muted text-muted-foreground";
+
+  return (
+    <span
+      title={count === undefined ? "Download count loading" : `${formatCount(count)} downloads`}
+      className={`rounded-none px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums ${tone}`}
+    >
+      {formatCount(count)}
+    </span>
+  );
+}
+
 // Download button gated on latest-build availability: enabled only where a
 // rebuilt v0.2.0 installer exists; otherwise rendered disabled as "Rebuilding".
 function InstallerButton({
   href,
   available,
   primary,
+  count,
   children,
 }: {
   href: string;
   available: boolean;
-  primary?: boolean;
+  primary?: boolean | undefined;
+  count?: number | undefined;
   children: React.ReactNode;
 }) {
   const baseClass = `inline-flex items-center gap-2 rounded-none px-4 py-2 text-xs font-semibold transition-colors ${
@@ -92,14 +120,13 @@ function InstallerButton({
       </button>
     );
   }
-  const isLocal = href.startsWith("/");
+
+  // Tracked links stay on this origin: the route records the click and redirects
+  // to the real file, so the browser downloads without leaving the page.
   return (
-    <a
-      href={href}
-      {...(isLocal ? { download: true } : { target: "_blank", rel: "noreferrer" })}
-      className={`${baseClass} ${primary ? "hover:opacity-90" : "hover:bg-muted"}`}
-    >
+    <a href={href} className={`${baseClass} ${primary ? "hover:opacity-90" : "hover:bg-muted"}`}>
       {children}
+      <DownloadCount count={count} primary={primary} />
     </a>
   );
 }
@@ -108,29 +135,30 @@ export function InstallersSection() {
   const [selectedOs, setSelectedOs] = useState<OsKey>("windows");
   const [selectedTierId, setSelectedTierId] = useState<InstallerTier["id"]>("core");
   const [copied, setCopied] = useState(false);
+  const { data: counts } = useDownloadCounts();
 
   const availableTiers = INSTALLER_TIERS.filter((t) => t.supportedOs.includes(selectedOs));
   const activeTier = availableTiers.find((t) => t.id === selectedTierId) ?? availableTiers[0];
   const osInfo = OS_SCRIPTS[selectedOs];
-  const latestAvailable = activeTier ? isLatestInstallerAvailable(activeTier.id, selectedOs) : false;
-  // Landing LFS media URLs (files live in this repo under public/downloads and
-  // are pruned from the web build output, so they are served via Git LFS media).
-  const isCore = activeTier?.id === "core";
-  const LFS_MEDIA =
-    "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads";
-  const localWindowsWizard = `${LFS_MEDIA}/installers/windows/aimiddleware-${activeTier?.id}-cli-setup-x64-0.2.0.exe`;
-  const localMacosPkg = `${LFS_MEDIA}/installers/macos/aimiddleware-${activeTier?.id}-macos-arm64-0.2.0.pkg`;
-  const localMacosBin = isCore
-    ? `${LFS_MEDIA}/cli/aimiddleware-macos-arm64`
-    : `${LFS_MEDIA}/cli/${activeTier?.id}/aimiddleware-${activeTier?.id}-macos-arm64`;
-  const localLinuxBin = isCore
-    ? `${LFS_MEDIA}/cli/aimiddleware-linux-x86_64`
-    : `${LFS_MEDIA}/cli/${activeTier?.id}/aimiddleware-${activeTier?.id}-linux-x86_64`;
-  const localLinuxDeb = `${LFS_MEDIA}/installers/linux/aimiddleware-${activeTier?.id}-linux-amd64-0.2.0.deb`;
-  const localLinuxTar = `${LFS_MEDIA}/installers/linux/aimiddleware-${activeTier?.id}-linux-x86_64-0.2.0.tar.gz`;
+  const latestAvailable = activeTier
+    ? isLatestInstallerAvailable(activeTier.id, selectedOs)
+    : false;
+
   if (!activeTier) {
     return null;
   }
+
+  // Every link resolves through the artifact catalog so the browser hits the
+  // tracked redirect route instead of the raw LFS media URL.
+  const tierArtifacts = getArtifactsForTierOs(activeTier.id, selectedOs);
+  const artifactByFormat = new Map(tierArtifacts.map((artifact) => [artifact.format, artifact]));
+  const countFor = (artifactId?: string): number | undefined => {
+    if (!counts || !artifactId) return undefined;
+    return counts.byArtifact[artifactId] ?? 0;
+  };
+  const tierTotal = counts
+    ? tierArtifacts.reduce((sum, artifact) => sum + (counts.byArtifact[artifact.id] ?? 0), 0)
+    : undefined;
 
   const handleSelectOs = (osKey: OsKey) => {
     setSelectedOs(osKey);
@@ -196,12 +224,12 @@ export function InstallersSection() {
         </div>
 
         <a
-          href={WHEEL_DOWNLOAD_URL}
-          download
+          href={trackedDownloadUrl("wheel")}
           className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
         >
           <Package className="h-4 w-4 text-primary" />
           <span>Download Wheel (.whl · v0.2.0)</span>
+          <DownloadCount count={countFor("wheel")} />
         </a>
       </div>
 
@@ -238,7 +266,8 @@ export function InstallersSection() {
                 2. Select Hardware Tier Bundle
               </span>
               <span className="text-[11px] font-mono text-muted-foreground">
-                {availableTiers.length} tier{availableTiers.length > 1 ? "s" : ""} supported on {osInfo.label}
+                {availableTiers.length} tier{availableTiers.length > 1 ? "s" : ""} supported on{" "}
+                {osInfo.label}
               </span>
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -319,7 +348,12 @@ export function InstallersSection() {
             <div className="flex flex-wrap gap-2.5">
               {selectedOs === "windows" ? (
                 <>
-                  <InstallerButton href={localWindowsWizard} available={latestAvailable} primary>
+                  <InstallerButton
+                    href={trackedDownloadUrl(artifactByFormat.get("exe")?.id ?? "core.windows.exe")}
+                    available={latestAvailable}
+                    count={countFor(artifactByFormat.get("exe")?.id)}
+                    primary
+                  >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Setup Wizard (.exe)</span>
                     <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
@@ -327,63 +361,123 @@ export function InstallersSection() {
                     </span>
                   </InstallerButton>
                   <a
-                    href={activeTier.windowsBat}
-                    download
+                    href={trackedDownloadUrl(artifactByFormat.get("bat")?.id ?? "core.windows.bat")}
                     className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Tier .bat Installer</span>
+                    <DownloadCount count={countFor(artifactByFormat.get("bat")?.id)} />
                   </a>
                 </>
               ) : selectedOs === "macos" ? (
                 <>
-                  <InstallerButton href={localMacosPkg} available={latestAvailable} primary>
+                  <InstallerButton
+                    href={trackedDownloadUrl(artifactByFormat.get("pkg")?.id ?? "core.macos.pkg")}
+                    available={latestAvailable}
+                    count={countFor(artifactByFormat.get("pkg")?.id)}
+                    primary
+                  >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download macOS Installer (.pkg)</span>
                     <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
                   </InstallerButton>
-                  <InstallerButton href={localMacosBin} available={latestAvailable}>
+                  <InstallerButton
+                    href={trackedDownloadUrl(
+                      artifactByFormat.get("binary")?.id ?? "core.macos.binary",
+                    )}
+                    available={latestAvailable}
+                    count={countFor(artifactByFormat.get("binary")?.id)}
+                  >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Standalone Binary (arm64)</span>
                   </InstallerButton>
                   <a
-                    href={activeTier.unixSh}
-                    download
+                    href={trackedDownloadUrl(artifactByFormat.get("sh")?.id ?? "core.macos.sh")}
                     className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Fallback .sh Script</span>
+                    <DownloadCount count={countFor(artifactByFormat.get("sh")?.id)} />
                   </a>
                 </>
               ) : (
                 <>
-                  <InstallerButton href={localLinuxBin} available={latestAvailable} primary>
+                  <InstallerButton
+                    href={trackedDownloadUrl(
+                      artifactByFormat.get("binary")?.id ?? "core.linux.binary",
+                    )}
+                    available={latestAvailable}
+                    count={countFor(artifactByFormat.get("binary")?.id)}
+                    primary
+                  >
                     <Download className="h-3.5 w-3.5" />
                     <span>Standalone Binary (x86_64)</span>
                     <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
                       Beta
                     </span>
                   </InstallerButton>
-                  <InstallerButton href={localLinuxDeb} available={latestAvailable}>
+                  <InstallerButton
+                    href={trackedDownloadUrl(artifactByFormat.get("deb")?.id ?? "core.linux.deb")}
+                    available={latestAvailable}
+                    count={countFor(artifactByFormat.get("deb")?.id)}
+                  >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Package (.deb)</span>
                   </InstallerButton>
-                  <InstallerButton href={localLinuxTar} available={latestAvailable}>
+                  <InstallerButton
+                    href={trackedDownloadUrl(
+                      artifactByFormat.get("tar.gz")?.id ?? "core.linux.tar.gz",
+                    )}
+                    available={latestAvailable}
+                    count={countFor(artifactByFormat.get("tar.gz")?.id)}
+                  >
                     <Download className="h-3.5 w-3.5 text-primary" />
                     <span>Archive (.tar.gz)</span>
                   </InstallerButton>
                   <a
-                    href={activeTier.unixSh}
-                    download
+                    href={trackedDownloadUrl(artifactByFormat.get("sh")?.id ?? "core.linux.sh")}
                     className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
                   >
                     <Terminal className="h-3.5 w-3.5 text-primary" />
                     <span>Fallback .sh Script</span>
+                    <DownloadCount count={countFor(artifactByFormat.get("sh")?.id)} />
                   </a>
                 </>
               )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>
+                  <strong className="font-semibold text-foreground">
+                    {formatCount(counts?.total)}
+                  </strong>{" "}
+                  total downloads
+                </span>
+                <span aria-hidden="true" className="text-border">
+                  ·
+                </span>
+                <span>
+                  {activeTier.name} on {osInfo.label}:{" "}
+                  <strong className="font-semibold text-foreground">
+                    {formatCount(tierTotal)}
+                  </strong>
+                </span>
+              </span>
+              {counts ? (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-none border px-2 py-0.5 ${
+                    counts.seeded
+                      ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                      : "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  }`}
+                >
+                  <span aria-hidden="true">{counts.seeded ? "○" : "●"}</span>
+                  {counts.seeded ? "Sample data (dev)" : "Live counts"}
+                </span>
+              ) : null}
             </div>
 
             <div className="flex items-center justify-between gap-2 rounded-none bg-slate-950 px-3 py-2 font-mono text-xs text-slate-100">
