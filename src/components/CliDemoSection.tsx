@@ -200,7 +200,7 @@ export function CliDemoSection() {
             }`}
           >
             <Film className="h-3.5 w-3.5" />
-            <span>Recorded Video (.webm)</span>
+            <span>Recorded Video (.mp4)</span>
           </button>
         </div>
 
@@ -367,13 +367,13 @@ export function CliDemoSection() {
           <div className="rounded-none border border-border bg-card shadow-sm overflow-hidden">
             <div className="bg-slate-950 p-3 sm:p-4">
               <video
-                src="/recordings/aimiddleware-cli-demo.webm"
+                src="/recordings/aimiddleware-cli-demo.mp4"
                 poster={ALL_SCENES[0]?.screenshot ?? "/screenshots/cli-onboarding-sizing.png"}
                 controls
                 playsInline
                 className="w-full rounded-none border border-slate-800"
               >
-                Your browser does not support embedded WebM recordings.
+                Your browser does not support embedded MP4 recordings.
               </video>
             </div>
             <div className="border-t border-border bg-secondary/40 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -386,12 +386,12 @@ export function CliDemoSection() {
                 </p>
               </div>
               <a
-                href="/recordings/aimiddleware-cli-demo.webm"
+                href="/recordings/aimiddleware-cli-demo.mp4"
                 download
                 className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
               >
                 <Download className="h-3.5 w-3.5 text-primary" />
-                <span>Download Recording (.webm)</span>
+                <span>Download Recording (.mp4)</span>
               </a>
             </div>
           </div>
