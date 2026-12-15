@@ -21,7 +21,7 @@ export const TOTALS_KEY = "totals";
 export const DAY_PREFIX = "day/";
 export const SEEN_PREFIX = "seen/";
 
-export const MAX_WRITE_ATTEMPTS = 5;
+export const MAX_WRITE_ATTEMPTS = 10;
 
 export function dayKey(date: string): string {
   return `${DAY_PREFIX}${date}`;

@@ -230,33 +230,49 @@ export async function getDownloadCounts(): Promise<DownloadCounts> {
 }
 
 type WaitUntil = (promise: Promise<unknown>) => void;
+type GetContextFn = () => { waitUntil?: WaitUntil } | undefined | null;
 
-let waitUntilCache: WaitUntil | null | undefined;
+let getContextPromise: Promise<GetContextFn | null> | undefined;
 
+/** Cached ONLY at the module level: importing is cheap to reuse, contexts are not. */
+function loadGetContext(): Promise<GetContextFn | null> {
+  if (!getContextPromise) {
+    getContextPromise = (async () => {
+      try {
+        // Loaded lazily so the module never enters a browser bundle and so a
+        // missing Netlify context simply falls back to awaiting the write.
+        const { getContext } = await import("@netlify/functions");
+        return typeof getContext === "function" ? (getContext as GetContextFn) : null;
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return getContextPromise;
+}
+
+/**
+ * Resolves the CURRENT invocation's `waitUntil`. The result is deliberately
+ * never cached: a Netlify context belongs to one invocation, and registering
+ * background work on an earlier request's `waitUntil` can silently drop the
+ * write when this invocation's isolate freezes after responding.
+ */
 async function resolveWaitUntil(): Promise<WaitUntil | null> {
-  if (waitUntilCache !== undefined) return waitUntilCache;
-
   const legacyContext = (globalThis as { Netlify?: { context?: { waitUntil?: WaitUntil } } })
     .Netlify?.context;
   if (typeof legacyContext?.waitUntil === "function") {
-    waitUntilCache = legacyContext.waitUntil.bind(legacyContext);
-    return waitUntilCache;
+    return legacyContext.waitUntil.bind(legacyContext);
   }
 
+  const getContext = await loadGetContext();
   try {
-    // Loaded lazily so the module never enters a browser bundle and so a
-    // missing Netlify context simply falls back to awaiting the write.
-    const { getContext } = await import("@netlify/functions");
-    const context = getContext();
-    waitUntilCache =
-      typeof context?.waitUntil === "function"
-        ? (context.waitUntil as WaitUntil).bind(context)
-        : null;
+    const context = getContext?.();
+    return typeof context?.waitUntil === "function"
+      ? (context.waitUntil as WaitUntil).bind(context)
+      : null;
   } catch {
-    waitUntilCache = null;
+    return null;
   }
-
-  return waitUntilCache;
 }
 
 /**

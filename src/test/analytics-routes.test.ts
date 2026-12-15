@@ -271,7 +271,7 @@ describe("GET /api/download/:artifactId", () => {
 });
 
 describe("analytics JSON endpoints", () => {
-  it("serves download counts with CDN caching", async () => {
+  it("serves download counts without CDN caching", async () => {
     const { service, handlers } = await loadModules();
 
     await service.recordDownloadEvent({
@@ -287,7 +287,7 @@ describe("analytics JSON endpoints", () => {
     const body = await response.json();
 
     expect(response.status).toBe(200);
-    expect(response.headers.get("cache-control")).toContain("stale-while-revalidate");
+    expect(response.headers.get("cache-control")).toContain("no-store");
     expect(body.total).toBe(1);
     expect(body.byArtifact.wheel).toBe(1);
     expect(body.byTier.wheel).toBe(1);

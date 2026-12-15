@@ -17,7 +17,9 @@ export const ALLOWED_RANGE_DAYS = [7, 30, 90] as const;
 export const DEFAULT_RANGE_DAYS = 30;
 
 const NO_STORE = "no-store, max-age=0";
-const PUBLIC_CACHE = "public, max-age=60, stale-while-revalidate=300";
+// Analytics JSON is never CDN-cached: a cached empty payload once made live
+// counters appear to vanish. Freshness comes from the short in-isolate
+// caches above, which writes invalidate immediately.
 const NOINDEX = "noindex, nofollow";
 const RESPONSE_CACHE_MS = 60_000;
 const RESPONSE_CACHE_MAX_ENTRIES = 8;
@@ -113,8 +115,7 @@ export async function handleVisitRequest(request: Request): Promise<Response> {
   );
 
   // The same isolate may serve the dashboard right after this beacon; drop its
-  // cached reads so the new view is visible immediately (the CDN still has its
-  // own 60s window, which is intentional).
+  // cached reads so the new view is visible immediately.
   clearHandlerCaches();
 
   return noContent();
@@ -149,7 +150,7 @@ export async function handleDownloadsRequest(): Promise<Response> {
   const cached = cachedResponse("downloads");
   if (cached) return cached;
 
-  const response = json(await getDownloadCounts(), 200, PUBLIC_CACHE);
+  const response = json(await getDownloadCounts(), 200, NO_STORE);
   rememberResponse("downloads", response);
   return response.clone();
 }
@@ -162,7 +163,7 @@ export async function handleSummaryRequest(request: Request): Promise<Response> 
   const cached = cachedResponse(key);
   if (cached) return cached;
 
-  const response = json(await getSummary(rangeDays), 200, PUBLIC_CACHE);
+  const response = json(await getSummary(rangeDays), 200, NO_STORE);
   rememberResponse(key, response);
   return response.clone();
 }
