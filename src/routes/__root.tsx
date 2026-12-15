@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Route models to 22 domain skills, stream live telemetry, sanitize incoming data, and orchestrate stateful multi-agent DAGs on your own infrastructure. Live since Dec 7, 2026.",
+          "Route models to 22 domain skills, stream live telemetry, sanitize incoming data, and orchestrate stateful multi-agent DAGs on your own infrastructure. Live since Dec 15, 2026.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "AI Middleware" },
@@ -110,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Route models, build 22 domain task pipelines, sanitize data streams, and orchestrate stateful long-horizon agents. v0.2.0 live Dec 7, 2026.",
+          "Route models, build 22 domain task pipelines, sanitize data streams, and orchestrate stateful long-horizon agents. v0.2.0 live Dec 15, 2026.",
       },
     ],
     links: [

@@ -143,7 +143,7 @@ export function Footer() {
             © 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD (202601038169 / 1700264-U). Licensed
             under AGPL-3.0.
           </p>
-          <p className="font-mono">v0.2.0 · Released Dec 7, 2026</p>
+          <p className="font-mono">v0.2.0 · Released Dec 15, 2026</p>
         </div>
       </div>
     </footer>

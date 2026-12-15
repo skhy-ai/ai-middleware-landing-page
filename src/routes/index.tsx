@@ -47,7 +47,7 @@ export const Route = createFileRoute("/")({
           name: "AI Middleware",
           applicationCategory: "DeveloperApplication",
           operatingSystem: "Windows, Linux, macOS",
-          releaseDate: "2026-12-07",
+          releaseDate: "2026-12-15",
           description:
             "Modular, hardware-aware AI middleware framework featuring AI Gateway (formerly Vidur), FreeToken MoE, DataC data hygiene, DataS streaming, Knowledge Graph, and aimiddleware orchestrator.",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
