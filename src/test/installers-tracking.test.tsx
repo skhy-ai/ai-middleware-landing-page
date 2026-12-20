@@ -90,12 +90,10 @@ describe("Installer download tracking", () => {
     expect(screen.getByRole("link", { name: /Tier \.bat Installer/ }).getAttribute("href")).toBe(
       trackedDownloadUrl("core.windows.bat"),
     );
-    expect(screen.getByRole("link", { name: /Download Wheel/ }).getAttribute("href")).toBe(
-      trackedDownloadUrl("wheel"),
-    );
+    expect(screen.queryByRole("link", { name: /Download Wheel/ })).toBeNull();
 
     const hrefs = trackedHrefs(container);
-    expect(hrefs.length).toBeGreaterThanOrEqual(3);
+    expect(hrefs.length).toBeGreaterThanOrEqual(2);
 
     for (const href of hrefs) {
       const id = decodeURIComponent(href.replace("/api/download/", ""));
@@ -148,7 +146,7 @@ describe("Installer download tracking", () => {
 
     // The installer links still work even with no analytics backend.
     await waitFor(() => {
-      expect(trackedHrefs(container).length).toBeGreaterThanOrEqual(3);
+      expect(trackedHrefs(container).length).toBeGreaterThanOrEqual(2);
     });
 
     expect(screen.getByText(/total downloads/).textContent).toContain("—");
@@ -172,8 +170,6 @@ describe("Installer download tracking", () => {
     for (const href of trackedHrefs(container)) {
       const id = decodeURIComponent(href.replace("/api/download/", ""));
       const artifact = getDownloadArtifact(id);
-      // The wheel sits outside the tier panel and is always offered.
-      if (artifact?.tierId === "wheel") continue;
       expect(artifact?.tierId).toBe("tier1-edge-gpu");
     }
 

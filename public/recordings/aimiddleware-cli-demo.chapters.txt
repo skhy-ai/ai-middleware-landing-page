@@ -1,0 +1,16 @@
+00:02 AI Middleware CLI — Unified Command Suite
+00:13 Onboarding & Tier Sizing — this machine
+00:24 Interactive Command Center (14 workflows)
+00:35 Telemetry & Microservice Health :8000-:8003
+00:46 Quantum Vault — locked reads, masked inspect
+00:57 Model Search & Compute Fit
+01:08 Cloud Fleet Catalog — AWS EC2/Spot + Serverless
+01:20 Agentic Skills Registry (117 skills)
+01:31 Chat Playground (CLI) — local model loaded: SmolLM2-360M GGUF
+01:42 Skills Demo — Agent Browser attached to chat session
+01:53 Scientific MCP Tools + Orbital Mechanics Call
+02:04 Define Custom Task Contract
+02:15 Task Routing Registry — live defaults & overrides
+02:26 Air-Gap Network Policy — model-download-only
+02:37 Odoo CRM Sandbox — TrustGraph Ontology
+02:48 Run Recipe — generic_e2e end-to-end finale

@@ -8,7 +8,9 @@ import {
   Cpu,
   Route,
   MessageSquareCode,
-  Workflow,
+  Cloud,
+  Database,
+  Rocket,
 } from "lucide-react";
 
 const SLIDES = [
@@ -39,17 +41,33 @@ const SLIDES = [
     id: "chat",
     title: "Intelligence Hub",
     caption:
-      "Sovereign multi-turn chat with on-demand local model loading and active-model inspection.",
+      "Sovereign multi-turn chat with on-demand local model loading, attachable agent skills, and auto-compacting context.",
     src: "/screenshots/desktop-chat.png",
     icon: MessageSquareCode,
   },
   {
-    id: "dag",
-    title: "Missions & Brain (DAG)",
+    id: "cloud",
+    title: "Cloud Compute Fleet",
     caption:
-      "Interactive NetworkX task pipeline graph with automatic VRAM-guarded sequential execution.",
-    src: "/screenshots/desktop-dag.png",
-    icon: Workflow,
+      "VM and serverless provisioning across AWS, Azure, and GCP — Bedrock, Vertex AI, and Azure AI serverless endpoints at $0.00/hr idle.",
+    src: "/screenshots/desktop-cloud.png",
+    icon: Cloud,
+  },
+  {
+    id: "datac",
+    title: "DataC Hygiene + DataS Live",
+    caption:
+      "Acquire, adaptively chunk, and quarantine data with live DataS telemetry, Open-Meteo, USGS, Frankfurter, and Hacker News feeds.",
+    src: "/screenshots/desktop-datac.png",
+    icon: Database,
+  },
+  {
+    id: "onboarding",
+    title: "Setup Cockpit",
+    caption:
+      "One-minute onboarding: pick your role, size frontier models to your hardware tier, attach skills, and connect providers.",
+    src: "/screenshots/desktop-onboarding.png",
+    icon: Rocket,
   },
 ] as const;
 

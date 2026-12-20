@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:02.533 --> 00:00:13.669
+AI Middleware CLI — Unified Command Suite
+
+2
+00:00:13.669 --> 00:00:24.768
+Onboarding & Tier Sizing — this machine
+
+3
+00:00:24.768 --> 00:00:35.780
+Interactive Command Center (14 workflows)
+
+4
+00:00:35.780 --> 00:00:46.642
+Telemetry & Microservice Health :8000-:8003
+
+5
+00:00:46.642 --> 00:00:57.713
+Quantum Vault — locked reads, masked inspect
+
+6
+00:00:57.713 --> 00:01:08.898
+Model Search & Compute Fit
+
+7
+00:01:08.898 --> 00:01:20.034
+Cloud Fleet Catalog — AWS EC2/Spot + Serverless
+
+8
+00:01:20.034 --> 00:01:31.419
+Agentic Skills Registry (117 skills)
+
+9
+00:01:31.419 --> 00:01:42.031
+Chat Playground (CLI) — local model loaded: SmolLM2-360M GGUF
+
+10
+00:01:42.031 --> 00:01:53.248
+Skills Demo — Agent Browser attached to chat session
+
+11
+00:01:53.248 --> 00:02:04.301
+Scientific MCP Tools + Orbital Mechanics Call
+
+12
+00:02:04.301 --> 00:02:15.165
+Define Custom Task Contract
+
+13
+00:02:15.165 --> 00:02:26.233
+Task Routing Registry — live defaults & overrides
+
+14
+00:02:26.233 --> 00:02:37.290
+Air-Gap Network Policy — model-download-only
+
+15
+00:02:37.290 --> 00:02:48.404
+Odoo CRM Sandbox — TrustGraph Ontology
+
+16
+00:02:48.404 --> 00:02:59.625
+Run Recipe — generic_e2e end-to-end finale

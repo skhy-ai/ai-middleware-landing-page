@@ -5,7 +5,6 @@ import {
   Terminal,
   BookOpen,
   ArrowRight,
-  Package,
   Check,
   Copy,
   Layers,
@@ -222,15 +221,6 @@ export function InstallersSection() {
             </span>
           </div>
         </div>
-
-        <a
-          href={trackedDownloadUrl("wheel")}
-          className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
-        >
-          <Package className="h-4 w-4 text-primary" />
-          <span>Download Wheel (.whl · v0.2.0)</span>
-          <DownloadCount count={countFor("wheel")} />
-        </a>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
