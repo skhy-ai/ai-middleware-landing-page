@@ -332,7 +332,7 @@ describe("analytics JSON endpoints", () => {
       const body = await response.json();
       expect(body.rangeDays).toBe(expected);
       expect(body.series).toHaveLength(expected);
-      expect(body.artifacts.length).toBe(40);
+      expect(body.artifacts.length).toBe(35);
     }
   });
 

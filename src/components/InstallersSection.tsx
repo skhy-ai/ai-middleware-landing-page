@@ -337,28 +337,18 @@ export function InstallersSection() {
 
             <div className="flex flex-wrap gap-2.5">
               {selectedOs === "windows" ? (
-                <>
-                  <InstallerButton
-                    href={trackedDownloadUrl(artifactByFormat.get("exe")?.id ?? "core.windows.exe")}
-                    available={latestAvailable}
-                    count={countFor(artifactByFormat.get("exe")?.id)}
-                    primary
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    <span>Download Setup Wizard (.exe)</span>
-                    <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
-                      Beta
-                    </span>
-                  </InstallerButton>
-                  <a
-                    href={trackedDownloadUrl(artifactByFormat.get("bat")?.id ?? "core.windows.bat")}
-                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
-                  >
-                    <Terminal className="h-3.5 w-3.5 text-primary" />
-                    <span>Tier .bat Installer</span>
-                    <DownloadCount count={countFor(artifactByFormat.get("bat")?.id)} />
-                  </a>
-                </>
+                <InstallerButton
+                  href={trackedDownloadUrl(artifactByFormat.get("exe")?.id ?? "core.windows.exe")}
+                  available={latestAvailable}
+                  count={countFor(artifactByFormat.get("exe")?.id)}
+                  primary
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download Setup Wizard (.exe)</span>
+                  <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                    Beta
+                  </span>
+                </InstallerButton>
               ) : selectedOs === "macos" ? (
                 <>
                   <InstallerButton

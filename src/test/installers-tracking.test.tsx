@@ -87,13 +87,11 @@ describe("Installer download tracking", () => {
     });
 
     // Windows is the default OS, tier "core".
-    expect(screen.getByRole("link", { name: /Tier \.bat Installer/ }).getAttribute("href")).toBe(
-      trackedDownloadUrl("core.windows.bat"),
-    );
+    expect(screen.queryByRole("link", { name: /Tier \.bat Installer/ })).toBeNull();
     expect(screen.queryByRole("link", { name: /Download Wheel/ })).toBeNull();
 
     const hrefs = trackedHrefs(container);
-    expect(hrefs.length).toBeGreaterThanOrEqual(2);
+    expect(hrefs.length).toBeGreaterThanOrEqual(1);
 
     for (const href of hrefs) {
       const id = decodeURIComponent(href.replace("/api/download/", ""));
@@ -146,7 +144,7 @@ describe("Installer download tracking", () => {
 
     // The installer links still work even with no analytics backend.
     await waitFor(() => {
-      expect(trackedHrefs(container).length).toBeGreaterThanOrEqual(2);
+      expect(trackedHrefs(container).length).toBeGreaterThanOrEqual(1);
     });
 
     expect(screen.getByText(/total downloads/).textContent).toContain("—");

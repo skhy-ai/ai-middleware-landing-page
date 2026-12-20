@@ -19,7 +19,7 @@ export const INSTALLER_VERSION_LABEL = "v0.2.0";
 const LFS_MEDIA =
   "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-landing-page/main/public/downloads";
 
-export type DownloadFormat = "exe" | "bat" | "pkg" | "binary" | "deb" | "tar.gz" | "sh" | "whl";
+export type DownloadFormat = "exe" | "pkg" | "binary" | "deb" | "tar.gz" | "sh" | "whl";
 
 export type DownloadOs = OsKey | "any";
 
@@ -40,7 +40,6 @@ export interface DownloadArtifact {
 
 const FORMAT_ORDER: DownloadFormat[] = [
   "exe",
-  "bat",
   "pkg",
   "binary",
   "deb",
@@ -105,7 +104,6 @@ function buildTierArtifacts(tier: InstallerTier): DownloadArtifact[] {
     const available = isLatestInstallerAvailable(tier.id, "windows");
     artifacts.push(
       artifact(tier, "windows", "exe", windowsWizardUrl(tier.id), available, "Setup Wizard (.exe)"),
-      artifact(tier, "windows", "bat", tier.windowsBat, true, "Tier .bat Installer"),
     );
   }
 

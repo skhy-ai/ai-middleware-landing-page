@@ -13,13 +13,11 @@ const LFS = "https://media.githubusercontent.com/media/skhy-ai/ai-middleware-lan
 
 describe("download artifact catalog", () => {
   it("covers every supported tier/OS/format combination exactly once", () => {
-    expect(DOWNLOAD_ARTIFACTS).toHaveLength(40);
+    expect(DOWNLOAD_ARTIFACTS).toHaveLength(35);
 
     const expected = [
       ...INSTALLER_TIERS.flatMap((tier) => [
-        ...(tier.supportedOs.includes("windows")
-          ? [`${tier.id}.windows.exe`, `${tier.id}.windows.bat`]
-          : []),
+        ...(tier.supportedOs.includes("windows") ? [`${tier.id}.windows.exe`] : []),
         ...(tier.supportedOs.includes("macos")
           ? [`${tier.id}.macos.pkg`, `${tier.id}.macos.binary`, `${tier.id}.macos.sh`]
           : []),
@@ -36,7 +34,7 @@ describe("download artifact catalog", () => {
     ];
 
     expect(DOWNLOAD_ARTIFACTS.map((item) => item.id).sort()).toEqual(expected.sort());
-    expect(new Set(DOWNLOAD_ARTIFACTS.map((item) => item.id)).size).toBe(40);
+    expect(new Set(DOWNLOAD_ARTIFACTS.map((item) => item.id)).size).toBe(35);
   });
 
   it("keeps the exact URLs the installer section used", () => {
@@ -63,15 +61,13 @@ describe("download artifact catalog", () => {
     expect(byId.get("tier2-3-freetoken.linux.tar.gz")?.url).toBe(
       `${LFS}/public/downloads/installers/linux/aimiddleware-tier2-3-freetoken-linux-x86_64-0.2.0.tar.gz`,
     );
-    expect(byId.get("tier0-cpu.windows.bat")?.url).toBe(
-      "/downloads/tiers/tier0-cpu/install_tier0-cpu.bat",
-    );
+    expect(byId.get("tier0-cpu.windows.bat")).toBeUndefined();
     expect(byId.get("wheel")?.url).toBe("/downloads/dist/ai_middleware-0.2.0-py3-none-any.whl");
   });
 
   it("mirrors the latest-build availability gate, keeping scripts on", () => {
     for (const item of DOWNLOAD_ARTIFACTS) {
-      if (item.tierId === "wheel" || item.format === "sh" || item.format === "bat") {
+      if (item.tierId === "wheel" || item.format === "sh") {
         expect(item.available).toBe(true);
         continue;
       }
@@ -99,7 +95,7 @@ describe("download artifact catalog", () => {
     const groups = getDownloadArtifactsByTier();
     expect(groups).toHaveLength(INSTALLER_TIERS.length + 1);
     expect(groups.at(-1)?.tierId).toBe("wheel");
-    expect(groups.reduce((sum, group) => sum + group.artifacts.length, 0)).toBe(40);
+    expect(groups.reduce((sum, group) => sum + group.artifacts.length, 0)).toBe(35);
   });
 
   it("flags external URLs so redirects are absolute where needed", () => {
