@@ -3,7 +3,12 @@ import { useMemo, useState } from "react";
 import { Check, Copy, ExternalLink, Search, Terminal, Wrench } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { SKILL_TOOLS, SKILLS_REPO_URL, type SkillToolCategory } from "@/data/tools-data";
+import {
+  SKILL_TOOLS,
+  SKILLS_REPO_URL,
+  type SkillToolCategory,
+  type SkillToolGroup,
+} from "@/data/tools-data";
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
@@ -12,13 +17,13 @@ export const Route = createFileRoute("/tools")({
       {
         name: "description",
         content:
-          "Browse and install all 30 SKHY-authored agentic skills — AI Middleware CLI ops, the 10-skill arch-graph-suite, web/security/eval, docs, and scientific/domain packs — via `aimiddleware skills install`.",
+          "Browse and install all 34 SKHY-authored agentic skills — arch-graph-suite, scientific-suite, multi-repo release & installer packs, AI Middleware CLI ops, and web/security/eval skills — via `aimiddleware skills install`.",
       },
       { property: "og:title", content: "Tools & Agentic Skills — AI Middleware" },
       {
         property: "og:description",
         content:
-          "Browse and install 30 agentic skills (CLI & Ops, Web & Growth, Security, AI & Eval, Docs, Scientific) from skhy-ai/ai-middleware-skills.",
+          "Browse and install 34 agentic skills across arch-graph-suite, scientific-suite, Release & Packaging, AI Middleware CLI, and Standalone packs from skhy-ai/ai-middleware-skills.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://aimiddleware.io/tools" },
@@ -39,7 +44,17 @@ const CATEGORIES: Array<"All" | SkillToolCategory> = [
   "Scientific & Domain",
 ];
 
+const GROUPS: Array<"All" | SkillToolGroup> = [
+  "All",
+  "arch-graph-suite",
+  "scientific-suite",
+  "Release & Packaging",
+  "AI Middleware CLI",
+  "Standalone",
+];
+
 function ToolsPage() {
+  const [group, setGroup] = useState<"All" | SkillToolGroup>("All");
   const [category, setCategory] = useState<"All" | SkillToolCategory>("All");
   const [query, setQuery] = useState("");
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
@@ -47,6 +62,9 @@ function ToolsPage() {
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
     return SKILL_TOOLS.filter((tool) => {
+      if (group !== "All" && tool.group !== group) {
+        return false;
+      }
       if (category !== "All" && tool.category !== category) {
         return false;
       }
@@ -56,11 +74,12 @@ function ToolsPage() {
       return (
         tool.name.toLowerCase().includes(q) ||
         tool.slug.toLowerCase().includes(q) ||
+        tool.group.toLowerCase().includes(q) ||
         tool.description.toLowerCase().includes(q) ||
         tool.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [category, query]);
+  }, [group, category, query]);
 
   const handleCopy = async (slug: string, command: string) => {
     try {
@@ -91,17 +110,24 @@ function ToolsPage() {
                 Tools &amp; Agentic Skills
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground">
-                All {SKILL_TOOLS.length} separately published skills built by SKHY — AI Middleware
-                CLI operator skills, the 10-skill{" "}
+                All {SKILL_TOOLS.length} separately published skills built by SKHY — organized by
+                chained suite:{" "}
                 <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   arch-graph-suite
                 </code>{" "}
                 (graph-first planning, code review &amp; E2E bridge),{" "}
                 <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
-                  demo-video-creator
-                </code>
-                , web/security/eval packs, and scientific/domain skills. Install any tool straight
-                from the repo using{" "}
+                  scientific-suite
+                </code>{" "}
+                (VLEO/ABEP orbital, Knudsen CFD, FFT/SI telemetry &amp; literature synthesis),{" "}
+                <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
+                  Release &amp; Packaging
+                </code>{" "}
+                (CLI + Electron installers &amp; multi-repo distribution), and{" "}
+                <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
+                  AI Middleware CLI
+                </code>{" "}
+                packs. Install any tool via{" "}
                 <code className="rounded-none bg-muted px-1.5 py-0.5 text-xs font-mono text-foreground">
                   aimiddleware skills install &lt;skill-name&gt;
                 </code>
@@ -129,8 +155,38 @@ function ToolsPage() {
           </div>
         </section>
 
-        <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-y border-border/70 py-4">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
+        <section className="space-y-3 border-y border-border/70 py-4">
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Skill suites">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+              Suite:
+            </span>
+            {GROUPS.map((grp) => {
+              const active = group === grp;
+              const count =
+                grp === "All"
+                  ? SKILL_TOOLS.length
+                  : SKILL_TOOLS.filter((t) => t.group === grp).length;
+              return (
+                <button
+                  key={grp}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setGroup(grp)}
+                  className={`rounded-none px-3 py-1 text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-foreground text-background"
+                      : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {grp === "All" ? `All Suites (${count})` : `${grp} (${count})`}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               return (
@@ -150,18 +206,19 @@ function ToolsPage() {
                 </button>
               );
             })}
-          </div>
+            </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search skills, tags, CLI..."
-              aria-label="Search skills"
-              className="w-full rounded-none border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-            />
+            <div className="relative w-full sm:w-72">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search skills, tags, CLI..."
+                aria-label="Search skills"
+                className="w-full rounded-none border border-border bg-card pl-9 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+              />
+            </div>
           </div>
         </section>
 
@@ -180,9 +237,14 @@ function ToolsPage() {
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-none bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
-                        {tool.category}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-none bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+                          {tool.category}
+                        </span>
+                        <span className="rounded-none border border-border bg-muted/60 px-2 py-0.5 text-[10px] font-mono text-muted-foreground">
+                          {tool.group}
+                        </span>
+                      </div>
                       <a
                         href={tool.skillPathUrl}
                         target="_blank"
