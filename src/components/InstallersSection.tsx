@@ -5,7 +5,6 @@ import {
   Terminal,
   BookOpen,
   ArrowRight,
-  Package,
   Check,
   Copy,
   Layers,
@@ -22,7 +21,6 @@ import {
   OS_SCRIPTS,
   OS_TIERS,
   TUTORIAL_MODULES,
-  WHEEL_DOWNLOAD_URL,
   type InstallerTier,
   type OsKey,
 } from "@/data/middleware-data";
@@ -194,15 +192,6 @@ export function InstallersSection() {
             </span>
           </div>
         </div>
-
-        <a
-          href={WHEEL_DOWNLOAD_URL}
-          download
-          className="inline-flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors self-start"
-        >
-          <Package className="h-4 w-4 text-primary" />
-          <span>Download Wheel (.whl · v0.2.0)</span>
-        </a>
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -318,23 +307,13 @@ export function InstallersSection() {
 
             <div className="flex flex-wrap gap-2.5">
               {selectedOs === "windows" ? (
-                <>
-                  <InstallerButton href={localWindowsWizard} available={latestAvailable} primary>
-                    <Download className="h-3.5 w-3.5" />
-                    <span>Download Setup Wizard (.exe)</span>
-                    <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
-                      Beta
-                    </span>
-                  </InstallerButton>
-                  <a
-                    href={activeTier.windowsBat}
-                    download
-                    className="inline-flex items-center gap-2 rounded-none border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"
-                  >
-                    <Terminal className="h-3.5 w-3.5 text-primary" />
-                    <span>Tier .bat Installer</span>
-                  </a>
-                </>
+                <InstallerButton href={localWindowsWizard} available={latestAvailable} primary>
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download Setup Wizard (.exe)</span>
+                  <span className="rounded-none bg-primary-foreground/20 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                    Beta
+                  </span>
+                </InstallerButton>
               ) : selectedOs === "macos" ? (
                 <>
                   <InstallerButton href={localMacosPkg} available={latestAvailable} primary>
