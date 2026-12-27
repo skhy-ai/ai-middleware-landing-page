@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TutorialsRouteImport } from './routes/tutorials'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const PartnerRoute = PartnerRouteImport.update({
   id: '/partner',
   path: '/partner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatsRoute = StatsRouteImport.update({
@@ -74,6 +80,7 @@ const ApiDownloadArtifactIdRoute = ApiDownloadArtifactIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/pricing': typeof PricingRoute
   '/stats': typeof StatsRoute
   '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/pricing': typeof PricingRoute
   '/stats': typeof StatsRoute
   '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/partner': typeof PartnerRoute
+  '/pricing': typeof PricingRoute
   '/stats': typeof StatsRoute
   '/tools': typeof ToolsRoute
   '/tutorials': typeof TutorialsRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/partner'
+    | '/pricing'
     | '/stats'
     | '/tools'
     | '/tutorials'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/partner'
+    | '/pricing'
     | '/stats'
     | '/tools'
     | '/tutorials'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/partner'
+    | '/pricing'
     | '/stats'
     | '/tools'
     | '/tutorials'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PartnerRoute: typeof PartnerRoute
+  PricingRoute: typeof PricingRoute
   StatsRoute: typeof StatsRoute
   ToolsRoute: typeof ToolsRoute
   TutorialsRoute: typeof TutorialsRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/partner'
       fullPath: '/partner'
       preLoaderRoute: typeof PartnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stats': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PartnerRoute: PartnerRoute,
+  PricingRoute: PricingRoute,
   StatsRoute: StatsRoute,
   ToolsRoute: ToolsRoute,
   TutorialsRoute: TutorialsRoute,

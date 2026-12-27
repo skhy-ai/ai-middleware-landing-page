@@ -378,7 +378,7 @@ export function PartnerProspectusPage() {
 
           {/* Page 1 Footer */}
           <div className="mt-8 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-mono">
-            <span>AI MIDDLEWARE FOUNDATION · AGPL-3.0 LICENSE</span>
+            <span>AI MIDDLEWARE · PROPRIETARY COMMERCIAL LICENSE — SEE /PRICING</span>
             <a
               href="#page-2"
               className="text-primary hover:underline flex items-center gap-1 font-sans font-medium"
@@ -697,7 +697,10 @@ export function PartnerProspectusPage() {
 
           {/* Page 2 Footer */}
           <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground font-mono">
-            <div>© 2026 AI Middleware Foundation · Licensed under AGPL-3.0</div>
+            <div>
+              © 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD · Proprietary commercial licensing
+              (see /pricing) · SKHY defense models not included
+            </div>
             <div className="flex items-center gap-4">
               <Link to="/" className="text-primary hover:underline">
                 Home Overview

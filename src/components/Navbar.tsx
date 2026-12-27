@@ -18,6 +18,7 @@ const PLATFORM_LINKS = [
 const ROUTE_LINKS = [
   { label: "Tutorials", to: "/tutorials" },
   { label: "Tools", to: "/tools" },
+  { label: "Pricing", to: "/pricing" },
   { label: "Case Study", to: "/case-studies/skhy-tam" },
   { label: "Live Stats", to: "/stats" },
 ] as const;

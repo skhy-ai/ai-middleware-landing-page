@@ -5,13 +5,13 @@
 **Unified API-Driven AI Gateway (Vidur) · DataC Hygiene · DataS Streaming · Orchestrator DAG · Offline Scientific MCP**
 
 [![Release](https://img.shields.io/badge/release-v0.2.0-0ea5e9?style=for-the-badge&logo=github)](https://github.com/skhy-ai/ai-middleware-landing-page)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-7c3aed?style=for-the-badge)](./LICENSE)
+[![License: Proprietary Commercial](https://img.shields.io/badge/license-Proprietary--Commercial-7c3aed?style=for-the-badge)](./LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-10b981?style=for-the-badge&logo=linux)](./public/downloads/)
 [![Agentic Skills](https://img.shields.io/badge/Agentic%20Skills-30%20installable-f59e0b?style=for-the-badge)](https://github.com/skhy-ai/ai-middleware-skills)
 [![Offline Scientific Vidur](https://img.shields.io/badge/Scientific%20Vidur-Air--Gapped%20Ready-06b6d4?style=for-the-badge)](./#tutorial-invoking-mcp-from-chat-offline-scientific-vidur)
 [![Web Stack](https://img.shields.io/badge/Web%20Portal-TanStack%20Start%20%2B%20React%2019-3b82f6?style=for-the-badge&logo=react)](./package.json)
 
-[📦 Installers & Binaries](#-standalone-cli--cross-platform-installers) · [🎓 Tutorials](#-tutorials--hands-on-guides) · [🔬 Offline Scientific MCP](#-tutorial-invoking-mcp-from-chat-offline-scientific-vidur) · [🏗️ Architecture](#-architecture--api-driven-intelligence-hub) · [💻 Web Portal](#-landing-page-web-portal-development) · [🐛 Report Issue](https://github.com/skhy-ai/ai-middleware-landing-page/issues/new)
+[📦 Installers & Binaries](#-standalone-cli--cross-platform-installers) · [🎓 Tutorials](#-tutorials--hands-on-guides) · [🔬 Offline Scientific MCP](#-tutorial-invoking-mcp-from-chat-offline-scientific-vidur) · [🏗️ Architecture](#-architecture--api-driven-intelligence-hub) · [💳 Pricing](/pricing) · [💻 Web Portal](#-landing-page-web-portal-development) · [🐛 Report Issue](https://github.com/skhy-ai/ai-middleware-landing-page/issues/new)
 
 </div>
 
@@ -279,5 +279,11 @@ npm run test     # Vitest suite
 
 ## 📄 License
 
-Licensed under **AGPL-3.0** (`GNU Affero General Public License v3.0`).
-© 2026 **AI Middleware / SKHY Systems**.
+Proprietary commercial software — **no community edition and no AGPL license**.
+Use AI Middleware on the 30-Day Trial, then on a paid tier (Sprint $4,500 with
+100% Year-1 credit and money-back technical SLA · Commercial Sovereign Node
+$18,000/yr · Agency Partner $12,000/yr wholesale). See [`/pricing`](./src/routes/pricing.tsx),
+[`LICENSE`](./LICENSE), and the Paid Pilot SOW at
+[`public/docs/paid-pilot-sow.md`](./public/docs/paid-pilot-sow.md).
+Proprietary SKHY defense models are separate and not licensed under these tiers.
+© 2026 **AI Middleware / SKAND TECHNOLOGIES SDN BHD**.
