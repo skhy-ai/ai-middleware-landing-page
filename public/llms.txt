@@ -16,6 +16,8 @@
   The `skhy-ai/ai-middleware-skills` repository publishes **30 installable agentic skills**: 5 AI Middleware CLI operator skills (setup/tiers, network/firewall, vault & keys, recipes & data, hub chat & MCP), the 10-skill **`arch-graph-suite`** plugin bundle (planning, ADRs, code review, arch-graph init/planner/review/triage, E2E scaffold & bridge, demo-video-creator), web/growth, security, AI/eval, docs/pitch, and scientific/domain packs. Install any skill with `aimiddleware skills install <skill-name>`; the full searchable catalog with copy-ready commands is at https://aimiddleware.io/tools.
 - **DataC multi-source acquisition:**
   DataC (:8002) ingests local folders, S3 buckets, web URLs, **RSS feeds and OPML catalogs**, and PDFs, applies heuristic malware quarantine and feature engineering, then chunks clean documents with 5 context-window strategies. Desktop Studio adds a multi-source acquisition panel and OPML catalog picker on top of the same API.
+- **Licensing & Pricing:**
+  AI Middleware is proprietary commercial software with **no community edition and no AGPL license**. Evaluate free on the **30-Day Trial**, deploy with the **30-Day Paid Sovereign Deployment Sprint ($4,500 direct, ~RM 20K / ₹3.8L; 100% credited to Year-1 + 100% money-back technical SLA)**, run production on the **Commercial Sovereign Node License ($18,000/yr; $13,500 net Year-1 after sprint credit)**, or partner via the **Agency Partner Sandbox ($3,000) → Wholesale Bundle ($12,000/yr, up to 3 client nodes, 15–20% rev-share)**. Paid Pilot SOW: https://aimiddleware.io/docs/paid-pilot-sow.md. Aimiddleware Certify ($3,500 standalone sprint / +$2,500 Gateway add-on) is a Coming-Q1-Beta program with an open waitlist. Proprietary SKHY defense models are separate and not licensed under these tiers. Full details: https://aimiddleware.io/pricing
 - **Offline Scientific & Engineering MCP Support:**
   Includes `aimiddleware-science-eng` (`vidur.science_mcp_server`), an air-gapped MCP server providing symbolic math (`evaluate_math_expr`), dimensional unit conversions (`convert_units`), linear system solving (`solve_linear_system`), FFT vibration diagnostics (`signal_fft_analysis`), orbital kinematics (`orbital_kinematics`), chemical stoichiometry (`molecular_formula_mass`), and OLS regression (`descriptive_statistics`).
 
@@ -26,6 +28,7 @@
 - [Tutorials — CLI Wizard, DataC, DataS, Recipes, Hub Chat & Offline Scientific MCP](https://aimiddleware.io/tutorials)
 - [Tools & Agentic Skills — 30 installable skills with copy-ready CLI commands](https://aimiddleware.io/tools)
 - [Defense & Industrial Partner Prospectus](https://aimiddleware.io/partner)
+- [Pricing — Trial, Sprint ($4,500), Commercial ($18,000/yr), Agency Wholesale & Certify Q1 Beta](https://aimiddleware.io/pricing)
 - [XML Sitemap](https://aimiddleware.io/sitemap.xml)
 
 ## Contact & Legal Entity

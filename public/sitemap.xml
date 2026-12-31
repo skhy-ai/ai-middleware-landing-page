@@ -63,6 +63,14 @@
     <priority>0.90</priority>
   </url>
 
+  <!-- Pricing: 30-Day Trial, Paid Sovereign Deployment Sprint, Commercial Sovereign Node & Agency Partner licenses -->
+  <url>
+    <loc>https://aimiddleware.io/pricing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
   <!-- Public analytics: visitor locations map + per-installer download counters (updated every minute) -->
   <url>
     <loc>https://aimiddleware.io/stats</loc>

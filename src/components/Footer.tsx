@@ -92,6 +92,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/pricing" className="hover:text-foreground transition-colors">
+                  Pricing &amp; Licenses
+                </Link>
+              </li>
+              <li>
                 <Link to="/partner" className="hover:text-foreground transition-colors">
                   Partner Prospectus
                 </Link>
@@ -140,8 +145,12 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
           <p>
-            © 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD (202601038169 / 1700264-U). Licensed
-            under AGPL-3.0.
+            © 2026 AI Middleware / SKAND TECHNOLOGIES SDN BHD (202601038169 / 1700264-U).
+            Proprietary commercial licensing — see{" "}
+            <Link to="/pricing" className="hover:text-foreground underline">
+              Pricing
+            </Link>
+            .
           </p>
           <p className="font-mono">v0.2.0 · Released Dec 15, 2026</p>
         </div>
