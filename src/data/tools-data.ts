@@ -28,7 +28,7 @@ export interface SkillToolItem {
 
 export const SKILLS_REPO_URL = "https://github.com/skhy-ai/ai-middleware-skills";
 
-// Synced from ai-middleware-skills/skills.json (34 skills across arch-graph-suite, scientific-suite, Release & Packaging, AI Middleware CLI, and Standalone).
+// Synced from ai-middleware-skills/skills.json (40 skills across arch-graph-suite, scientific-suite, Release & Packaging, AI Middleware CLI, and Standalone).
 // Regenerate with: node scripts/gen-tools-data.cjs  (reads ../ai-middleware-skills/skills.json)
 export const SKILL_TOOLS: SkillToolItem[] = [
   {
@@ -438,5 +438,77 @@ export const SKILL_TOOLS: SkillToolItem[] = [
     repoUrl: SKILLS_REPO_URL,
     skillPathUrl: `${SKILLS_REPO_URL}/tree/main/skills/scientific-signal-and-telemetry`,
     installCommand: "aimiddleware skills install scientific-signal-and-telemetry",
+  },
+  {
+    slug: "arch-graph-implementation",
+    name: "Architecture Graph-Guided Implementation (Stage 3)",
+    category: "CLI & Ops",
+    group: "arch-graph-suite",
+    description:
+      "Thin Stage 3 orchestrator executing approved file:start-end slices from tasks/plan.md and tasks/todo.md after Gate 2 approval, running incremental graph sync and handing off to arch-graph-review.",
+    tags: ["architecture", "implementation", "arch-graph-suite", "slices"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/plugins/arch-graph-suite/skills/arch-graph-implementation`,
+    installCommand: "aimiddleware skills install arch-graph-implementation",
+  },
+  {
+    slug: "rlhf-feedback-flywheel",
+    name: "Live RLHF & Batch Fine-Tuning Flywheel",
+    category: "AI & Eval",
+    group: "Standalone",
+    description:
+      "Enterprise batch fine-tuning and live RLHF feedback loop orchestrating Langfuse traces, DVC datasets, LLaMA-Factory/TRL (SFT/LoRA/DPO/GRPO), and HITL-gated LiteLLM canary promotion.",
+    tags: ["rlhf", "dpo", "grpo", "llama-factory", "trl", "langfuse", "dvc"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/reinforcement-human-in-loop`,
+    installCommand: "aimiddleware skills install rlhf-feedback-flywheel",
+  },
+  {
+    slug: "object-detection-cycle",
+    name: "Object Detection Auto-Box & YOLO Cycle",
+    category: "Scientific & Domain",
+    group: "Standalone",
+    description:
+      "End-to-end object detection training cycle reusing OpenCV, GroundingDINO/SAM2 auto-bounding-box pre-labeling, Label Studio HITL review, FiftyOne/DVC curation, and Ultralytics YOLO export.",
+    tags: ["vision", "yolo", "groundingdino", "sam2", "label-studio", "fiftyone"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/vision/object-detection-cycle`,
+    installCommand: "aimiddleware skills install object-detection-cycle",
+  },
+  {
+    slug: "doppler-mfcc-cycle",
+    name: "Audio Classification & Doppler Velocity Cycle",
+    category: "Scientific & Domain",
+    group: "Standalone",
+    description:
+      "Audio classification and Doppler-shift velocity estimation training cycle reusing Librosa MFCC, SciPy FFT Doppler shift deduction, DVC versioning, and SpeechBrain/AST fine-tuning.",
+    tags: ["audio", "doppler", "mfcc", "librosa", "speechbrain", "ast"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/acoustic/doppler-mfcc-cycle`,
+    installCommand: "aimiddleware skills install doppler-mfcc-cycle",
+  },
+  {
+    slug: "rf-tfft-cycle",
+    name: "RF Signal TFFT Waterfall & Augmentation Cycle",
+    category: "Scientific & Domain",
+    group: "Standalone",
+    description:
+      "RF spectrum signal classification and augmentation cycle reusing SigMF, SciPy STFT/TFFT waterfall slicing, TorchSig RF augmentations (AWGN, CFO, Doppler, fading), and PyTorch/TorchSig training.",
+    tags: ["rf", "tfft", "waterfall", "torchsig", "sigmf", "augmentation"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/physical-sensor-fusion/rf-tfft-cycle`,
+    installCommand: "aimiddleware skills install rf-tfft-cycle",
+  },
+  {
+    slug: "llm-rag-qa-finetune",
+    name: "LLM Fine-Tuning via RAG Synthetic Q&A Cycle",
+    category: "AI & Eval",
+    group: "Standalone",
+    description:
+      "Domain LLM fine-tuning cycle using Docling/Unstructured parsing, Ragas/LlamaIndex synthetic Q&A generation with faithfulness filtering, DVC versioning, and LLaMA-Factory/TRL LoRA SFT.",
+    tags: ["llm", "rag", "qa-generation", "docling", "ragas", "lora"],
+    repoUrl: SKILLS_REPO_URL,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/common/llm-rag-qa-finetune`,
+    installCommand: "aimiddleware skills install llm-rag-qa-finetune",
   },
 ];
