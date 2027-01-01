@@ -460,7 +460,7 @@ export const SKILL_TOOLS: SkillToolItem[] = [
       "Enterprise batch fine-tuning and live RLHF feedback loop orchestrating Langfuse traces, DVC datasets, LLaMA-Factory/TRL (SFT/LoRA/DPO/GRPO), and HITL-gated LiteLLM canary promotion.",
     tags: ["rlhf", "dpo", "grpo", "llama-factory", "trl", "langfuse", "dvc"],
     repoUrl: SKILLS_REPO_URL,
-    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/reinforcement-human-in-loop`,
+    skillPathUrl: `${SKILLS_REPO_URL}/tree/main/long-horizon-multi-agents/reinforcement-human-in-loop/rlhf-feedback-flywheel`,
     installCommand: "aimiddleware skills install rlhf-feedback-flywheel",
   },
   {

@@ -5,8 +5,8 @@ import { SKILLS_REPO_URL, SKILL_TOOLS } from "@/data/tools-data";
 // Guards the /tools catalog against drift from ai-middleware-skills/skills.json.
 // Regenerate src/data/tools-data.ts with: node scripts/gen-tools-data.cjs
 describe("Skills tools catalog", () => {
-  it("lists all 34 installable skills with unique slugs and groups", () => {
-    expect(SKILL_TOOLS).toHaveLength(34);
+  it("lists all 40 installable skills with unique slugs and groups", () => {
+    expect(SKILL_TOOLS).toHaveLength(40);
     const slugs = SKILL_TOOLS.map((t) => t.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     const groups = new Set(SKILL_TOOLS.map((t) => t.group));
